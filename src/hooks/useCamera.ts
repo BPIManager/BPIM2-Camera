@@ -18,7 +18,7 @@ const toBlob = (c: HTMLCanvasElement) => new Promise<Blob | null>((resolve) => c
 
 /** 下見用の切り出し。判定表は広めの範囲（表示の座標）と、切り出した画像の大きさ */
 export interface PreviewRegions {
-  crops: Record<GuideKey, ArrayBuffer>;
+  crops: Record<GuideKey, ImageData>;
   judge: { area: Rect; size: Size };
 }
 
@@ -241,26 +241,32 @@ export function useCamera(enabled: boolean, deviceId: string | null = null) {
    * 白枠の 3 か所を、下見の OCR 用に小さく切り出す（PNG のバイト列）。デジタルズームも反映する。
    * 判定表は、枠を合わせ直すために、枠のまわりを広めに切り出す（その範囲と、切り出した画像の大きさも返す）
    */
+  const previewCanvases = useRef<Partial<Record<GuideKey, HTMLCanvasElement>>>({});
   const grabRegions = useCallback(async (guides: { rects: GuideRects; view: Size }): Promise<PreviewRegions | null> => {
     const v = videoRef.current;
     if (!v || v.videoWidth === 0) return null;
     const src = { width: v.videoWidth, height: v.videoHeight };
     // 下見は粗くてよい。枠ごとの横幅の上限
     const TARGET: Record<GuideKey, number> = { score: 320, title: 640, judge: 480 };
-    const out = {} as Record<GuideKey, ArrayBuffer>;
+    const out = {} as Record<GuideKey, ImageData>;
     const judgeArea = judgeSearchArea(guides.rects.judge, guides.view);
     let judgeSize: Size = { width: 0, height: 0 };
     for (const k of GUIDE_KEYS) {
       const r = guideToVideoRect(k === "judge" ? judgeArea : guides.rects[k], guides.view, src, digitalZoomRef.current);
       if (r.width < 4 || r.height < 4) return null;
       const scale = Math.min(1, TARGET[k] / r.width);
-      const c = document.createElement("canvas");
-      c.width = Math.max(1, Math.round(r.width * scale));
-      c.height = Math.max(1, Math.round(r.height * scale));
-      c.getContext("2d")?.drawImage(v, r.x, r.y, r.width, r.height, 0, 0, c.width, c.height);
-      const blob = await new Promise<Blob | null>((resolve) => c.toBlob(resolve, "image/png"));
-      if (!blob) return null;
-      out[k] = await blob.arrayBuffer();
+      // 画素のまま渡す（PNG に符号化して、Worker で復号する手間を省く）。キャンバスは使い回す
+      const c = (previewCanvases.current[k] ??= document.createElement("canvas"));
+      const w = Math.max(1, Math.round(r.width * scale));
+      const h = Math.max(1, Math.round(r.height * scale));
+      if (c.width !== w || c.height !== h) {
+        c.width = w;
+        c.height = h;
+      }
+      const ctx = c.getContext("2d", { willReadFrequently: true });
+      if (!ctx) return null;
+      ctx.drawImage(v, r.x, r.y, r.width, r.height, 0, 0, w, h);
+      out[k] = ctx.getImageData(0, 0, w, h);
       if (k === "judge") judgeSize = { width: c.width, height: c.height };
     }
     return { crops: out, judge: { area: judgeArea, size: judgeSize } };
