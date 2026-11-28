@@ -262,9 +262,9 @@ export default function ResultDrawer({
             )}
           >
             <header className="flex flex-col gap-1">
-              <div className="flex items-start gap-1">
+              <div className="flex items-center gap-1">
                 {/* 曲名と、曲を直す鉛筆は並べる（曲名の長さに関わらず、すぐ隣に置く） */}
-                <div className="flex min-w-0 flex-1 items-start gap-1">
+                <div className="flex min-w-0 flex-1 items-center gap-1">
                   <DrawerTitle className="min-w-0 text-lg font-semibold">
                     {ed.chart?.title ?? "曲を選んでください"}
                   </DrawerTitle>
@@ -285,7 +285,7 @@ export default function ResultDrawer({
                 />
                 <Button
                   size="icon"
-                  className="size-9 shrink-0"
+                  className="size-8 shrink-0"
                   aria-label="シェア"
                   disabled={!ed.record}
                   onClick={async () => {
