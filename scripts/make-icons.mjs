@@ -1,9 +1,9 @@
 import sharp from "sharp";
 
 /**
- * PWA のアイコン。オンボーディングのロゴ（src/components/brand-mark.tsx）と同じ絵:
+ * PWA のアイコン。オンボーディングのロゴ（src/components/partials/common/BrandMark）と同じ絵:
  * ファインダーの四隅（Camera）の中に、BPIM2 のロゴと同じ段々低くなる 4 本の棒。2 本目だけ濃く。
- * 絵を変えたら、brand-mark.tsx と、ここを揃える。
+ * 絵を変えたら、BrandMark と、ここを揃える。
  *
  * 角丸にはしない。背景は四隅まで塗った正方形にする（OS が自分の形に切り抜くので、
  * こちらで角丸にすると二重に丸まり、四隅に余白が出る）。

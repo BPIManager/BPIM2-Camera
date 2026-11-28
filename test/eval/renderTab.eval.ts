@@ -2,7 +2,7 @@ import { writeFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { it } from "vitest";
-import BeatSeekerTab from "@/features/result/BeatSeekerTab";
+import BeatSeekerTab from "@/components/partials/modal/ResultDrawer/SongTabs/BeatSeekerTab";
 import type { BeatSeekerPreview, PtChange } from "@/lib/beatSeeker/client";
 
 /** beat-seeker タブの見た目を、静的な HTML にする（ヘッドレスの Chrome でスクリーンショットを撮る用）。HEIGHTS=330,250 で、タブの高さ（px）を選ぶ: OUT=<path> pnpm eval renderTab */

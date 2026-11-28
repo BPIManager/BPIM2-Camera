@@ -3,8 +3,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { IDBFactory } from "fake-indexeddb";
 import { resetDbForTest } from "@/lib/storage/db";
 import { BEAT_SEEKER_API, consistentJudge, fetchMe, looksLikeToken, normalizeToken, playBody, previewBeatSeekerScore, registerBeatSeekerScore, revertBeatSeekerSubmission, toJstIso, type BeatSeekerPlay } from "@/lib/beatSeeker/client";
-import { beatSeekerBlockedReason, beatSeekerPlay, headlinePt } from "@/features/result/BeatSeekerPreview";
-import { registerErrorMessage, revertErrorMessage } from "@/hooks/useBeatSeekerSync";
+import { beatSeekerBlockedReason, beatSeekerPlay, headlinePt } from "@/components/partials/modal/ResultDrawer/BeatSeekerPreview";
+import { registerErrorMessage, revertErrorMessage } from "@/hooks/beatSeeker/useBeatSeekerSync";
 import { clearBeatSeekerLink, loadBeatSeekerLink, resetBeatSeekerCacheForTest, saveBeatSeekerLink, subscribeBeatSeekerLink } from "@/lib/beatSeeker/token";
 
 const respond = (status: number, body: unknown) => vi.fn().mockResolvedValue({ ok: status < 300, status, json: async () => body });

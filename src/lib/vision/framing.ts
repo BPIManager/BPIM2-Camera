@@ -11,8 +11,7 @@ export interface Size {
 }
 
 /**
- * `object-fit: cover` で表示した映像上の枠を、映像のピクセル座標に直す。
- * 映像の外にはみ出さないよう丸める。
+ * `object-fit: cover` で表示した映像上の枠を、映像のピクセル座標に直す（映像の外にはみ出さないよう丸める）。
  * zoom は、映像を中央から拡大して見せているとき（デジタルズーム）の倍率。カメラ自体のズームは映像に反映済みなので、1 のまま。
  */
 export function guideToVideoRect(guide: Rect, view: Size, video: Size, zoom = 1): Rect {

@@ -1,9 +1,9 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import BeatSeekerTab from "@/features/result/BeatSeekerTab";
+import BeatSeekerTab from "@/components/partials/modal/ResultDrawer/SongTabs/BeatSeekerTab";
 import type { BeatSeekerPreview, PtChange } from "@/lib/beatSeeker/client";
-import type { BeatSeekerPreviewState } from "@/features/result/BeatSeekerPreview";
+import type { BeatSeekerPreviewState } from "@/components/partials/modal/ResultDrawer/BeatSeekerPreview";
 
 const pt = (before: number | null, after: number | null, tier: [string | null, string | null], chart: PtChange["chart"] = null): PtChange => ({
   chart,

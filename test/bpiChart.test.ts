@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import BpiChart from "@/features/result/BpiChart";
+import BpiChart from "@/components/partials/modal/ResultDrawer/SongTabs/BpiChart";
 
 const curve = [
   { bpi: 100, score: 2500 },

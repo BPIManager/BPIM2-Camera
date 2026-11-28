@@ -65,9 +65,8 @@ function toChain(boxes: Box[], score: number): LocatedChain {
 }
 
 /**
- * 枠に頼らず、画像全体から今回スコアの水色の数字列を探す。
- * 水色の成分を桁として連鎖させ、連鎖の連続する部分列（バッジなどを巻き込んだ分を落としたもの）も候補にして、
- * 桁数の事前分布と並びの整い具合で評価する。数字列らしい順に返す。
+ * 枠に頼らず、画像全体から今回スコアの水色の数字列を探す。水色の成分を桁として連鎖させ、連鎖の連続する部分列（バッジなどを巻き込んだ分を落としたもの）も候補にする。
+ * 桁数の事前分布と並びの整い具合で評価し、数字列らしい順に返す。
  */
 export function locateScoreChains(rgba: Uint8ClampedArray, w: number, h: number, limit = 8): LocatedChain[] {
   const mask = colorMask(rgba, isCyan);

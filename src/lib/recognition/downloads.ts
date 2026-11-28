@@ -22,3 +22,6 @@ export function subscribeDownloads(l: () => void): () => void {
   listeners.add(l);
   return () => listeners.delete(l);
 }
+
+/** バイト数の表記（MB 以上は小数第 1 位まで、それ未満は KB） */
+export const formatBytes = (n: number) => (n >= 1 << 20 ? `${(n / (1 << 20)).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);

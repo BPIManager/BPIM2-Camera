@@ -1,11 +1,8 @@
 import { useSyncExternalStore } from "react";
 
 /**
- * アプリとして追加する方法は、端末で違う。
- * - installed: すでにアプリとして開いている（案内は不要）
- * - native: Chrome 系。ブラウザの「インストール」ダイアログをアプリから開ける
- * - ios: iOS の Safari。共有メニューから「ホーム画面に追加」する（アプリからは開けない）
- * - manual: それ以外。ブラウザのメニューから追加してもらう（自動の案内は出さない）
+ * アプリとして追加する方法は端末で違う。installed: すでにアプリとして開いている / native: Chrome 系（ブラウザのインストール画面を開ける）/ ios: Safari（共有メニューから追加）。
+ * manual: それ以外（ブラウザのメニューから追加してもらう。自動の案内は出さない）。
  */
 export type InstallMode = "installed" | "native" | "ios" | "manual";
 

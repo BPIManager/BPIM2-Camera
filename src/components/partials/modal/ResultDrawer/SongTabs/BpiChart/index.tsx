@@ -1,0 +1,153 @@
+import { useEffect, useRef, useState } from "react";
+import { barIndexAt } from "@/lib/bpi/chartTip";
+import type { CurvePoint } from "@/lib/bpi/client";
+import type { RefLine } from "@/lib/bpi/refLine";
+import { cn } from "@/lib/utils";
+import ChartTooltip from "./ChartTooltip";
+import { NOTE_H, NOTE_W, PAD_X, TOP, layoutChart } from "./layout";
+
+interface Props {
+  curve: readonly CurvePoint[];
+  /** 今回の EX スコア */
+  exScore: number;
+  /** 満点（ノーツ数 × 2） */
+  maxScore: number;
+  refLine?: RefLine | null;
+  /** 自己歴代（過去の自己ベスト）。あれば、ゴースト（点線の棒）として、スコアの順の位置に置く */
+  best?: number | null;
+  /** 自己歴代を出したバージョン（ツールチップに出す。例: 33）。分からなければ null */
+  bestVersion?: string | null;
+}
+
+/** 測る前の大きさ（最初の 1 フレーム用） */
+const FALLBACK = { w: 340, h: 196 };
+
+/** 置かれた領域の大きさを測り続ける */
+function useElementSize<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [size, setSize] = useState(FALLBACK);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      if (w > 0 && h > 0) setSize((prev) => (prev.w === w && prev.h === h ? prev : { w, h }));
+    };
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    measure();
+    return () => ro.disconnect();
+  }, []);
+  return { ref, size };
+}
+
+/**
+ * BPI 100〜0 に必要なスコアを棒で並べ、今回のスコア（YOU）と、自己歴代（BEST のゴースト）、選んだ参照線を重ねる。
+ * 置かれた領域の大きさいっぱいに描く（縦に長い領域でも、下が空かない）。
+ */
+export default function BpiChart({ curve, exScore, maxScore, refLine = null, best = null, bestVersion = null }: Props) {
+  const { ref: boxRef, size } = useElementSize<HTMLDivElement>();
+  const { w: W, h: H } = size;
+  const { bars, slot, barW, plotH, yOf, borders, ref, note } = layoutChart({ curve, exScore, maxScore, refLine, best, width: W, height: H });
+
+  // ツールチップを出している棒（label）。マウスは乗せると、指は触れている間（なぞっている間も）出す。
+  // 指を離したあとも出したままにし、同じ棒をもう一度押す（なぞらずに）と消す
+  const [active, setActive] = useState<string | null>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const downAt = useRef<{ label: string | null; moved: boolean }>({ label: null, moved: false });
+  const labelAt = (clientX: number): string | null => {
+    const box = svgRef.current?.getBoundingClientRect();
+    return box ? (bars[barIndexAt(clientX, box, bars.length, PAD_X)]?.label ?? null) : null;
+  };
+  const onDown = (e: React.PointerEvent) => {
+    if (e.pointerType === "mouse") return;
+    downAt.current = { label: active, moved: false };
+    setActive(labelAt(e.clientX));
+  };
+  const onMove = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse" && e.buttons === 0) return;
+    const label = labelAt(e.clientX);
+    if (label !== active) downAt.current.moved = true;
+    setActive(label);
+  };
+  const onUp = (e: React.PointerEvent) => {
+    if (e.pointerType === "mouse") return;
+    if (!downAt.current.moved && labelAt(e.clientX) === downAt.current.label) setActive(null);
+  };
+
+  const activeIndex = bars.findIndex((b) => b.label === active);
+  return (
+    // 中身の大きさが、測る対象の大きさに影響しないよう、はみ出しは隠す
+    <div ref={boxRef} className="relative size-full overflow-hidden">
+      <svg
+        ref={svgRef}
+        width={W}
+        height={H}
+        viewBox={`0 0 ${W} ${H}`}
+        className="block select-none"
+        role="img"
+        aria-label="BPI 100 から 0 に必要なスコアと、今回のスコアの比較"
+        // 縦の動きはスクロールに任せ、横になぞる動きをこちらで受ける
+        style={{ touchAction: "pan-y" }}
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerLeave={(e) => e.pointerType === "mouse" && setActive(null)}
+      >
+        {bars.map((b, i) => {
+          const x = PAD_X + slot * i + (slot - barW) / 2;
+          const y = yOf(b.score);
+          return (
+            <g key={b.label}>
+              <rect
+                x={x}
+                y={y}
+                width={barW}
+                height={Math.max(2, TOP + plotH - y)}
+                rx={2}
+                className={cn(b.you ? "fill-warning" : b.ghost ? "fill-warning/10 stroke-warning/80" : "fill-primary/45", active === b.label && "stroke-foreground")}
+                strokeWidth={b.ghost || active === b.label ? 1 : 0}
+                strokeDasharray={b.ghost ? "3 2" : undefined}
+              />
+              <text x={x + barW / 2} y={y - 4} textAnchor="middle" className={b.you ? "fill-warning" : b.ghost ? "fill-warning/80" : "fill-foreground"} fontSize={9} fontWeight={600}>
+                {b.score}
+              </text>
+              <text x={x + barW / 2} y={H - 4} textAnchor="middle" className={b.you ? "fill-warning" : b.ghost ? "fill-warning/80" : "fill-muted-foreground"} fontSize={b.ghost ? 8 : 10} fontWeight={b.you ? 700 : 500}>
+                {b.label}
+              </text>
+            </g>
+          );
+        })}
+        {borders.map((b) => (
+          <g key={b.label} className="fill-warning/80 stroke-warning/35" aria-hidden>
+            <line x1={PAD_X} x2={W - PAD_X} y1={b.y} y2={b.y} strokeWidth={1} strokeDasharray="4 4" fill="none" />
+            <text x={W - PAD_X} y={b.y - 3} textAnchor="end" fontSize={9} fontWeight={700} stroke="none">
+              {b.label}
+            </text>
+          </g>
+        ))}
+        {ref && (
+          <g className="fill-success stroke-success">
+            <line x1={PAD_X} x2={W - PAD_X} y1={ref.y} y2={ref.y} strokeWidth={1} strokeDasharray="4 3" fill="none" />
+            <text x={PAD_X + 2} y={ref.y - 3} fontSize={9} fontWeight={600} stroke="none">
+              {ref.label} {ref.score}
+            </text>
+          </g>
+        )}
+        {/* YOU の吹き出し（閉じない）。棒から線でつなぐ */}
+        <g aria-label={`${note.rank.current} / ${note.rank.next}`}>
+          <path d={note.leader} className="stroke-warning/70" strokeWidth={1} strokeDasharray="3 3" fill="none" />
+          <rect x={note.x} y={note.y} width={NOTE_W} height={NOTE_H} rx={6} className="fill-card stroke-warning/60" strokeWidth={1} />
+          <text x={note.x + NOTE_W / 2} y={note.y + 12} textAnchor="middle" className="fill-warning" fontSize={10} fontWeight={700}>
+            {note.rank.current}
+          </text>
+          <text x={note.x + NOTE_W / 2} y={note.y + 23} textAnchor="middle" className="fill-muted-foreground" fontSize={9}>
+            {note.rank.next}
+          </text>
+        </g>
+      </svg>
+      {activeIndex >= 0 && <ChartTooltip bar={bars[activeIndex]!} index={activeIndex} slot={slot} y={yOf(bars[activeIndex]!.score)} width={W} height={H} exScore={exScore} bestVersion={bestVersion} />}
+    </div>
+  );
+}

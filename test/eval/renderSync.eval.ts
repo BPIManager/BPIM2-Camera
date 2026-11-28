@@ -4,8 +4,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { ChevronUp, Download, RefreshCw } from "lucide-react";
 import { it } from "vitest";
 import Button from "@/components/ui/button";
-import SyncTargetMenu from "@/features/result/SyncTargetMenu";
-import { SERVICE_ICONS, ServiceIcon, type SyncService } from "@/features/result/SyncServices";
+import SyncTargetMenu from "@/components/partials/modal/ResultDrawer/SyncTargetMenu";
+import ServiceIcon from "@/components/partials/modal/ResultDrawer/ServiceIcon";
+import { SERVICE_ICONS, type SyncService } from "@/components/partials/modal/ResultDrawer/syncServices";
 
 /** 同期ボタンと送り先のメニューの見た目を、静的な HTML にする（ヘッドレスの Chrome でスクリーンショットを撮る用）。ONLY=menu で、メニューを開いたものだけ: OUT=<path> pnpm eval renderSync */
 const bpim2 = (over: Partial<SyncService> = {}): SyncService => ({ id: "bpim2", ...SERVICE_ICONS.bpim2, on: true, blocked: null, ...over });

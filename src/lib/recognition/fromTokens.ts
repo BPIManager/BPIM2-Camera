@@ -13,8 +13,7 @@ export function guessTitle(tokens: readonly OcrToken[]): string | null {
 }
 
 /**
- * OCR トークンから読み取り結果を組み立てる。
- * 譜面は難易度＋レベル＋ノーツ数で絞り、ノーツ数が分かれば判定内訳と EX を検算で解く。
+ * OCR トークンから読み取り結果を組み立てる。譜面は難易度＋レベル＋ノーツ数で絞り、ノーツ数が分かれば判定内訳と EX を検算で解く。
  * EX を裏付けられないときは確信度を下げ、候補だけを返す。
  */
 export function rawFromTokens(tokens: readonly OcrToken[], master: readonly SongMasterEntry[]): RawResult | null {

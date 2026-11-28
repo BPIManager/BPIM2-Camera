@@ -86,9 +86,7 @@ function generate(o: Observations): Raw[] {
 }
 
 /**
- * 複数の独立した読みから EX スコアを決める。
- * ノーツ数から EX の範囲と DJ LEVEL の基準点が分かるので、ありえない値を先に除き、
- * 残った値を、独立した情報源の重みの合計で比べる。
+ * 複数の独立した読みから EX スコアを決める。ノーツ数から EX の範囲と DJ LEVEL の基準点が分かるので、ありえない値を先に除き、残った値を独立した情報源の重みの合計で比べる。
  * 重み 2 以上（独立した裏付け 2 つ以上）で、次点と 1 以上差があるときだけ確定する。
  */
 export function decideExScore(o: Observations): ConsensusResult {

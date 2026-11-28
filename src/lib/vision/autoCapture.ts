@@ -6,9 +6,8 @@ import type { OcrLine } from "@/lib/recognition/paddle/engine";
  */
 
 /**
- * 動かしているとみなす、2 フレーム間の平均絶対差（0〜255）の上限。
- * 小さく（幅 32px に）縮めたフレームで比べるので、手持ちの揺れや画面のちらつきでは超えない。
- * 大きく動かしている間の OCR を省くだけの、ゆるい足切り（文字が出ているかは OCR 自身が見る）。実機で調整する値
+ * 動かしているとみなす、2 フレーム間の平均絶対差（0〜255）の上限。幅 32px に縮めたフレームで比べるので、手持ちの揺れや画面のちらつきでは超えない。
+ * 大きく動かしている間の OCR を省くだけのゆるい足切り（文字が出ているかは OCR 自身が見る）。実機で調整する値。
  */
 export const STILL_MAX_DIFF = 16;
 /** 下見に使う、縮めたフレームの横幅（px）。小さいほど、手ブレに強い */
@@ -24,8 +23,7 @@ export const UNCHANGED_MAX_DIFF = 3;
 export const RECHECK_INTERVAL_MS = 3000;
 
 /**
- * 下見の OCR を省いてよいか。前回の下見で「枠に画面が合っていない」と出て、そのあと画面がほとんど変わらず、
- * まだ間もないとき（リザルト以外の景色を静止して映している間、OCR を回し続けないため）。
+ * 下見の OCR を省いてよいか。前回「枠に画面が合っていない」で、画面がほとんど変わらず、まだ間もないとき（リザルト以外の景色を静止して映している間、OCR を回し続けないため）。
  * 前回が「合っている」のときは省かない（連続して合っていることを、毎回確かめて撮影するため）。
  */
 export function canSkipRead(last: { plausible: boolean; diff: number; at: number } | null, now: number): boolean {
@@ -59,10 +57,8 @@ export interface Plausibility {
 }
 
 /**
- * 各枠に、それらしい文字があるか。
- * - スコア枠: 数字が 3 桁以上（EX スコアは 3〜4 桁）
- * - 曲名枠: 難易度の語がある。または、2 行以上で、ある程度の文字数がある（曲名＋譜面の表記）
- * - 判定枠: 数字の塊が 4 つ以上、数字が 5 桁分以上、または項目名（GREAT・GOOD・BAD・POOR）が 2 種類以上
+ * 各枠に、それらしい文字があるか。スコア枠: 数字が 3 桁以上 / 曲名枠: 難易度の語がある、または 2 行以上である程度の文字数がある。
+ * 判定枠: 数字の塊が 4 つ以上、数字が 5 桁分以上、または項目名（GREAT・GOOD・BAD・POOR）が 2 種類以上。
  */
 export function screenPlausible(reads: RegionReads): Plausibility {
   const score = digitsIn(textOf(reads.score)).length >= 3;

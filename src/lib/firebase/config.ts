@@ -1,9 +1,8 @@
 import { initializeApp } from "firebase/app";
 
 /**
- * BPIM2 と同じ Firebase プロジェクト。Web API キーは公開情報（クライアントに埋め込まれる識別子）。
- * authDomain はこのアプリ自身のホストにする。`/__/auth/*` を bpimv2.firebaseapp.com へ中継（vite.config.ts / README 参照）し、
- * ブラウザの保存領域の分離（別ドメインの iframe では、リダイレクトの結果を受け取れない）を避ける。
+ * BPIM2 と同じ Firebase プロジェクト（Web API キーは公開情報）。authDomain はこのアプリ自身のホストにし、`/__/auth/*` を bpimv2.firebaseapp.com へ中継する（vite.config.ts / README 参照）。
+ * 別ドメインの iframe ではリダイレクトの結果を受け取れない、ブラウザの保存領域の分離を避けるため。
  */
 export const firebaseApp = initializeApp({
   apiKey: "AIzaSyAIlzzxI0kZtIe4vvjSIiRwfqSQVZtbluM",

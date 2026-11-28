@@ -55,9 +55,8 @@ export function mergeReads(reads: readonly JudgeRead[]): JudgeRead[] {
 }
 
 /**
- * 判定表の読みから、PG・GR を決める。ラベル（PGREAT・GREAT）が読めていればそれに従う。
- * 数字だけの枠のときは、読めた数字をすべて集め、「PG × 2 ＋ GR ＝ スコア欄の読み」になる組み合わせ（PG > GR）が
- * ちょうど 1 つあればそれを採る。スコア欄と独立した読みの一致なので、裏付けになる。
+ * 判定表の読みから PG・GR を決める。ラベル（PGREAT・GREAT）が読めていればそれに従い、数字だけの枠なら、「PG × 2 ＋ GR ＝ スコア欄の読み」になる組（PG > GR）がちょうど 1 つあるときに採る。
+ * スコア欄と独立した読みの一致なので、裏付けになる。
  */
 export function judgeFromReads(reads: readonly (readonly OcrLine[])[], scores: ReadonlySet<number>): Judge | undefined {
   for (const lines of reads) {

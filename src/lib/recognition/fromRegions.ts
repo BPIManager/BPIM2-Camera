@@ -110,11 +110,8 @@ export function chartResolvedByHints(titleTokens: readonly OcrToken[], master: r
 export const TRUSTED_SCORE_CONFIDENCE = 95;
 
 /**
- * 判定表の枠で読めた数字から、PG・GR の組み合わせの EX（PG×2＋GR）を作り、スコア欄の読みと 1 桁違い以内のものを返す。
- * 偶然の一致を避けるため、PG＋GR はノーツ数の 90〜100%、PG > GR を条件にする（実際のリザルトでは、
- * GOOD 以下はノーツ数の 1 割に満たないことがほとんど）。
- * 1 桁違いの相手のスコア欄の読みが十分に確か（TRUSTED_SCORE_CONFIDENCE 以上）なら、その値は採らない。
- * 判定表の数字は小さく、スコア欄より読み違えやすい（実機で 2829（確度 98）を 2827、2338 を 2238 と誤確定した。#3）
+ * 判定表で読めた数字から PG・GR の組（EX = PG×2＋GR）を作り、スコア欄の読みと 1 桁違い以内のものを返す。偶然の一致を避けるため、PG＋GR はノーツ数の 90〜100%、PG > GR を条件にする。
+ * 判定表の数字は小さく読み違えやすいので、1 桁違いの相手のスコア欄の読みが十分に確か（TRUSTED_SCORE_CONFIDENCE 以上）なら、その値は採らない（実機で 2829 を 2827 と誤確定した #3）。
  */
 export function approximatePairs(
   pool: readonly JudgeRead[],

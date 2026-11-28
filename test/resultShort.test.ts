@@ -1,8 +1,8 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import BpiChart from "@/features/result/BpiChart";
-import ResultChips from "@/features/result/ResultChips";
+import BpiChart from "@/components/partials/modal/ResultDrawer/SongTabs/BpiChart";
+import ResultChips from "@/components/partials/modal/ResultDrawer/ResultChips";
 import DifficultyBadge, { chartCode } from "@/components/ui/difficulty-badge";
 import { LAMPS, lampShort, optionShort } from "@/lib/result/shortCodes";
 import { barIndexAt, tipFor } from "@/lib/bpi/chartTip";

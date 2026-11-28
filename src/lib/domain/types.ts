@@ -27,11 +27,8 @@ export interface JudgeCounts {
 }
 
 /**
- * BPI の算出状態。
- * - calculated: API で算出済み
- * - unsupported-level: ☆10以下など BPI 算出対象外
- * - pending: 通信できず未算出（復帰後に計算）
- * - error: 曲未登録・ノーツ数不一致などで算出できなかった
+ * BPI の算出状態。calculated: 算出済み / unsupported-level: ☆10以下など対象外 / pending: 通信できず未算出（復帰後に計算）
+ * / error: 曲未登録・ノーツ数不一致などで算出できなかった。
  */
 export type BpiStatus = "calculated" | "unsupported-level" | "pending" | "error";
 

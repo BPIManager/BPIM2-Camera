@@ -1,9 +1,8 @@
 import type { CanonicalLayout } from "./autoFrame";
 
 /**
- * 基準の写真（リザルト画面を撮った 1080×1920 の写真）での、手がかりの文字と撮影枠の位置（画素）。
- * 実機で撮った 89 枚（internal/captures）から求めた（pnpm eval autoFrame で作り直せる）。
- * 手がかりは、各写真の位置を基準の写真に戻した中央値。枠は、各写真で撮影に使った枠を同じく戻した中央値
+ * 基準の写真（リザルト画面を撮った 1080×1920）での、手がかりの文字と撮影枠の位置（画素）。実機で撮った 89 枚（internal/captures）から求めた（pnpm eval autoFrame で作り直せる）。
+ * 手がかりは各写真の位置を基準の写真に戻した中央値で、枠は撮影に使った枠を同じく戻した中央値。
  */
 export const CANONICAL_LAYOUT: CanonicalLayout = {
   "anchors": {

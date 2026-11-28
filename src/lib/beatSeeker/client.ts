@@ -2,9 +2,8 @@ import type { ClearType, Difficulty } from "@/lib/domain/types";
 import { LATEST_VERSION } from "@/lib/bpi/client";
 
 /**
- * beat-seeker の外部連携 API（docs: camera-score-api.md）。トークンは端末にだけ置き、ブラウザから直接呼ぶ（BPIM2 の中継は通さない）。
- * 開発サーバー（localhost・tailscale）は beat-seeker の CORS の許可リストにないので、開発中だけ vite の中継（/beat-seeker-api）を通す。
- * 中継は手元の PC の開発サーバーで、本番のビルドは直接呼ぶ
+ * beat-seeker の外部連携 API。トークンは端末にだけ置き、ブラウザから直接呼ぶ（BPIM2 の中継は通さない）。
+ * 開発サーバー（localhost・tailscale）は CORS の許可リストにないので、開発中だけ vite の中継（/beat-seeker-api）を通す。
  */
 export const BEAT_SEEKER_API = import.meta.env.DEV ? "/beat-seeker-api" : "https://beat-seeker.onrender.com";
 

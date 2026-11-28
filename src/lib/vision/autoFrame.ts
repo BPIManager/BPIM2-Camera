@@ -2,9 +2,8 @@ import { editDistance } from "@/lib/songs/normalize";
 import type { GuideKey, GuideLayout, NormRect } from "./guides";
 
 /**
- * 取り込んだ画像（リザルト画面の写真・スクリーンショット）に、撮影枠（スコア・曲名・判定）を自動で置く。
- * 画像全体を 1 回 OCR して、位置の決まった文字（判定の見出し・「SCORE」・難易度・「NOTES」など）を探し、
- * 基準の写真での位置と重なるよう、拡大・回転・移動（相似変換）を当てはめる。基準の写真での枠を、同じ変換で移して置く。
+ * 取り込んだ画像に、撮影枠（スコア・曲名・判定）を自動で置く。画像全体を 1 回 OCR して、位置の決まった文字（判定の見出し・「SCORE」・難易度・「NOTES」など）を探し、
+ * 基準の写真での位置と重なるよう拡大・回転・移動（相似変換）を当てはめて、基準の写真での枠を同じ変換で移す。
  */
 
 /** OCR の 1 行（位置は画素） */
@@ -42,9 +41,8 @@ interface Point {
 }
 
 /**
- * 見出しの文字の決まりと、どの端を位置に使うか。
- * 左の欄の項目名（CLEAR TYPE・DJ LEVEL・SCORE・MISS COUNT）は、写真の端で左が切れやすいので、右端を使い、末尾だけ読めていればよい。
- * 判定の見出しは、右の数字とつながって読まれることがあるので左端。「NOTES」は右寄せなので右端
+ * 見出しの文字の決まりと、どの端を位置に使うか。左の欄の項目名は、写真の端で左が切れやすいので右端（末尾だけ読めていればよい）、判定の見出しは右の数字とつながるので左端、
+ * 「NOTES」は右寄せなので右端。
  */
 const PATTERNS: { kind: Exclude<AnchorKind, "great1" | "great2"> | "great"; re: RegExp; edge: "left" | "right" }[] = [
   { kind: "best", re: /ベスト/, edge: "left" },
@@ -75,9 +73,8 @@ function looksLikeUi(text: string): boolean {
 }
 
 /**
- * OCR の行から、位置の手がかりになる文字を探す。画像の端で切れている（端に接している）ものは、位置がずれるので使わない。
- * titleScore があれば、曲データの曲名に最もよく一致する行も、曲名の位置（右寄せなので右端）として使う。
- * 難易度・ノーツ数の行は小さく、斜めの写真では読めないことが多いが、曲名は大きいので読めやすい
+ * OCR の行から、位置の手がかりになる文字を探す（画像の端で切れているものは位置がずれるので使わない）。titleScore があれば、曲名に最もよく一致する行も曲名の位置（右寄せなので右端）に使う。
+ * 難易度・ノーツ数の行は小さく、斜めの写真では読めないことが多いが、曲名は大きいので読みやすい。
  */
 export function findAnchors(lines: readonly ScanLine[], size: { width: number; height: number }, titleScore?: (text: string) => number): Anchor[] {
   const found = new Map<string, Anchor[]>();

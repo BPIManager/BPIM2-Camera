@@ -246,9 +246,8 @@ export function splitInto(mask: Uint8Array, w: number, box: Box, n: number): Box
 }
 
 /**
- * マスクから数字列を切り出して左から順に返す。
- * 小さいノイズを除いたうえで、「隣り合い、高さが揃い、少しずつ上下にずれてもよい成分」の
- * 最も長い連鎖を数字列とみなす（撮影の傾きで行が斜めになっても追える。飾りや差分表示は連鎖から外れる）。
+ * マスクから数字列を切り出して左から順に返す。小さいノイズを除き、「隣り合い、高さが揃い、少しずつ上下にずれてもよい成分」の最も長い連鎖を数字列とみなす。
+ * 撮影の傾きで行が斜めになっても追え、飾りや差分表示は連鎖から外れる。
  */
 export function segmentGlyphs(mask: Uint8Array, w: number, h: number): Glyph[] {
   const boxes = mergeFragments(components(mask, w, h))

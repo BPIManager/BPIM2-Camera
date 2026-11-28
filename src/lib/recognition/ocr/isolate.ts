@@ -1,8 +1,7 @@
 import { chainGlyphs, components, mergeFragments } from "../glyphs/segment";
 
 /**
- * 色で抜き出した画像（文字が黒・背景が白）から、数字の列だけを残す。
- * 数字のすぐ隣にある NEW RECORD のバッジ（水色）などは、数字とは大きさや高さが合わず、列に入らないので消える。
+ * 色で抜き出した画像（文字が黒・背景が白）から、数字の列だけを残す。隣の NEW RECORD のバッジ（水色）などは、大きさや高さが数字と合わず列に入らないので消える。
  * 数字の列が見つからなければ（3 桁未満）、そのまま返す。
  */
 export function isolateDigitRow(px: Uint8ClampedArray<ArrayBuffer>, w: number, h: number): Uint8ClampedArray<ArrayBuffer> {

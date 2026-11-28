@@ -21,9 +21,8 @@ export interface OcrSetup {
 }
 
 /**
- * 処理の種類に合わせて、Worker と認識器を用意する。
- * - gpu: Worker 1 つ（GPU は 1 回ずつしか読めないので、分けても速くならない）
- * - cpu: 曲名と、スコア欄・判定表を、別々の Worker で同時に読む（実機で約 25% 速い）。スコア欄・判定表は先読みし、要らなくなった分は取り消す
+ * 処理の種類に合わせて、Worker と認識器を用意する。gpu: Worker 1 つ（GPU は 1 回ずつしか読めない）。
+ * cpu: 曲名と、スコア欄・判定表を別々の Worker で同時に読む（実機で約 25% 速い）。スコア欄・判定表は先読みし、要らなくなった分は取り消す。
  */
 export function createOcrSetup(backend: OcrBackend, getMaster: () => readonly SongMasterEntry[]): OcrSetup {
   const ep = backend === "gpu" ? "webgpu" : "wasm";

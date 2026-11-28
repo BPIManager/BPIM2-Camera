@@ -4,8 +4,7 @@ import { PENDING_EMAIL_KEY, isValidEmail, normalizeEmail } from "@/lib/firebase/
 import { requestMagicLink } from "@/lib/firebase/magicLink";
 
 /**
- * 隔離（COOP/COEP）していないページで、リダイレクト方式のサインインを行う。
- * 往路：provider を受けて Firebase へ遷移。復路：結果を受け取り、元の画面へ戻る。
+ * 隔離（COOP/COEP）していないページで、リダイレクト方式のサインインを行う（往路は provider を受けて Firebase へ遷移、復路は結果を受け取って元の画面へ戻る）。
  * 結果は Firebase の保存先（IndexedDB）に残るので、アプリ本体は戻ったときに復元する。
  */
 const params = new URLSearchParams(location.search);

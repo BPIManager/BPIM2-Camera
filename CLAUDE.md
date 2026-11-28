@@ -11,4 +11,10 @@ beatmania IIDX のリザルト画面を撮影/取り込みして OCR し、BPI �
 
 ## ルール（`.claude/rules/`）
 
-bpim2 から継承。`git-workflow.md` のみ本リポジトリ向けに master 運用へ調整済み。
+bpim2 から継承（`coding-conventions.md`・`components.md`・`design-guidelines.md` など）。`git-workflow.md` のみ本リポジトリ向けに master 運用へ調整済み。`db-layer.md` は DB 層がないため持たない。
+
+## ディレクトリ構成（bpim2 準拠）
+
+- `src/components/ui/`: shadcn/ui。`src/components/partials/{features,common,modal,shell}/<名前>/`: 画面の部品（`index.tsx` にロジック、`ui.tsx` に副作用のない表示。詳細は `components.md`）
+- `src/hooks/<ドメイン>/`: ドメインごとのフック（横断的なものは `common/`）。ドメインは `src/lib/` と同じ分け方
+- `src/lib/<ドメイン>/`: ロジック・型。UI（React）に依存しない

@@ -77,8 +77,7 @@ export function inferSide(layout: GuideLayout): PlaySide {
 export type GuideRects = Record<GuideKey, Rect>;
 
 /**
- * 枠の基準になる矩形。キャリブレーションに使った写真の縦横比（幅 / 高さ）で、表示領域に収まる最大の矩形を中央に置く。
- * 枠は写真に対する割合で保存しているので、写真とカメラの縦横比が違っても、写真と同じ構図で撮れば枠が合う。
+ * 枠の基準になる矩形。キャリブレーションに使った写真の縦横比で、表示領域に収まる最大の矩形を中央に置く（枠は写真に対する割合で保存しているので、縦横比が違っても同じ構図で撮れば合う）。
  * 縦横比が未設定（キャリブレーション前）なら表示領域の全体。
  */
 export function referenceRect(view: Size, aspect?: number | null): Rect {

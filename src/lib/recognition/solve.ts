@@ -8,8 +8,7 @@ export interface JudgeSolution {
 }
 
 /**
- * OCR で拾った数字の集合から、ノーツ数と整合する判定内訳を探す。
- * 制約: PG+GR+GD+BD+POOR = notes。EX = PG×2+GR が数字集合にも現れれば確度が高い。
+ * OCR で拾った数字の集合から、ノーツ数と整合する判定内訳を探す。制約は PG+GR+GD+BD+POOR = notes で、EX = PG×2+GR が集合にも現れれば確度が高い。
  * 読み落とされやすい 0 は集合になくても使える。
  */
 export function solveJudge(numbers: readonly number[], notes: number): JudgeSolution[] {
