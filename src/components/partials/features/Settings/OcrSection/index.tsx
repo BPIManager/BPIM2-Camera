@@ -1,5 +1,5 @@
 import { useOcrBenchmark } from "@/hooks/recognition/useOcrBenchmark";
-import type { Settings } from "@/lib/storage/settings";
+import type { Settings } from "@/types/storage";
 import OcrSectionUi from "./ui";
 
 /** 読み取りの処理（GPU / CPU）の設定。ベンチマークを走らせて、結果を設定に保存する */

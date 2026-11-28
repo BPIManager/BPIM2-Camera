@@ -1,11 +1,4 @@
-/** 切り出した 1 文字。0〜1 の濃度ベクトル（GLYPH_W × GLYPH_H） */
-export interface Glyph {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  vector: number[];
-}
+import type { Glyph, Box } from "@/types/recognition";
 
 export const GLYPH_W = 28;
 export const GLYPH_H = 18;
@@ -32,14 +25,6 @@ export function colorMask(rgba: Uint8ClampedArray, pred: (r: number, g: number, 
   const out = new Uint8Array(rgba.length / 4);
   for (let i = 0, p = 0; i < out.length; i++, p += 4) out[i] = pred(rgba[p], rgba[p + 1], rgba[p + 2]) ? 1 : 0;
   return out;
-}
-
-export interface Box {
-  x0: number;
-  y0: number;
-  x1: number;
-  y1: number;
-  area: number;
 }
 
 /**

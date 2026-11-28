@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Check, ChevronUp, Download, Loader2, RefreshCw } from "lucide-react";
 import Button from "@/components/ui/button";
-import type { SyncTarget } from "@/lib/bpi/syncTarget";
+import type { SyncTarget } from "@/types/bpi";
 import { cn } from "@/lib/utils";
 import ServiceIcon from "./ServiceIcon";
 import SyncTargetMenu from "./SyncTargetMenu";

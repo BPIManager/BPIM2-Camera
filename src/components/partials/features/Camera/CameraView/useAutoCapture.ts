@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { logDebug } from "@/lib/debug/ocrLog";
-import type { OcrBackend } from "@/lib/recognition/ocrSetup";
+import type { OcrBackend } from "@/types/recognition";
 import { createOcrWorker, WorkerOcrEngine } from "@/lib/recognition/paddle/workerEngine";
 import {
   AutoCaptureGate,
@@ -9,11 +9,9 @@ import {
   STILL_MAX_DIFF,
   screenPlausible,
 } from "@/lib/vision/autoCapture";
-import { frameDiff, type Gray } from "@/lib/vision/frame";
-import type { Size } from "@/lib/vision/framing";
-import type { GuideRects } from "@/lib/vision/guides";
-import type { PreviewRegions } from "@/hooks/camera/useFrameGrabber";
-import type { Rect } from "@/lib/vision/framing";
+import { frameDiff } from "@/lib/vision/frame";
+import type { Gray, Size, GuideRects, Rect } from "@/types/vision";
+import type { PreviewRegions } from "@/types/camera";
 import { overlap, snapJudgeFrame } from "@/lib/vision/judgeSnap";
 
 interface Args {

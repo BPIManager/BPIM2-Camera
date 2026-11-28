@@ -1,13 +1,5 @@
 import { getDb } from "@/lib/storage/db";
-import type { BeatSeekerMe } from "./client";
-
-/** 端末に保存した beat-seeker の連携。トークンと、確かめたときの持ち主・権限 */
-export interface BeatSeekerLink {
-  token: string;
-  me: BeatSeekerMe;
-  /** 保存した（確かめた）時刻（ms） */
-  verifiedAt: number;
-}
+import type { BeatSeekerLink } from "@/types/beatSeeker";
 
 /** IndexedDB の meta ストアのキー。トークンは端末の外（BPIM2・学習データの送信など）には出さない */
 const KEY = "beatSeekerLink";

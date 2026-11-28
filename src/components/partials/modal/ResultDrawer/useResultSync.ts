@@ -2,11 +2,13 @@ import { useState } from "react";
 import { toast } from "sonner";
 import type { User } from "firebase/auth";
 import { useBeatSeekerLink } from "@/hooks/beatSeeker/useBeatSeekerLink";
-import { revertErrorMessage, useBeatSeekerSync, type BeatSeekerSyncStatus } from "@/hooks/beatSeeker/useBeatSeekerSync";
+import { revertErrorMessage, useBeatSeekerSync } from "@/hooks/beatSeeker/useBeatSeekerSync";
+import type { BeatSeekerSyncStatus } from "@/types/beatSeeker";
 import { useBpimSync } from "@/hooks/bpi/useBpimSync";
 import { WRITE_SCOPE } from "@/lib/beatSeeker/client";
-import { syncTargetLabel, syncVersionOf, type SyncTarget } from "@/lib/bpi/syncTarget";
-import type { ResultRecord } from "@/lib/domain/types";
+import { syncTargetLabel, syncVersionOf } from "@/lib/bpi/syncTarget";
+import type { SyncTarget } from "@/types/bpi";
+import type { ResultRecord } from "@/types/domain";
 import { beatSeekerBlockedReason, beatSeekerPlay, type BeatSeekerPreviewState } from "./BeatSeekerPreview";
 import { SERVICE_ICONS, type ServiceId, type SyncService } from "./syncServices";
 

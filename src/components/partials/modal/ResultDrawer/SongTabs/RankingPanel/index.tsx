@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useRemote } from "@/hooks/common/useRemote";
 import { LATEST_VERSION } from "@/lib/bpi/client";
-import { fetchGlobalRanking, fetchRivalRanking, rankWithSelf, type SelfInfo } from "@/lib/bpi/songData";
-import type { ChartRef } from "@/lib/domain/types";
+import { fetchGlobalRanking, fetchRivalRanking, rankWithSelf } from "@/lib/bpi/songData";
+import type { SelfInfo } from "@/types/bpi";
+import type { ChartRef } from "@/types/domain";
 import RankingPanelUi, { type Scope } from "./ui";
 
 interface Props {

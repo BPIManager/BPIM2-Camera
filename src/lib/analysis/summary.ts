@@ -1,39 +1,13 @@
-import type { ChartRef, ResultRecord } from "@/lib/domain/types";
+import type { ChartRef, ResultRecord } from "@/types/domain";
 
+import type { RadarTop, Mean, CategorySummary, RadarCategory } from "@/types/analysis";
 /** 楽曲のレーダーの項目（BPIM2 と同じ並び） */
 export const RADAR_CATEGORIES = ["NOTES", "CHORD", "PEAK", "CHARGE", "SCRATCH", "SOFLAN"] as const;
-export type RadarCategory = (typeof RADAR_CATEGORIES)[number];
-
-/** 譜面 → 最も高いレーダーの項目。データは SP の ☆11・☆12（BPIM2 の topElements）だけ */
-export type RadarTop = ReadonlyMap<string, RadarCategory>;
-
 export const radarKey = (chart: Pick<ChartRef, "title" | "difficulty">) => `${chart.title}___${chart.difficulty}`;
 
 export function radarOf(chart: ChartRef, top: RadarTop): RadarCategory | null {
   if (chart.playStyle !== "SP") return null;
   return top.get(radarKey(chart)) ?? null;
-}
-
-/** 平均と、平均のもとになった件数 */
-export interface Mean {
-  value: number;
-  n: number;
-}
-
-export interface CategorySummary {
-  category: RadarCategory;
-  /** プレー（記録）の数 */
-  plays: number;
-  /** 譜面の数（同じ譜面を何度もプレーしても 1） */
-  charts: number;
-  /** BPI の平均（算出できた記録だけ） */
-  bpi: Mean | null;
-  /** スコア率（EX ÷ 理論値）の平均。0〜1 */
-  scoreRate: Mean | null;
-  /** FAST 率（FAST ÷（FAST＋SLOW））の平均。FAST・SLOW を入力した記録だけ。0〜1 */
-  fastRate: Mean | null;
-  /** ミスカウントの平均。入力（読み取り）した記録だけ */
-  missCount: Mean | null;
 }
 
 const mean = (xs: readonly number[]): Mean | null => (xs.length === 0 ? null : { value: xs.reduce((a, b) => a + b, 0) / xs.length, n: xs.length });

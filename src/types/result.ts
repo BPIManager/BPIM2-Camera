@@ -1,8 +1,6 @@
-import type { OcrTrace } from "@/lib/recognition/recognizer";
-import type { RawResult } from "@/lib/domain/types";
-import type { Resolution } from "@/lib/recognition/resolve";
-import type { GuideKey } from "@/lib/vision/guides";
-import type { PanelRegion } from "@/lib/vision/panelRegions";
+import type { RawResult } from "@/types/domain";
+import type { OcrTrace, Resolution } from "@/types/recognition";
+import type { GuideKey, PanelRegion } from "@/types/vision";
 
 /** 撮影・取り込み 1 回分の読み取り途中の状態 */
 export interface Draft {
@@ -18,3 +16,8 @@ export interface Draft {
   raw: RawResult | null;
   resolution: Resolution | null;
 }
+
+/** 結果画面の、上のタブ。BPI（チャート・履歴・ランキング）か、beat-seeker */
+export type ResultTab = "bpi" | "beat-seeker";
+
+export type CaptureSource = Draft["source"];

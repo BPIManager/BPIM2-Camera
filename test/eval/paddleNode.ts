@@ -1,6 +1,6 @@
 import { PaddleOcrService, V6_MEDIUM_MODEL, V6_SMALL_MODEL, V6_TINY_MODEL } from "ppu-paddle-ocr";
 import { createCanvas, ImageData as NapiImageData } from "@napi-rs/canvas";
-import type { OcrEngine, OcrImage, OcrLine } from "@/lib/recognition/paddle/engine";
+import type { OcrEngine, OcrImage, OcrLine } from "@/types/recognition";
 
 /** 画素で渡されたときは、キャンバスに描いて渡す */
 export function toNodeInput(image: OcrImage) {

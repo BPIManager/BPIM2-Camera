@@ -1,6 +1,6 @@
-import type { ClearType, Difficulty } from "@/lib/domain/types";
 import { LATEST_VERSION } from "@/lib/bpi/client";
 
+import type { BeatSeekerMe, MeResult, BeatSeekerPlay, BeatSeekerPreview, PreviewResult, RegisterResult, RevertResult } from "@/types/beatSeeker";
 /**
  * beat-seeker の外部連携 API。トークンは端末にだけ置き、ブラウザから直接呼ぶ（BPIM2 の中継は通さない）。
  * 開発サーバー（localhost・tailscale）は CORS の許可リストにないので、開発中だけ vite の中継（/beat-seeker-api）を通す。
@@ -15,19 +15,6 @@ export const TOKEN_PREFIX = "bs_live_";
 
 /** スコアを登録できる権限 */
 export const WRITE_SCOPE = "scores:write";
-
-/** トークンの持ち主と権限（GET /me） */
-export interface BeatSeekerMe {
-  iidxId: string;
-  displayName: string;
-  scopes: string[];
-}
-
-export type MeResult =
-  | { kind: "ok"; me: BeatSeekerMe }
-  /** トークンが無い・無効・失効・期限切れ */
-  | { kind: "invalid" }
-  | { kind: "error"; message: string };
 
 /**
  * サーバーが止まっていると、起きるまで数十秒かかることがある（Render）。それより長く待っても返らなければ諦める
@@ -60,52 +47,6 @@ export const normalizeToken = (text: string) => text.trim();
 
 /** トークンの形が正しいか（bs_live_ で始まり、空白を含まない） */
 export const looksLikeToken = (token: string) => token.startsWith(TOKEN_PREFIX) && token.length > TOKEN_PREFIX.length && !/\s/.test(token);
-
-/** beat-seeker に送る、1 プレー分の内容（preview・登録で共通） */
-export interface BeatSeekerPlay {
-  /** 公式 CSV の曲名表記と完全一致する曲名 */
-  title: string;
-  difficulty: Difficulty;
-  exScore: number;
-  /** PGREAT・GREAT は両方送るか、両方送らない。EX と合わないと 400 になるので、合うときだけ渡す */
-  judge: { pgreat: number; great: number } | null;
-  clearType: ClearType;
-  missCount: number | null;
-}
-
-/** 数値の変動（登録前・登録後・差分） */
-interface Change {
-  before: number | null;
-  after: number | null;
-}
-
-/** BEAT-PT・Rate-Tier の変動。chart はこの譜面単体（対象外の譜面は null）、total は上位譜面の合計、tier はティア名 */
-export interface PtChange {
-  chart: Change | null;
-  total: Change & { delta: number | null };
-  tier: { before: string | null; after: string | null };
-}
-
-/** 登録した場合の結果と変動幅（POST /scores/preview）。何も保存されない */
-export interface BeatSeekerPreview {
-  chart: { title: string; level: number; unofficialLevel: string | null };
-  /** 項目ごとに、記録が伸びるか */
-  improved: { exScore: boolean; clearType: boolean; missCount: boolean };
-  /** 登録すると記録が書き換わるか */
-  willUpdate: boolean;
-  beatPt: PtChange;
-  ratePt: PtChange;
-}
-
-export type PreviewResult =
-  | { kind: "ok"; preview: BeatSeekerPreview }
-  /** トークンが無効（401） */
-  | { kind: "invalid" }
-  /** 回数制限（429） */
-  | { kind: "rate-limited" }
-  /** 送った内容を受け付けない（400・404）。code は beat-seeker のエラーコード（CHART_NOT_FOUND など）、message は表示してよい日本語 */
-  | { kind: "rejected"; code: string; message: string }
-  | { kind: "error"; message: string };
 
 /**
  * 判定内訳（PGREAT・GREAT）を、送ってよいときだけ返す。beat-seeker は PGREAT×2+GREAT = EX と PGREAT+GREAT ≦ ノーツ数を検算し、
@@ -157,18 +98,6 @@ export async function previewBeatSeekerScore(token: string, play: BeatSeekerPlay
   }
 }
 
-/** 登録の結果（POST /scores）。updated が false なら、どの記録も伸びず、何も書き換えていない */
-export type RegisterResult =
-  | { kind: "ok"; submissionId: number; updated: boolean; duplicate: boolean }
-  /** トークンが無効（401） */
-  | { kind: "invalid" }
-  /** 登録の権限がない（403。「読み取りのみ」で発行したトークン） */
-  | { kind: "forbidden" }
-  | { kind: "rate-limited" }
-  /** 送った内容を受け付けない（400・404）。message は表示してよい日本語 */
-  | { kind: "rejected"; code: string; message: string }
-  | { kind: "error"; message: string };
-
 /** 撮影日時を、+09:00 付きの ISO 8601 にする（beat-seeker は +09:00 を求める。例 2026-11-28T21:03:00+09:00） */
 export function toJstIso(ms: number): string {
   const d = new Date(ms + 9 * 3600_000);
@@ -200,15 +129,6 @@ export async function registerBeatSeekerScore(token: string, play: BeatSeekerPla
     return { kind: "error", message: "beat-seeker に接続できませんでした" };
   }
 }
-
-/** 取り消しの結果（DELETE /scores/submissions/{id}） */
-export type RevertResult =
-  | { kind: "ok" }
-  /** あとから別の登録や取り込みで記録が変わっていて、取り消せない（409 CHANGED_SINCE）／すでに取り消し済み（409 ALREADY_REVERTED） */
-  | { kind: "conflict"; code: string; message: string }
-  | { kind: "invalid" }
-  | { kind: "forbidden" }
-  | { kind: "error"; message: string };
 
 /** 登録を取り消し、その譜面の記録を登録前の状態に戻す（その譜面の記録が、登録直後のままのときだけ） */
 export async function revertBeatSeekerSubmission(token: string, submissionId: number, fetchImpl: typeof fetch = fetch, timeoutMs = PREVIEW_TIMEOUT_MS): Promise<RevertResult> {

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { loadBeatSeekerLink, subscribeBeatSeekerLink, type BeatSeekerLink } from "@/lib/beatSeeker/token";
+import { loadBeatSeekerLink, subscribeBeatSeekerLink } from "@/lib/beatSeeker/token";
+import type { BeatSeekerLink } from "@/types/beatSeeker";
 
 /** 端末に保存した beat-seeker の連携。読み込み中は undefined、未連携は null */
 export function useBeatSeekerLink(): BeatSeekerLink | null | undefined {

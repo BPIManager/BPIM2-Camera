@@ -1,5 +1,5 @@
 import { LoaderCircle } from "lucide-react";
-import type { BenchmarkState } from "@/hooks/recognition/useOcrBenchmark";
+import type { BenchmarkState } from "@/types/recognition";
 
 export const seconds = (ms: number) => `${(ms / 1000).toFixed(1)} 秒`;
 

@@ -1,19 +1,7 @@
-import type { Difficulty, PlayStyle } from "@/lib/domain/types";
+import type { Difficulty } from "@/types/domain";
 import { editDistance } from "@/lib/songs/normalize";
 
-export interface OcrToken {
-  text: string;
-  /** 0〜100（Tesseract の confidence） */
-  confidence: number;
-}
-
-export interface ChartHints {
-  playStyle: PlayStyle;
-  difficulty: Difficulty | null;
-  level: number | null;
-  notes: number | null;
-}
-
+import type { OcrToken, ChartHints } from "@/types/recognition";
 const DIFFICULTIES: Difficulty[] = ["BEGINNER", "NORMAL", "HYPER", "ANOTHER", "LEGGENDARIA"];
 
 /** OCR が取り違えやすい文字を数字に寄せる（O→0, I/l→1, S→5, B→8） */

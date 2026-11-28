@@ -1,4 +1,4 @@
-import type { BpiStatus, JudgeCounts } from "./types";
+import type { BpiStatus, JudgeCounts } from "@/types/domain";
 
 /** BPI を算出できる譜面レベル（BPIM2 の BPI 計算 API の対応範囲） */
 export const BPI_SUPPORTED_LEVELS: readonly number[] = [11, 12];

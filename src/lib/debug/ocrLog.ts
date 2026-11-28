@@ -1,17 +1,6 @@
-import type { OcrLine } from "@/lib/recognition/paddle/engine";
-import type { OcrTrace } from "@/lib/recognition/recognizer";
+import type { OcrLine, OcrTrace } from "@/types/recognition";
 
-export interface OcrDebugEntry {
-  title: readonly OcrLine[];
-  score: readonly (readonly OcrLine[])[];
-  judge: readonly OcrLine[];
-  /** 認識の結果（曲名・譜面・EX など）。読めなければ null */
-  result: unknown;
-  ms: number;
-  steps: OcrTrace["steps"];
-  resolvedAt: OcrTrace["resolvedAt"];
-}
-
+import type { OcrDebugEntry, DebugRecord } from "@/types/debug";
 /** 設定画面のデバッグモード。オンの間だけ、読み取り結果を貯めて画面で見られるようにする（本番ビルドでも使える） */
 let debugEnabled = false;
 export const setDebugMode = (on: boolean): void => {
@@ -22,9 +11,6 @@ export const setDebugMode = (on: boolean): void => {
 
 /** 画面で見るために貯める件数（新しい順に、これだけ残す） */
 const MAX_ENTRIES = 10;
-export interface DebugRecord extends OcrTrace {
-  at: number;
-}
 let entries: DebugRecord[] = [];
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());

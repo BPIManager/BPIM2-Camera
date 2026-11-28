@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { Size } from "@/lib/vision/framing";
+import type { Size } from "@/types/vision";
 
 /** カメラ表示領域の大きさを測り続け、変わるたびに知らせる（設定の枠調整が同じ縦横比を使うため） */
 export function useViewSize(onViewSize: (size: Size) => void) {

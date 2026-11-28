@@ -1,5 +1,5 @@
 import { RadioGroup, RadioItem } from "@/components/ui/radio-group";
-import type { PlaySide } from "@/lib/storage/settings";
+import type { PlaySide } from "@/types/storage";
 
 /**
  * プレーサイド（自動・1P・2P）の選択。設定とセットアップで使う。

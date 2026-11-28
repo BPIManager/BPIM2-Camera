@@ -4,16 +4,7 @@ import { logEvent } from "@/lib/debug/ocrLog";
 import { useFrameGrabber } from "./useFrameGrabber";
 import { useStallWatchdog } from "./useStallWatchdog";
 
-export type CameraState = "idle" | "starting" | "ready" | "denied" | "unsupported";
-
-/** ズームの範囲。digital は、端末のカメラがズームに対応していないときの代用（映像を拡大して、中央を使う） */
-export interface ZoomInfo {
-  min: number;
-  max: number;
-  step: number;
-  digital: boolean;
-}
-
+import type { CameraState, ZoomInfo } from "@/types/camera";
 const DIGITAL_ZOOM: ZoomInfo = { min: 1, max: 4, step: 0.1, digital: true };
 
 type ZoomCapabilities = MediaTrackCapabilities & { zoom?: { min: number; max: number; step?: number } };

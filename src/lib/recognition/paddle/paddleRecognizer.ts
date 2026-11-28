@@ -1,10 +1,9 @@
-import type { RawResult } from "@/lib/domain/types";
-import type { SongMasterEntry } from "@/lib/songs/types";
+import type { RawResult } from "@/types/domain";
+import type { SongMasterEntry } from "@/types/songs";
 import { isolateDigitRow } from "../ocr/isolate";
-import { maskVariant, type Variant } from "../ocr/preprocess";
+import { maskVariant } from "../ocr/preprocess";
+import type { Variant, OcrStep, OcrTrace, Recognizer, RecognizeInput, OcrEngine, OcrImage, OcrLine, PaddleRecognizerOptions } from "@/types/recognition";
 import { logOcr, toTrace } from "@/lib/debug/ocrLog";
-import type { OcrStep, OcrTrace, Recognizer, RecognizeInput } from "../recognizer";
-import type { OcrEngine, OcrImage, OcrLine } from "./engine";
 import { resolveResult } from "../resolve";
 import { rawFromPaddle } from "./fromPaddle";
 import { deskewBitmap, estimateBitmapTilt, MIN_TILT, rotateBitmap } from "./deskewBitmap";
@@ -39,28 +38,6 @@ const TITLE_PASSES: readonly { width: number; mask: Variant | null }[] = [
   { width: 1200, mask: "gray" },
   { width: 900, mask: null },
 ];
-
-export interface PaddleRecognizerOptions {
-  /** スコア欄・判定表を読む順（PASSES の名前）。既定は DEFAULT_PLAN */
-  plan?: readonly string[];
-  /** false なら、画像を PNG に符号化して渡す（既定は画素のまま渡し、符号化・復号を省く） */
-  pixels?: boolean;
-  /**
-   * スコア欄・判定表を読むエンジン（曲名とは別の Worker）。あれば、曲名を読んでいる間にスコア欄・判定表を読み進める。
-   * 実機（Android 6 コア）では、同じ種類の読みを 2 つに振り分けるより、曲名と、スコア欄・判定表で分けるほうが速い（同時に読むと 1 回ずつが遅くなるため）。
-   */
-  passEngine?: OcrEngine;
-  /**
-   * スコア欄・判定表の読みを、いくつ先まで頼んでおくか。先読みした読みは plan の順に使い、EX が確定した時点で残りは捨てるので、
-   * 結果は先読みしないときと同じになる。既定は 0（先読みしない）
-   */
-  ahead?: number;
-  /**
-   * 傾き補正のときの、傾きの求め方。title は曲名の枠から求めた傾きを使う（3 か所は同じ写真で共通。文字の行が多く、数字 1 行のスコア欄より推定しやすい）。self はそれぞれの枠から求める。
-   * auto（既定）は、曲名の枠の傾きが小さければ（補正しない大きさなら）それぞれの枠から求める。
-   */
-  tiltSource?: "title" | "self" | "auto";
-}
 
 /** 先読みの取り消しに対応したエンジン（EnginePool） */
 const canCancel = (e: OcrEngine): e is OcrEngine & { cancelPending(): void } => typeof (e as { cancelPending?: unknown }).cancelPending === "function";

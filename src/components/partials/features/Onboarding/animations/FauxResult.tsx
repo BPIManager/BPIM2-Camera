@@ -1,4 +1,4 @@
-import type { GuideLayout } from "@/lib/vision/guides";
+import type { GuideLayout } from "@/types/vision";
 import { rectStyle } from "./rectStyle";
 
 /** リザルト画面を、ごく簡単に描いたもの。スコア（水色の数字）・曲名（文字の行）・判定（小さな行）が、渡した配置の場所にある */

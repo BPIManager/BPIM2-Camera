@@ -6,7 +6,7 @@ import { pickTitleLine } from "@/lib/recognition/paddle/fromPaddle";
 import { digitRuns, parseJudgeLines } from "@/lib/recognition/paddle/parse";
 import { parseChartHints } from "@/lib/recognition/tokens";
 import { matchChart } from "@/lib/songs/matcher";
-import type { SongMasterEntry } from "@/lib/songs/types";
+import type { SongMasterEntry } from "@/types/songs";
 import { createNodeEngine } from "./paddleNode";
 
 const DIR = process.env.SAMPLE_DIR ?? "D:/camera-example";

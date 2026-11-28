@@ -1,4 +1,4 @@
-import type { CanonicalLayout } from "./autoFrame";
+import type { CanonicalLayout } from "@/types/vision";
 
 /**
  * 基準の写真（リザルト画面を撮った 1080×1920）での、手がかりの文字と撮影枠の位置（画素）。実機で撮った 89 枚（internal/captures）から求めた（pnpm eval autoFrame で作り直せる）。

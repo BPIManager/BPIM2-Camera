@@ -1,4 +1,4 @@
-import type { ResultRecord } from "@/lib/domain/types";
+import type { ResultRecord } from "@/types/domain";
 import { getDb } from "./db";
 
 export async function saveResult(record: ResultRecord, image?: Blob): Promise<void> {

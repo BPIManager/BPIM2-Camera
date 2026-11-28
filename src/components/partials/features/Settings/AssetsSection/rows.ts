@@ -1,5 +1,5 @@
-import { ASSET_GROUPS, groupOf, type AssetContext } from "@/lib/recognition/assets";
-import type { CachedAsset } from "@/lib/recognition/assetStore";
+import { ASSET_GROUPS, groupOf } from "@/lib/recognition/assets";
+import type { AssetContext, CachedAsset } from "@/types/recognition";
 
 /** 一覧の 1 行。ファイルをグループ（モデルの組・ランタイム）ごとにまとめる */
 export interface AssetRow {

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { listCameras, type CameraOption } from "@/lib/camera/stream";
+import { listCameras } from "@/lib/camera/stream";
+import type { CameraOption } from "@/types/camera";
 
 export type CameraListStatus = "loading" | "ready" | "denied" | "unsupported";
 

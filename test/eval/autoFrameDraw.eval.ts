@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import sharp from "sharp";
 import { it } from "vitest";
 import { matchChart } from "@/lib/songs/matcher";
-import { findAnchors, fitFrames, type CanonicalLayout, type ScanLine } from "@/lib/vision/autoFrame";
+import { findAnchors, fitFrames } from "@/lib/vision/autoFrame";
+import type { CanonicalLayout, ScanLine } from "@/types/vision";
 import { GUIDE_KEYS } from "@/lib/vision/guides";
 
 /** 正解の枠（緑）・置いた枠（赤）・手がかり（黄）を描いて internal/draw-<id>.jpg に保存する: IDS=... pnpm eval autoFrameDraw */

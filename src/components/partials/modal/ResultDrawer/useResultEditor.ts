@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
-import { fetchBpi, type BpiOutcome } from "@/lib/bpi/client";
+import { fetchBpi } from "@/lib/bpi/client";
+import type { BpiOutcome } from "@/types/bpi";
 import { initialBpiStatus, isExScoreInRange } from "@/lib/domain/score";
-import type { ChartRef, ClearType, ResultRecord } from "@/lib/domain/types";
+import type { ClearType, ChartRef, ResultRecord } from "@/types/domain";
 import { toChartRef } from "@/lib/recognition/resolve";
-import type { SongMasterEntry } from "@/lib/songs/types";
-import type { Draft } from "@/lib/result/draft";
+import type { SongMasterEntry } from "@/types/songs";
+import type { Draft } from "@/types/result";
 
 /** 手で入力する数。FAST・SLOW は、読み取りを作るまで学習用に写真を集めるだけにする */
 export type CountKey = "missCount";

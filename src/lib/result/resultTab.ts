@@ -1,5 +1,4 @@
-/** 結果画面の、上のタブ。BPI（チャート・履歴・ランキング）か、beat-seeker */
-export type ResultTab = "bpi" | "beat-seeker";
+import type { ResultTab } from "@/types/result";
 
 export const RESULT_TABS: readonly { id: ResultTab; label: string; hint: string }[] = [
   { id: "bpi", label: "BPI", hint: "チャート・履歴・ランキング" },

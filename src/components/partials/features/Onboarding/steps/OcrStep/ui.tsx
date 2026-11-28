@@ -3,11 +3,8 @@ import BenchmarkStatus from "@/components/partials/common/BenchmarkStatus";
 import OcrBackendPicker from "@/components/partials/common/OcrBackendPicker";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import Button from "@/components/ui/button";
-import type { BenchmarkState } from "@/hooks/recognition/useOcrBenchmark";
+import type { BenchmarkState, OcrBenchmarkResult, OcrBackend, PrefetchItem } from "@/types/recognition";
 import { formatBytes } from "@/lib/recognition/downloads";
-import type { OcrBenchmarkResult } from "@/lib/recognition/benchmark";
-import type { OcrBackend } from "@/lib/recognition/ocrSetup";
-import type { PrefetchItem } from "@/lib/recognition/prefetch";
 import StepFrame from "../StepFrame";
 import type { DownloadPhase } from "./useModelDownload";
 

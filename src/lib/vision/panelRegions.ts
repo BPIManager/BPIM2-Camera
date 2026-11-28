@@ -1,6 +1,5 @@
 import { apply, fitSimilarity } from "./autoFrame";
-import type { Rect } from "./framing";
-import type { GuideKey } from "./guides";
+import type { Rect, PanelRegion, GuideKey } from "@/types/vision";
 
 /**
  * リザルト画面の左のパネル（2P では右）の中で、撮影枠のほかに読みたい欄の位置を、スコア欄・判定表の枠から求める（パネル内の並びは 1P・2P で同じ。曲名の枠は 2P で離れるので使わない）。
@@ -10,9 +9,6 @@ const REF_FRAMES: Record<"score" | "judge", Rect> = {
   score: { x: 297, y: 804, width: 205, height: 65 },
   judge: { x: 354, y: 995, width: 162, height: 123 },
 };
-
-/** 読みたい欄 */
-export type PanelRegion = "useOption" | "fastSlow" | "missCount" | "clearType" | "clearTypeWide";
 
 const REF_REGIONS: Record<PanelRegion, Rect> = {
   // USE OPTION の見出しと値（DJ LEVEL のグラフの枠の下）

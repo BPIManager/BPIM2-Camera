@@ -1,8 +1,7 @@
 import { useCallback, useState } from "react";
-import { syncScore, type SyncExtras, type SyncResult } from "@/lib/bpi/songData";
-import type { ChartRef } from "@/lib/domain/types";
-
-export type SyncStatus = { kind: "idle" } | { kind: "syncing" } | SyncResult;
+import { syncScore } from "@/lib/bpi/songData";
+import type { SyncExtras, SyncResult, SyncStatus } from "@/types/bpi";
+import type { ChartRef } from "@/types/domain";
 
 /**
  * 読み取ったスコアを BPIM2 に保存する（ボタンを押したときだけ）。状況は「曲・スコア・使用オプション・ミスカウント・保存先」ごとに持つ。

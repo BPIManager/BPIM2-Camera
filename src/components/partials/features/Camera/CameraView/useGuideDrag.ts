@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
-import { moveRect, resizeRect, type Corner } from "@/lib/vision/guideEdit";
-import type { Size } from "@/lib/vision/framing";
-import { layoutToRects, referenceRect, resolveLayout, type GuideKey, type GuideLayout } from "@/lib/vision/guides";
+import { moveRect, resizeRect } from "@/lib/vision/guideEdit";
+import type { Corner, Size, GuideLayout, GuideKey } from "@/types/vision";
+import { layoutToRects, referenceRect, resolveLayout } from "@/lib/vision/guides";
 
 type Drag = { key: GuideKey; mode: "move" | Corner; x: number; y: number; start: GuideLayout[GuideKey] };
 

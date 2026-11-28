@@ -1,8 +1,9 @@
-import type { RawResult } from "@/lib/domain/types";
+import type { RawResult } from "@/types/domain";
 import { matchChart } from "@/lib/songs/matcher";
-import type { SongMasterEntry } from "@/lib/songs/types";
+import type { SongMasterEntry } from "@/types/songs";
 import { exCandidates, solveJudge } from "./solve";
-import { numberTokens, parseChartHints, type OcrToken } from "./tokens";
+import { numberTokens, parseChartHints } from "./tokens";
+import type { OcrToken } from "@/types/recognition";
 
 const TITLE_MIN_LEN = 3;
 

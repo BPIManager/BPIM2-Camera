@@ -1,6 +1,5 @@
 import Skeleton from "@/components/ui/skeleton";
-import type { CurvePoint } from "@/lib/bpi/client";
-import type { RefChoice, RefLine } from "@/lib/bpi/refLine";
+import type { CurvePoint, RefChoice, RefLine } from "@/types/bpi";
 import BpiChart from "../BpiChart";
 
 export interface RefOption {

@@ -1,8 +1,5 @@
-import type { AssetProgress } from "../assetStore";
+import type { AssetProgress, OcrBackend, OcrEngine, OcrImage, OcrLine, OcrExecutionProvider, OcrWorkerConfig } from "@/types/recognition";
 import { reportDownload } from "../downloads";
-import type { OcrBackend } from "../ocrSetup";
-import type { OcrEngine, OcrImage, OcrLine } from "./engine";
-import type { OcrExecutionProvider, OcrWorkerConfig } from "./ocrWorkerCore";
 
 type Reply = { id: number; lines?: OcrLine[]; error?: string; provider?: OcrExecutionProvider; progress?: AssetProgress };
 

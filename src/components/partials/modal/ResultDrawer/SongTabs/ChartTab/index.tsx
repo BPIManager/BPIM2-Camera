@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useRemote } from "@/hooks/common/useRemote";
-import { REFERENCE_VERSION, type BpiOutcome } from "@/lib/bpi/client";
+import { REFERENCE_VERSION } from "@/lib/bpi/client";
+import type { BpiOutcome, SelfInfo } from "@/types/bpi";
 import { ARENA_RANKS, REF_STORAGE_KEY, defaultRefChoice, isRefChoice, refLineFor } from "@/lib/bpi/refLine";
-import { fetchRivalRanking, type SelfInfo } from "@/lib/bpi/songData";
-import type { ResultRecord } from "@/lib/domain/types";
+import { fetchRivalRanking } from "@/lib/bpi/songData";
+import type { ResultRecord } from "@/types/domain";
 import ChartTabUi, { type ChartTabView, type RefOption } from "./ui";
 
 interface Props {

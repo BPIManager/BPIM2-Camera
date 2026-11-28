@@ -1,4 +1,4 @@
-import type { DigitModel } from "./classifier";
+import type { DigitModel } from "@/types/recognition";
 import { GLYPH_H, GLYPH_W } from "./segment";
 
 export const DIGIT_MODEL_URL = `${import.meta.env.BASE_URL}models/digits.json`;

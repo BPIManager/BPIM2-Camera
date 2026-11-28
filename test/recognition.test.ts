@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { RawResult } from "@/lib/domain/types";
+import type { RawResult } from "@/types/domain";
 import { resolveResult } from "@/lib/recognition/resolve";
 import { sharpness, toGray } from "@/lib/vision/frame";
 import { ConsensusVoter, StabilityTracker } from "@/lib/vision/stability";

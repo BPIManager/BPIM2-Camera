@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { hasWebGpu } from "@/lib/recognition/paddle/webgpu";
-import { planBenchmarkDownloads, prefetch, type PrefetchItem } from "@/lib/recognition/prefetch";
+import { planBenchmarkDownloads, prefetch } from "@/lib/recognition/prefetch";
+import type { PrefetchItem } from "@/types/recognition";
 
 /** 取得の段階。checking: 何を取得するか調べている / consent: 同意を待っている / downloading: 取得中 / ready: 取得済み（ベンチマークへ） */
 export type DownloadPhase =

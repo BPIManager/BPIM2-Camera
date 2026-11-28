@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { estimateTilt } from "@/lib/vision/deskew";
-import type { Gray } from "@/lib/vision/frame";
+import type { Gray } from "@/types/vision";
 
 /** 傾き deg の横縞（文字の行に見立てる）。deg が正なら、右へ行くほど縞が上がる（時計回りに回せば水平） */
 function stripes(deg: number, w = 320, h = 120): Gray {

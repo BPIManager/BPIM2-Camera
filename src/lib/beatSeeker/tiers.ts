@@ -1,23 +1,9 @@
+import type { TierDef, TierTable, TierPosition } from "@/types/beatSeeker";
+
 /**
  * beat-seeker のティア（BEAT-TIER・Rate-Tier）のしきい値。ポイントから、いまのティア・段と、次の段までの距離を求める。
  * 表示（結果画面のゲージ）用で、登録や判定には使わない（ティアの確定は beat-seeker が行う）。
  */
-
-/** ティア 1 つ。steps は段（I〜V）の下限ポイント。段のないティア（Beginner・Legend）は空 */
-export interface TierDef {
-  name: string;
-  /** このティアの下限 */
-  floor: number;
-  steps: readonly number[];
-}
-
-export interface TierTable {
-  /** BEAT-TIER は beat、Rate-Tier は rate */
-  id: "beat" | "rate";
-  label: string;
-  /** 下限の低い順 */
-  tiers: readonly TierDef[];
-}
 
 const ROMAN = ["I", "II", "III", "IV", "V"] as const;
 
@@ -72,22 +58,6 @@ export const RATE_TIERS: TierTable = {
     { name: "Legend", floor: 25600, steps: [] },
   ],
 };
-
-/** ポイントの位置 */
-export interface TierPosition {
-  tierIndex: number;
-  tier: TierDef;
-  /** 段（1〜5）。段のないティアは null */
-  step: number | null;
-  /** 「Master II」のような表記 */
-  label: string;
-  /** このティアの範囲（上限は、次のティアの下限。最上位は null） */
-  bandFloor: number;
-  bandCeil: number | null;
-  /** 次の段（最後の段なら、次のティア）と、そこまでの残り。最上位は null */
-  next: { label: string; at: number } | null;
-  remaining: number | null;
-}
 
 const labelOf = (tier: TierDef, step: number | null) => (step === null ? tier.name : `${tier.name} ${roman(step)}`);
 

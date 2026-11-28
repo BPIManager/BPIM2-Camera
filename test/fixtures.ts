@@ -1,5 +1,5 @@
-import type { ResultRecord } from "@/lib/domain/types";
-import type { SongMasterEntry } from "@/lib/songs/types";
+import type { ResultRecord } from "@/types/domain";
+import type { SongMasterEntry } from "@/types/songs";
 
 export const heartache: SongMasterEntry = {
   songId: 1,

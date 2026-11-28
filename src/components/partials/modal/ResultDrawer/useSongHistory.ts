@@ -1,8 +1,8 @@
 import type { User } from "firebase/auth";
 import { useRemote } from "@/hooks/common/useRemote";
-import type { Bpim2Profile } from "@/lib/bpi/me";
-import { fetchHistory, personalBestEntry, type SelfInfo } from "@/lib/bpi/songData";
-import type { ChartRef } from "@/lib/domain/types";
+import type { Bpim2Profile, SelfInfo } from "@/types/bpi";
+import { fetchHistory, personalBestEntry } from "@/lib/bpi/songData";
+import type { ChartRef } from "@/types/domain";
 
 /** 曲が決まった時点で取る、サインイン中のユーザーの過去の自己スコア（自己歴代の判定と履歴タブに使う） */
 export function useSongHistory(user: User | null, profile: Bpim2Profile | null, chart: ChartRef | null) {

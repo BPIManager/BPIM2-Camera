@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { apply, findAnchors, fitFrames, fitSimilarity, type ScanLine, type Similarity } from "@/lib/vision/autoFrame";
+import { apply, findAnchors, fitFrames, fitSimilarity } from "@/lib/vision/autoFrame";
+import type { ScanLine, Similarity } from "@/types/vision";
 import { CANONICAL_LAYOUT } from "@/lib/vision/autoFrameCanon";
 
 const line = (text: string, x: number, y: number, width = 60, height = 16): ScanLine => ({ text, confidence: 90, box: { x, y, width, height } });

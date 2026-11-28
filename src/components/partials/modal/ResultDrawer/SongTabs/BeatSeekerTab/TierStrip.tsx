@@ -1,4 +1,5 @@
-import { locate, type TierTable } from "@/lib/beatSeeker/tiers";
+import { locate } from "@/lib/beatSeeker/tiers";
+import type { TierTable } from "@/types/beatSeeker";
 import { cn } from "@/lib/utils";
 
 /** 全ティアの並び。いまのティアを目立たせ、越えたティアを濃くする */

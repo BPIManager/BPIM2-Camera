@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ptLines } from "@/lib/share/text";
-import type { BeatSeekerPreview } from "@/lib/beatSeeker/client";
+import type { BeatSeekerPreview } from "@/types/beatSeeker";
 
 const pt = (chart: [number, number] | null, total: [number, number]) => ({
   chart: chart ? { before: chart[0], after: chart[1] } : null,

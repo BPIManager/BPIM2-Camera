@@ -1,8 +1,9 @@
 import { useBeatSeekerLink } from "@/hooks/beatSeeker/useBeatSeekerLink";
 import { useRemote } from "@/hooks/common/useRemote";
-import { consistentJudge, previewBeatSeekerScore, type BeatSeekerPlay, type BeatSeekerPreview as Preview, type PreviewResult } from "@/lib/beatSeeker/client";
-import type { SyncTarget } from "@/lib/bpi/syncTarget";
-import type { ResultRecord } from "@/lib/domain/types";
+import { consistentJudge, previewBeatSeekerScore } from "@/lib/beatSeeker/client";
+import type { BeatSeekerPlay, BeatSeekerPreview as Preview, PreviewResult } from "@/types/beatSeeker";
+import type { SyncTarget } from "@/types/bpi";
+import type { ResultRecord } from "@/types/domain";
 
 /** 入力を直している間は呼ばない（回数制限は、プレビュー・登録・取り消しの合計で 10 分に 120 回） */
 const DEBOUNCE_MS = 800;

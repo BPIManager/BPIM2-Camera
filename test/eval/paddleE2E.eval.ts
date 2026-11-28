@@ -2,10 +2,10 @@ import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 import { describe, it } from "vitest";
-import type { OcrLine } from "@/lib/recognition/paddle/engine";
+import type { OcrLine } from "@/types/recognition";
 import { maskVariant } from "@/lib/recognition/ocr/preprocess";
 import { rawFromPaddle } from "@/lib/recognition/paddle/fromPaddle";
-import type { SongMasterEntry } from "@/lib/songs/types";
+import type { SongMasterEntry } from "@/types/songs";
 import { createNodeEngine } from "./paddleNode";
 
 const DIR = process.env.SAMPLE_DIR ?? "D:/camera-example";

@@ -1,4 +1,4 @@
-import type { OcrEngine } from "./paddle/engine";
+import type { OcrEngine } from "@/types/recognition";
 
 /**
  * 使用オプション（リザルト画面の USE OPTION の欄）。SP は 1 つ、DP は左右の組（「RAN / MIR」など）。

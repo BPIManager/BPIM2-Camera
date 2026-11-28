@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useCamera } from "@/hooks/camera/useCamera";
-import type { OcrBackend } from "@/lib/recognition/ocrSetup";
-import type { SongProgress } from "@/lib/recognition/recognizer";
-import type { Rect, Size } from "@/lib/vision/framing";
-import { resolveLayout, type GuideKey, type GuideLayout } from "@/lib/vision/guides";
+import type { OcrBackend, SongProgress } from "@/types/recognition";
+import type { Rect, Size, GuideLayout, GuideKey } from "@/types/vision";
+import { resolveLayout } from "@/lib/vision/guides";
 import CameraViewUi from "./ui";
 import { useAutoCapture } from "./useAutoCapture";
 import { useGuideDrag } from "./useGuideDrag";

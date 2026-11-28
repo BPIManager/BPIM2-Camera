@@ -1,4 +1,4 @@
-import type { ClearType } from "@/lib/domain/types";
+import type { ClearType } from "@/types/domain";
 
 /** 選べるクリアランプ（弱い順。NO PLAY は除く）と、閉じているときの短い名前 */
 export const LAMPS: readonly { value: ClearType; short: string }[] = [

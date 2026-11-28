@@ -1,4 +1,4 @@
-import type { ClearType } from "@/lib/domain/types";
+import type { ClearType } from "@/types/domain";
 import { USE_OPTION_CHOICES } from "@/lib/recognition/useOption";
 import { LAMPS, lampShort, optionShort } from "@/lib/result/shortCodes";
 import type { CountKey } from "./useResultEditor";

@@ -1,23 +1,10 @@
 /// <reference lib="webworker" />
 import * as ort from "onnxruntime-web";
 import { PaddleOcrService } from "ppu-paddle-ocr/web";
-import { resolveModelFiles, type ModelFiles, type ModelSet } from "../assets";
-import { loadAsset, type AssetProgress } from "../assetStore";
-import type { OcrImage, OcrLine } from "./engine";
+import { resolveModelFiles } from "../assets";
+import type { AssetProgress, OcrImage, OcrLine, OcrWorkerConfig } from "@/types/recognition";
+import { loadAsset } from "../assetStore";
 import { hasWebGpu } from "./webgpu";
-
-/** 推論に使うもの。wasm は CPU、webgpu は GPU（WebGPU も使える版の Worker でだけ使える） */
-export type OcrExecutionProvider = "wasm" | "webgpu";
-
-/** Worker の設定。最初のメッセージで送る（モデルを読み込む前に決める） */
-export interface OcrWorkerConfig {
-  threads?: number;
-  ep?: OcrExecutionProvider;
-  /** 読むモデルの組。既定は small */
-  models?: ModelSet;
-  /** モデルの取得先の差し替え（ベンチマーク用） */
-  modelUrls?: Partial<ModelFiles>;
-}
 
 type Request = { id: number; type: "warmup" } | ({ id: number; type: "config" } & OcrWorkerConfig) | { id: number; type: "read"; image: OcrImage };
 

@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import sharp from "sharp";
 import { it } from "vitest";
 import { createNodeEngine } from "./paddleNode";
-import { maskVariant, type Variant } from "@/lib/recognition/ocr/preprocess";
+import { maskVariant } from "@/lib/recognition/ocr/preprocess";
+import type { Variant } from "@/types/recognition";
 
 const masked = (variant: Variant, width: number) => async (b: Buffer) => {
   const { data, info } = await sharp(b).resize({ width }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });

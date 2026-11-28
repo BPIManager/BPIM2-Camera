@@ -1,8 +1,8 @@
 import { useState } from "react";
-import type { BpiOutcome } from "@/lib/bpi/client";
-import type { HistoryEntry, SelfInfo } from "@/lib/bpi/songData";
-import type { ResultRecord } from "@/lib/domain/types";
-import { RESULT_TABS, initialResultTab, type ResultTab } from "@/lib/result/resultTab";
+import type { BpiOutcome, HistoryEntry, SelfInfo } from "@/types/bpi";
+import type { ResultRecord } from "@/types/domain";
+import { RESULT_TABS, initialResultTab } from "@/lib/result/resultTab";
+import type { ResultTab } from "@/types/result";
 import { cn } from "@/lib/utils";
 import type { BeatSeekerPreviewState } from "../BeatSeekerPreview";
 import BeatSeekerTab from "./BeatSeekerTab";

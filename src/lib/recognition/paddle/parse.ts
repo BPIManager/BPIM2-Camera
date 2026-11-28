@@ -1,6 +1,4 @@
-import type { JudgeRead } from "../judgeRead";
-import type { OcrLine } from "./engine";
-import type { Observations } from "../consensus/engine";
+import type { JudgeRead, OcrLine, Observations, ScoreCandidate } from "@/types/recognition";
 
 type Judge = NonNullable<Observations["judge"]>;
 
@@ -101,12 +99,6 @@ export function parseJudgeRows(lines: readonly OcrLine[]): Judge {
   rest("bd", /^B[A4]D/);
   rest("poor", /^P[O0]{2}R/);
   return out;
-}
-
-/** スコア欄の読みから作った候補。派生（余計な桁を落としたもの）は、読みそのものより確度を割り引いて扱う */
-export interface ScoreCandidate {
-  value: string;
-  derived: boolean;
 }
 
 /**

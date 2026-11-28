@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { RadioGroup, RadioItem } from "@/components/ui/radio-group";
-import { summarizeByRadar, type CategorySummary, type Mean, type RadarCategory, type RadarTop } from "@/lib/analysis/summary";
-import type { ResultRecord } from "@/lib/domain/types";
+import { summarizeByRadar } from "@/lib/analysis/summary";
+import type { RadarCategory, CategorySummary, Mean, RadarTop } from "@/types/analysis";
+import type { ResultRecord } from "@/types/domain";
 
 // FAST 率は、FAST・SLOW を読み取れるようになるまで出さない（いまは記録に値がない）
 type Metric = "bpi" | "scoreRate" | "missCount";

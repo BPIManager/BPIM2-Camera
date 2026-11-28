@@ -1,8 +1,9 @@
 import type { User } from "firebase/auth";
 import { useRemote } from "@/hooks/common/useRemote";
 import { previewScore } from "@/lib/bpi/songData";
-import { syncVersionOf, type SyncTarget } from "@/lib/bpi/syncTarget";
-import type { ResultRecord } from "@/lib/domain/types";
+import { syncVersionOf } from "@/lib/bpi/syncTarget";
+import type { SyncTarget } from "@/types/bpi";
+import type { ResultRecord } from "@/types/domain";
 import { headlinePt, useBeatSeekerPreview } from "./BeatSeekerPreview";
 
 /** 保存・登録した場合の変動（どちらも保存しない）。入力のたびに呼ばないよう、BPIM2 のほうは少し待つ */

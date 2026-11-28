@@ -1,8 +1,7 @@
 import { BPIM2_API_PROXY } from "@/lib/bpi/me";
 import { normalizeEmail } from "./email";
 
-export type MagicLinkResult = { ok: true } | { ok: false; message: string };
-
+import type { MagicLinkResult } from "@/types/auth";
 /**
  * BPIM2 の確認メール API（POST /auth/magic-link）に、サインイン用のリンクを送ってもらう。
  * Turnstile のトークンは BPIM2 のサーバーが検証する。リンクの戻り先は、このアプリの signin.html（BPIM2 が許可したオリジンのみ）。

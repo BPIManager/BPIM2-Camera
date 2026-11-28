@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Drawer, DrawerContent } from "@/components/ui/drawer";
-import type { SyncTarget } from "@/lib/bpi/syncTarget";
-import type { ResultTab } from "@/lib/result/resultTab";
-import type { SongMasterEntry } from "@/lib/songs/types";
+import type { SyncTarget } from "@/types/bpi";
+import type { ResultTab } from "@/types/result";
+import type { SongMasterEntry } from "@/types/songs";
 import { cn } from "@/lib/utils";
 import ResultActions from "./ResultActions";
 import ResultHeader from "./ResultHeader";

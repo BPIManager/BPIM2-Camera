@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { classifyGlyph, readNumber, type DigitModel } from "@/lib/recognition/glyphs/classifier";
+import { classifyGlyph, readNumber } from "@/lib/recognition/glyphs/classifier";
+import type { DigitModel } from "@/types/recognition";
 import { GLYPH_H, GLYPH_W, isCyan, isWhite, normalizeGlyph, segmentGlyphs } from "@/lib/recognition/glyphs/segment";
 
 /** テスト用の 5×7 ドット数字（実機のフォントではない。分割・判定の仕組みの検証用） */

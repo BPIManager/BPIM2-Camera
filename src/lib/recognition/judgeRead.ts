@@ -1,8 +1,4 @@
-/** 判定表の枠で読めた数字 1 つ（確度は 0〜100。同じ数字が複数回読めたときは最大） */
-export interface JudgeRead {
-  n: number;
-  conf: number;
-}
+import type { JudgeRead } from "@/types/recognition";
 
 /**
  * GR として組み合わせに使ってよい読みか。判定の枠には背景の模様やゴミが小さい数字として読まれやすく、

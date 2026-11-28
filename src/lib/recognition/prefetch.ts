@@ -1,16 +1,7 @@
 import { ASSET_CACHE, RUNTIME_URL, resolveModelFiles } from "./assets";
 import { loadAsset } from "./assetStore";
 
-/** 取得するものの 1 項目（画面に、名前と大きさを出す） */
-export interface PrefetchItem {
-  label: string;
-  urls: string[];
-  /** まだ取得していない分の大きさ（バイト。分からなければ目安） */
-  bytes: number;
-  /** すべて取得済み */
-  cached: boolean;
-}
-
+import type { PrefetchItem } from "@/types/recognition";
 /** 大きさが分からない（圧縮して送られる）ときの目安。ファイル名で引く */
 const APPROX_BYTES: Record<string, number> = {
   "PP-OCRv6_small_det.onnx": 9_880_512,

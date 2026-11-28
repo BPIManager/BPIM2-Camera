@@ -7,7 +7,7 @@ import { rawFromPaddle } from "@/lib/recognition/paddle/fromPaddle";
 import { resolveResult } from "@/lib/recognition/resolve";
 import { toGray } from "@/lib/vision/frame";
 import { estimateTilt } from "@/lib/vision/deskew";
-import type { OcrLine } from "@/lib/recognition/paddle/engine";
+import type { OcrLine } from "@/types/recognition";
 
 const MIN_ANGLE = Number(process.env.MIN_ANGLE ?? 1.5);
 

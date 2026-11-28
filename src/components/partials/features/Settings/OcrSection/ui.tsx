@@ -2,9 +2,7 @@ import OcrBackendPicker from "@/components/partials/common/OcrBackendPicker";
 import BenchmarkStatus from "@/components/partials/common/BenchmarkStatus";
 import Button from "@/components/ui/button";
 import Label from "@/components/ui/label";
-import type { BenchmarkState } from "@/hooks/recognition/useOcrBenchmark";
-import type { OcrBenchmarkResult } from "@/lib/recognition/benchmark";
-import type { OcrBackend } from "@/lib/recognition/ocrSetup";
+import type { BenchmarkState, OcrBenchmarkResult, OcrBackend } from "@/types/recognition";
 
 interface Props {
   backend: OcrBackend | null;

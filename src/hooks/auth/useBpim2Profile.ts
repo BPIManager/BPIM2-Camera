@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { User } from "firebase/auth";
-import { fetchBpim2Profile, type Bpim2Profile } from "@/lib/bpi/me";
+import { fetchBpim2Profile } from "@/lib/bpi/me";
+import type { Bpim2Profile } from "@/types/bpi";
 
 /** BPIM2 上のユーザー名とアイコン。loading の間は null、未登録・失敗でも null */
 export function useBpim2Profile(user: User | null) {

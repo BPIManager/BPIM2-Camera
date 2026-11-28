@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import type { Size } from "@/lib/vision/framing";
-import { moveRect, resizeRect, type Corner } from "@/lib/vision/guideEdit";
-import { GUIDE_KEYS, GUIDE_LABELS, type GuideKey, type GuideLayout } from "@/lib/vision/guides";
+import type { Size, Corner, GuideLayout, GuideKey } from "@/types/vision";
+import { moveRect, resizeRect } from "@/lib/vision/guideEdit";
+import { GUIDE_KEYS, GUIDE_LABELS } from "@/lib/vision/guides";
 import { cn } from "@/lib/utils";
 
 const CORNERS: { corner: Corner; pos: string }[] = [

@@ -1,4 +1,4 @@
-import type { Settings } from "@/lib/storage/settings";
+import type { Settings } from "@/types/storage";
 
 /** 設定を扱うステップが受け取るもの */
 export interface StepProps {

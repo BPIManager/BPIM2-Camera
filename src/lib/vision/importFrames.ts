@@ -1,9 +1,10 @@
-import type { OcrEngine } from "@/lib/recognition/paddle/engine";
+import type { OcrEngine } from "@/types/recognition";
 import { matchChart } from "@/lib/songs/matcher";
-import type { SongMasterEntry } from "@/lib/songs/types";
-import { findAnchors, fitFrames, type FrameFit } from "./autoFrame";
+import type { SongMasterEntry } from "@/types/songs";
+import { findAnchors, fitFrames } from "./autoFrame";
+import type { FrameFit, GuideLayout, GuideKey } from "@/types/vision";
 import { CANONICAL_LAYOUT, CANONICAL_LAYOUT_2P } from "./autoFrameCanon";
-import { GUIDE_KEYS, type GuideKey, type GuideLayout } from "./guides";
+import { GUIDE_KEYS } from "./guides";
 
 /** 枠の自動推定で画像全体を読むときの長辺（画素）。大きいほど小さい文字を拾えるが、遅い */
 const SCAN_SIDE = 1280;

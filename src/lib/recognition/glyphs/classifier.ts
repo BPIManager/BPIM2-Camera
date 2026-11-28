@@ -1,24 +1,5 @@
-import { GLYPH_H, GLYPH_W, type Glyph } from "./segment";
-
-export interface GlyphTemplate {
-  digit: number;
-  vector: number[];
-}
-
-/** 学習済みモデル。見本の濃度ベクトルの集まり（最近傍法で判定する） */
-export interface DigitModel {
-  version: string;
-  width: number;
-  height: number;
-  templates: GlyphTemplate[];
-}
-
-export interface DigitReading {
-  digit: number;
-  /** 0〜1。最近傍と次点の差から出す。1 に近いほど迷いがない */
-  confidence: number;
-  distance: number;
-}
+import { GLYPH_H, GLYPH_W } from "./segment";
+import type { Glyph, DigitModel, DigitReading, NumberReading } from "@/types/recognition";
 
 const dist = (a: number[], b: number[]): number => {
   let s = 0;
@@ -42,13 +23,6 @@ export function classifyGlyph(model: DigitModel, g: Glyph): DigitReading | null 
   const runnerUp = Math.min(...[...perDigit.entries()].filter(([k]) => k !== best!.digit).map(([, d]) => d), Infinity);
   const confidence = runnerUp === Infinity ? 0.5 : Math.min(1, Math.max(0, (runnerUp - best.d) / Math.max(runnerUp, 1e-6)));
   return { digit: best.digit, confidence, distance: best.d };
-}
-
-export interface NumberReading {
-  value: number;
-  digits: DigitReading[];
-  /** 全桁の確信度の最小値 */
-  confidence: number;
 }
 
 /** 切り出した文字列を数値にする。1 文字でも数字と判定できなければ null */

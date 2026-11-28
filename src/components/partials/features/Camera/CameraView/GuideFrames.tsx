@@ -1,7 +1,6 @@
 import { cn } from "@/lib/utils";
-import type { Corner } from "@/lib/vision/guideEdit";
-import type { Rect } from "@/lib/vision/framing";
-import { GUIDE_KEYS, GUIDE_LABELS, type GuideKey, type GuideRects } from "@/lib/vision/guides";
+import type { Corner, Rect, GuideRects, GuideKey } from "@/types/vision";
+import { GUIDE_KEYS, GUIDE_LABELS } from "@/lib/vision/guides";
 
 const CORNERS: { corner: Corner; pos: string }[] = [
   { corner: "nw", pos: "-left-3 -top-3" },

@@ -1,7 +1,7 @@
 import { LoaderCircle, RotateCcw, Wand2 } from "lucide-react";
 import GuideCanvas from "@/components/partials/common/GuideCanvas";
 import Button from "@/components/ui/button";
-import type { GuideLayout } from "@/lib/vision/guides";
+import type { GuideLayout } from "@/types/vision";
 
 export type DetectStatus = "running" | "found" | "missed";
 

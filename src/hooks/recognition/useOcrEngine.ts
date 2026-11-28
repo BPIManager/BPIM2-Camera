@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { isBenchmarkRunning, subscribeBenchmark } from "@/lib/recognition/benchmark";
-import { createOcrSetup, type OcrBackend, type OcrSetup } from "@/lib/recognition/ocrSetup";
+import { createOcrSetup } from "@/lib/recognition/ocrSetup";
+import type { OcrBackend, OcrSetup, OcrEngine, Recognizer } from "@/types/recognition";
 import { hasWebGpu } from "@/lib/recognition/paddle/webgpu";
-import type { OcrEngine } from "@/lib/recognition/paddle/engine";
-import type { Recognizer } from "@/lib/recognition/recognizer";
-import type { SongMasterEntry } from "@/lib/songs/types";
+import type { SongMasterEntry } from "@/types/songs";
 
 /**
  * OCR のエンジン（Worker）を用意し、認識器を返す。処理（GPU / CPU）は設定に従い、未設定なら WebGPU が使えれば GPU。設定が変わったら作り直す。

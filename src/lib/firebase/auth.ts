@@ -1,9 +1,7 @@
 import { indexedDBLocalPersistence, browserLocalPersistence, initializeAuth, onAuthStateChanged, signOut, type User } from "firebase/auth";
 import { firebaseApp } from "./config";
 
-/** email は、signin.html でメールアドレスを入力して、サインイン用のリンクを送ってもらう */
-export type SignInProvider = "google" | "twitter" | "line" | "email";
-
+import type { SignInProvider } from "@/types/auth";
 /** 同じ端末の signin.html（隔離なしのページ）と、IndexedDB の保存先を共有するので、ここで復元できる */
 const auth = initializeAuth(firebaseApp, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] });
 

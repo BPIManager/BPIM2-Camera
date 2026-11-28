@@ -1,4 +1,4 @@
-import type { Difficulty } from "@/lib/domain/types";
+import type { Difficulty } from "@/types/domain";
 import { cn } from "@/lib/utils";
 
 /** 難易度ごとの背景・文字・縁の色（クラス名は静的に書く） */

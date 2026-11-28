@@ -1,21 +1,4 @@
-/** BPI チャートの棒 1 本。BPI の目盛りの棒・今回（YOU）・自己歴代（BEST のゴースト） */
-export interface TipBar {
-  label: string;
-  score: number;
-  you: boolean;
-  ghost?: boolean;
-}
-
-/** ツールチップの 1 行。tone は、今回より高い（あと何点）が up、今回が上回っているが down、それ以外は muted */
-export interface TipLine {
-  text: string;
-  tone: "up" | "down" | "muted";
-}
-
-export interface Tip {
-  title: string;
-  lines: TipLine[];
-}
+import type { TipBar, TipLine, Tip } from "@/types/bpi";
 
 const n = (v: number) => v.toLocaleString("ja-JP");
 

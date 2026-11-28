@@ -1,4 +1,4 @@
-export type ShareOutcome = "shared" | "intent" | "cancelled";
+import type { ShareOutcome } from "@/types/share";
 
 export function buildIntentUrl(text: string): string {
   return `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;

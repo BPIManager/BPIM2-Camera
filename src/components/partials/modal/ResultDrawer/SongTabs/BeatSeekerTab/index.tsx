@@ -1,5 +1,5 @@
 import Skeleton from "@/components/ui/skeleton";
-import type { BeatSeekerPreview, PreviewResult } from "@/lib/beatSeeker/client";
+import type { BeatSeekerPreview, PreviewResult } from "@/types/beatSeeker";
 import { BEAT_TIERS, RATE_TIERS } from "@/lib/beatSeeker/tiers";
 import type { BeatSeekerPreviewState } from "../../BeatSeekerPreview";
 import TierCard from "./TierCard";

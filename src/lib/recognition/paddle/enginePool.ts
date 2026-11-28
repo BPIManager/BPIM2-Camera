@@ -1,4 +1,4 @@
-import type { OcrEngine, OcrImage, OcrLine } from "./engine";
+import type { OcrEngine, OcrImage, OcrLine } from "@/types/recognition";
 
 type Task = { image: OcrImage; resolve: (l: OcrLine[]) => void; reject: (e: unknown) => void };
 

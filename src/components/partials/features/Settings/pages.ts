@@ -1,5 +1,5 @@
 import { BarChart3, Camera, Cpu, Link2, type LucideIcon } from "lucide-react";
-import type { Settings } from "@/lib/storage/settings";
+import type { Settings } from "@/types/storage";
 
 export type PageKey = "account" | "bpim2" | "beatSeeker" | "camera" | "ocr" | "stats";
 

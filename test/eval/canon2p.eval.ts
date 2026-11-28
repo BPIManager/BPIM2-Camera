@@ -1,7 +1,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { it } from "vitest";
 import { matchChart } from "@/lib/songs/matcher";
-import { apply, findAnchors, fitSimilarity, type AnchorKind, type ScanLine } from "@/lib/vision/autoFrame";
+import { apply, findAnchors, fitSimilarity } from "@/lib/vision/autoFrame";
+import type { AnchorKind, ScanLine } from "@/types/vision";
 import { CANONICAL_LAYOUT } from "@/lib/vision/autoFrameCanon";
 
 /**

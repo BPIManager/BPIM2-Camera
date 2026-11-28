@@ -1,5 +1,5 @@
-import type { OcrLine } from "@/lib/recognition/paddle/engine";
-import type { Rect, Size } from "./framing";
+import type { OcrLine } from "@/types/recognition";
+import type { Rect, Size } from "@/types/vision";
 
 /**
  * 判定表の枠を、カメラの映像に合わせて合わせ直す（自動撮影の下見で使う）。枠のまわりを広めに読み、判定の見出し（GREAT など）の左端と文字の高さ h から数字の列の位置を決める（tiny では見出しと数字が 1 行につながりやすいため）。

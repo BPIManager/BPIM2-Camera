@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { judgeSearchArea, overlap, snapJudgeFrame } from "@/lib/vision/judgeSnap";
-import type { OcrLine } from "@/lib/recognition/paddle/engine";
+import type { OcrLine } from "@/types/recognition";
 
 const line = (text: string, x: number, y: number, width = 60, height = 10): OcrLine => ({ text, confidence: 80, box: { x, y, width, height } });
 

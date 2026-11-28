@@ -2,10 +2,11 @@ import { readFileSync, writeFileSync } from "node:fs";
 import sharp from "sharp";
 import { it } from "vitest";
 import { PaddleRecognizer } from "@/lib/recognition/paddle/paddleRecognizer";
-import type { SongMasterEntry } from "@/lib/songs/types";
+import type { SongMasterEntry } from "@/types/songs";
 import { matchChart } from "@/lib/songs/matcher";
-import { findAnchors, fitFrames, type CanonicalLayout, type ScanLine } from "@/lib/vision/autoFrame";
-import { GUIDE_KEYS, type GuideLayout } from "@/lib/vision/guides";
+import { findAnchors, fitFrames } from "@/lib/vision/autoFrame";
+import type { CanonicalLayout, ScanLine, GuideLayout } from "@/types/vision";
+import { GUIDE_KEYS } from "@/lib/vision/guides";
 import { installCanvasPolyfill, loadBitmap } from "./canvasPolyfill";
 import { createNodeEngine } from "./paddleNode";
 

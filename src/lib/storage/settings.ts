@@ -1,47 +1,10 @@
-import { DEFAULT_SYNC_TARGET, isSyncTarget, type SyncTarget } from "@/lib/bpi/syncTarget";
-import { DEFAULT_RESULT_TAB, isResultTab, type ResultTab } from "@/lib/result/resultTab";
-import type { OcrBenchmarkResult } from "@/lib/recognition/benchmark";
-import type { OcrBackend } from "@/lib/recognition/ocrSetup";
+import { DEFAULT_SYNC_TARGET, isSyncTarget } from "@/lib/bpi/syncTarget";
+import { DEFAULT_RESULT_TAB, isResultTab } from "@/lib/result/resultTab";
 import { isValidRect } from "@/lib/vision/guideEdit";
-import { GUIDE_KEYS, inferSide, migrateLegacyLayout, type CustomGuides, type GuideLayout, type NormRect } from "@/lib/vision/guides";
+import { GUIDE_KEYS, inferSide, migrateLegacyLayout } from "@/lib/vision/guides";
+import type { CustomGuides, GuideLayout, NormRect } from "@/types/vision";
 
-export type PlaySide = "1P" | "2P";
-
-export interface Settings {
-  /** キャリブレーションした撮影枠（1P/2P どちら側かも、この位置が表す）。未設定なら既定値を使う */
-  layout: GuideLayout | null;
-  /** 枠の基準にした写真の縦横比（幅 / 高さ）。枠はこの写真に対する割合。layout が null なら null */
-  layoutAspect: number | null;
-  autoCapture: boolean;
-  /** 撮影に使うカメラの deviceId。未選択（null）なら背面カメラ */
-  cameraId: string | null;
-  /** デバッグモード。オンなら、設定画面の下で OCR の読み取り結果（JSON）を確認できる */
-  debugMode: boolean;
-  saveToCameraRoll: boolean;
-  /** BPIM2 にスコアを保存する先の既定（最新バージョン / INFINITAS）。結果画面で、1 件ごとに変えられる */
-  syncTarget: SyncTarget;
-  /** 結果画面を開いたときのタブ。beat-seeker を選んでいても、連携していなければ BPI を開く */
-  resultTab: ResultTab;
-  shareImage: "photo" | "card";
-  shareTemplate: string;
-  statsConsent: boolean | null;
-  statsIncludeImage: boolean;
-  deviceId: string;
-  onboarded: boolean;
-  /** 利用規約・プライバシーポリシーに同意した時刻（ms）。未同意は null */
-  termsAcceptedAt: number | null;
-  /** セットアップウィザードの現在位置。途中で閉じても続きから再開する */
-  onboardStep: number;
-  /** 読み取りの処理（GPU / CPU）。未設定（ベンチマーク前）なら、WebGPU が使えれば GPU */
-  ocrBackend: OcrBackend | null;
-  /** 最後に行ったベンチマークの結果 */
-  ocrBenchmark: OcrBenchmarkResult | null;
-  /** プレーサイド。auto は、枠の配置（スコア欄の枠が左右どちらか）から推定する */
-  playSide: PlaySide | "auto";
-  /** プレーサイドを選んだ（セットアップ・設定・起動時の確認のどれか）。選んでいなければ、起動時に 1 回だけ確かめる */
-  playSideChosen: boolean;
-}
-
+import type { PlaySide, Settings } from "@/types/storage";
 const KEY = "bpim2-camera:settings";
 
 export function defaultSettings(): Settings {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { loadMaster, refreshMaster } from "@/lib/songs/repository";
-import type { SongMasterEntry } from "@/lib/songs/types";
+import type { SongMasterEntry } from "@/types/songs";
 
 /** 起動時にマスタを読み、裏で更新を確認する（画面表示は待たせない） */
 export function useMaster() {

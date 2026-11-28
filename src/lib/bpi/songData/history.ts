@@ -1,21 +1,9 @@
-import type { ChartRef } from "@/lib/domain/types";
+import type { ChartRef } from "@/types/domain";
 import { LATEST_VERSION } from "../client";
 import { bpim2Get } from "./request";
 import { resolveSongRoute, songPaths } from "./route";
 
-/** 自分のスコア履歴の 1 件 */
-export interface HistoryEntry {
-  exScore: number;
-  bpi: number | null;
-  lastPlayed: string | null;
-  version: string | null;
-  /** クリアランプ（"EX HARD CLEAR" など）。記録がなければ null */
-  clearState: string | null;
-  missCount: number | null;
-  /** 使用オプション（"RANDOM" など）。未設定なら null */
-  useOption: string | null;
-}
-
+import type { HistoryEntry, HistoryGroup } from "@/types/bpi";
 interface RawScore {
   exScore: number | null;
   bpi: number | null;
@@ -67,16 +55,6 @@ export function personalBestEntry(history: readonly HistoryEntry[] | null): { ex
 /** 過去の自己ベスト（全バージョン）。記録がなければ null */
 export function personalBest(history: readonly HistoryEntry[] | null): number | null {
   return personalBestEntry(history)?.exScore ?? null;
-}
-
-/** 履歴 1 件。同じバージョン内で 1 つ前（古い方）のスコアとの差を持つ */
-export interface HistoryRecord extends HistoryEntry {
-  scoreDiff: number | null;
-}
-
-export interface HistoryGroup {
-  version: string;
-  records: HistoryRecord[];
 }
 
 /** バージョン番号の大きい順（INF などの数字でないものは最後）。バージョン内は新しい順のまま */

@@ -2,9 +2,10 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 import { describe, it } from "vitest";
-import { classifyGlyph, type DigitModel } from "@/lib/recognition/glyphs/classifier";
+import { classifyGlyph } from "@/lib/recognition/glyphs/classifier";
+import type { DigitModel, Glyph } from "@/types/recognition";
 import { locateScoreChains } from "@/lib/recognition/glyphs/locate";
-import { colorMask, GLYPH_H, GLYPH_W, isCyan, normalizeGlyph, type Glyph } from "@/lib/recognition/glyphs/segment";
+import { colorMask, GLYPH_H, GLYPH_W, isCyan, normalizeGlyph } from "@/lib/recognition/glyphs/segment";
 
 const DIR = process.env.SAMPLE_DIR ?? "D:/camera-example";
 const OUT = process.env.MODEL_OUT ?? "public/models/digits.json";

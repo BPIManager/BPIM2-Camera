@@ -1,4 +1,5 @@
-import { locate, roman, type TierTable } from "@/lib/beatSeeker/tiers";
+import { locate, roman } from "@/lib/beatSeeker/tiers";
+import type { TierTable } from "@/types/beatSeeker";
 import { pct } from "./format";
 
 /** 帯（いまのティアの範囲）のゲージ。段の目盛り（I〜V）・前のスコア・登録後のスコアを出す */

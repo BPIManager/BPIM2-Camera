@@ -1,6 +1,6 @@
-import type { Settings } from "@/lib/storage/settings";
+import type { Settings } from "@/types/storage";
 import { saveSample } from "@/lib/storage/samples";
-import type { Draft } from "@/lib/result/draft";
+import type { Draft } from "@/types/result";
 import { resolvePlaySide } from "@/lib/storage/settings";
 import { encodeFullImage } from "./fullImage";
 

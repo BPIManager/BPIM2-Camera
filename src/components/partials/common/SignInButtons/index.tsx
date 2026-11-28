@@ -1,7 +1,8 @@
 import { Mail } from "lucide-react";
 import { GoogleIcon, LineIcon, XIcon } from "@/components/partials/common/SignInButtons/BrandIcons";
 import Button from "@/components/ui/button";
-import { startSignIn, type SignInProvider } from "@/lib/firebase/auth";
+import { startSignIn } from "@/lib/firebase/auth";
+import type { SignInProvider } from "@/types/auth";
 import { cn } from "@/lib/utils";
 
 /** 各サービスの色（ブランドの色を、globals.css のトークンから使う） */

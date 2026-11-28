@@ -1,5 +1,5 @@
-import type { ClearType } from "@/lib/domain/types";
-import type { OcrEngine, OcrLine } from "./paddle/engine";
+import type { ClearType } from "@/types/domain";
+import type { OcrEngine, OcrLine } from "@/types/recognition";
 
 /** 頭文字の付いた CLEAR の読み崩れ（CLCAR・CUCAR・GLEAR・CLECAR・CEAR など） */
 const CLEARISH = "[CG][LUI]?[EC]{1,2}A?R";

@@ -1,4 +1,4 @@
-import type { AssetProgress } from "./assetStore";
+import type { AssetProgress } from "@/types/recognition";
 
 /**
  * OCR のファイル（モデル・ランタイム）の取得の進み具合を集める。Worker から届いた知らせを、画面の進み具合の表示に渡す。

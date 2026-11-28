@@ -1,5 +1,5 @@
-import type { PtChange } from "@/lib/beatSeeker/client";
-import { compactTierChange, locate, type TierTable } from "@/lib/beatSeeker/tiers";
+import type { PtChange, TierTable } from "@/types/beatSeeker";
+import { compactTierChange, locate } from "@/lib/beatSeeker/tiers";
 import { cn } from "@/lib/utils";
 import { formatDelta, formatPt } from "../../BeatSeekerPreview";
 import Gauge from "./Gauge";

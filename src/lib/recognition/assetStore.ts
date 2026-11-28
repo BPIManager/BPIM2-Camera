@@ -1,13 +1,6 @@
 import { ASSET_CACHE, LEGACY_CACHES } from "./assets";
 
-/** 取得の進み具合。total は分からなければ 0 */
-export interface AssetProgress {
-  url: string;
-  loaded: number;
-  total: number;
-  done: boolean;
-}
-
+import type { AssetProgress, CachedAsset } from "@/types/recognition";
 /**
  * ファイルを、キャッシュにあればそこから、なければ取得してキャッシュに入れてから返す。取得の進み具合を知らせる。
  * Worker からも、ページからも使える（Cache Storage は同じオリジンで共有）
@@ -52,13 +45,6 @@ export async function loadAsset(url: string, onProgress?: (p: AssetProgress) => 
   await cache.put(url, new Response(body, { headers: { "content-type": res.headers.get("content-type") ?? "application/octet-stream", "content-length": String(loaded) } }));
   onProgress?.({ url, loaded, total: loaded, done: true });
   return body.buffer;
-}
-
-/** キャッシュにあるファイル。legacy は以前の版のキャッシュのもの */
-export interface CachedAsset {
-  url: string;
-  bytes: number;
-  legacy: boolean;
 }
 
 async function entries(name: string, legacy: boolean): Promise<CachedAsset[]> {

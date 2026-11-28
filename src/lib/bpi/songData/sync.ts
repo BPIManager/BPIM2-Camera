@@ -1,21 +1,8 @@
 import { currentIdToken } from "@/lib/firebase/auth";
-import type { ChartRef } from "@/lib/domain/types";
+import type { ChartRef } from "@/types/domain";
 import { LATEST_VERSION } from "../client";
 import { BPIM2_API_PROXY } from "../me";
-import type { Envelope } from "./request";
-
-/** BPIM2 へのスコア保存の結果 */
-export type SyncResult =
-  | { kind: "saved" }
-  /** 自己ベストを上回っていない（BPIM2 は自己ベストの更新だけを保存する） */
-  | { kind: "not-improved" }
-  | { kind: "error"; message: string };
-
-/** スコアと一緒に送る値。分からなければ null（BPIM2 は、ミスカウントが null なら最新の記録の値を引き継ぐ） */
-export interface SyncExtras {
-  useOption: string | null;
-  missCount: number | null;
-}
+import type { Envelope, SyncResult, SyncExtras, BpimPreview } from "@/types/bpi";
 
 /**
  * 読み取ったスコアを BPIM2 に保存する（POST /users/{uid}/scores/manual）。曲の ID は allSongs のものなので songDomain は "allSongs" で渡す（☆11・☆12 の songs へはサーバーが対応づける）。
@@ -44,20 +31,6 @@ export async function syncScore(
   } catch (e) {
     return { kind: "error", message: e instanceof Error ? e.message : "通信できませんでした" };
   }
-}
-
-/** 総合BPIの変動（BPIM2 のプレビュー）。before は記録した最高値、after は保存した場合 */
-export interface TotalBpiChange {
-  before: number | null;
-  after: number | null;
-  delta: number | null;
-}
-
-/** BPIM2 に保存した場合の見込み（保存しない）。totalBpi は ☆12 などの対象外では null */
-export interface BpimPreview {
-  /** 自己ベスト（EX・ランプ・ミスカウント）を上回るか。上回らなければ保存されず、総合BPIも変わらない */
-  improved: boolean;
-  totalBpi: TotalBpiChange | null;
 }
 
 const numOrNull = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);

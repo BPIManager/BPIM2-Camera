@@ -1,13 +1,7 @@
-import type { ChartRef } from "@/lib/domain/types";
+import type { ChartRef } from "@/types/domain";
 import { LATEST_VERSION } from "../client";
 import { BPIM2_API_PROXY } from "../me";
-import type { Envelope } from "./request";
-
-/**
- * 曲の ID は 2 系統ある。allSongs（Camera の曲マスタ。☆10 以下のスコアは all-scores 系の API に入っている）と、
- * songs（☆11・☆12 の BPI 対象。scores 系の API に入っていて、ID は allSongs とは別）。
- */
-export type SongRoute = { kind: "all"; songId: number } | { kind: "bpi"; songId: number };
+import type { Envelope, SongRoute } from "@/types/bpi";
 
 interface SongSearchRow {
   songId: number;

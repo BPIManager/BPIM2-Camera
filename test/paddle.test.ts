@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { pickTitleLine, rawFromPaddle } from "@/lib/recognition/paddle/fromPaddle";
-import type { OcrLine } from "@/lib/recognition/paddle/engine";
+import type { OcrLine } from "@/types/recognition";
 import { parseJudgeRows, parseJudgeLines, scoreCandidates } from "@/lib/recognition/paddle/parse";
-import type { SongMasterEntry } from "@/lib/songs/types";
+import type { SongMasterEntry } from "@/types/songs";
 
 const line = (text: string, confidence = 90, y = 0, x = 0): OcrLine => ({ text, confidence, box: { x, y, width: 10, height: 10 } });
 const master: SongMasterEntry[] = [

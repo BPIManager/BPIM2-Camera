@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { OcrLine } from "@/lib/recognition/paddle/engine";
+import type { OcrLine } from "@/types/recognition";
 import { AutoCaptureGate, REQUIRED_STREAK, canSkipRead, screenPlausible, RECHECK_INTERVAL_MS, UNCHANGED_MAX_DIFF } from "@/lib/vision/autoCapture";
 
 const line = (text: string, confidence = 90): OcrLine => ({ text, confidence, box: { x: 0, y: 0, width: 10, height: 10 } });

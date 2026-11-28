@@ -1,4 +1,4 @@
-import type { ZoomInfo } from "@/hooks/camera/useCamera";
+import type { ZoomInfo } from "@/types/camera";
 
 /** ズームのスライダー。下から上へ伸びて出る（上へ動かすと拡大）。ブラウザの拡大縮小は使わず、カメラ自体を拡大する */
 export default function ZoomSlider({ zoom, zoomInfo, onZoom }: { zoom: number; zoomInfo: ZoomInfo; onZoom: (zoom: number) => void }) {

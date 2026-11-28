@@ -1,14 +1,4 @@
-export interface Rect {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-}
-
-export interface Size {
-  width: number;
-  height: number;
-}
+import type { Rect, Size } from "@/types/vision";
 
 /**
  * `object-fit: cover` で表示した映像上の枠を、映像のピクセル座標に直す（映像の外にはみ出さないよう丸める）。

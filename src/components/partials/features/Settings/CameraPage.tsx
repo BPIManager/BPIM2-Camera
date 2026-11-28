@@ -6,7 +6,7 @@ import Button from "@/components/ui/button";
 import Label from "@/components/ui/label";
 import Switch from "@/components/ui/switch";
 import { resolvePlaySide } from "@/lib/storage/settings";
-import type { Size } from "@/lib/vision/framing";
+import type { Size } from "@/types/vision";
 import { GUIDE_LAYOUTS, inferSide, resolveLayout } from "@/lib/vision/guides";
 import GuideEditor from "@/components/partials/common/GuideEditor";
 import SettingBlock from "@/components/partials/common/SettingBlock";

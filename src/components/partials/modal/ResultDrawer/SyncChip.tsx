@@ -1,5 +1,5 @@
 import { Check, Loader2 } from "lucide-react";
-import type { SyncStatus } from "@/hooks/bpi/useBpimSync";
+import type { SyncStatus } from "@/types/bpi";
 
 /** BPIM2 へのスコア保存の状況。曲名の横に出す（同期中はスピナー、終わったら完了の表示） */
 export default function SyncChip({ status, onRetry }: { status: SyncStatus; onRetry: () => void }) {

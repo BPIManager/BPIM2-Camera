@@ -3,7 +3,7 @@ import ConfirmDialog from "@/components/partials/modal/ConfirmDialog";
 import { formatBytes } from "@/lib/recognition/downloads";
 import Button from "@/components/ui/button";
 import Label from "@/components/ui/label";
-import type { CachedAsset } from "@/lib/recognition/assetStore";
+import type { CachedAsset } from "@/types/recognition";
 import { cn } from "@/lib/utils";
 import type { AssetRow } from "./rows";
 

@@ -1,7 +1,8 @@
 import "fake-indexeddb/auto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { IDBFactory } from "fake-indexeddb";
-import { resetDbForTest, type TrainingSample } from "@/lib/storage/db";
+import { resetDbForTest } from "@/lib/storage/db";
+import type { TrainingSample } from "@/types/storage";
 import { confirmSample, countPendingSamples, listSamples, saveSample } from "@/lib/storage/samples";
 import { canUpload, flushSamples } from "@/lib/training/upload";
 import { handle, type Env } from "../worker/src/index";

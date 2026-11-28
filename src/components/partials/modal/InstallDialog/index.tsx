@@ -1,4 +1,5 @@
-import { promptInstall, type InstallMode } from "@/lib/pwa/install";
+import { promptInstall } from "@/lib/pwa/install";
+import type { InstallMode } from "@/types/pwa";
 import InstallDialogUi from "./ui";
 
 interface Props {

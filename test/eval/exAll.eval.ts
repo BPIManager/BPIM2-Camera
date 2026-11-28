@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { it } from "vitest";
 import { DEFAULT_PLAN, PaddleRecognizer } from "@/lib/recognition/paddle/paddleRecognizer";
-import type { SongMasterEntry } from "@/lib/songs/types";
+import type { SongMasterEntry } from "@/types/songs";
 import { installCanvasPolyfill, loadBitmap } from "./canvasPolyfill";
 import { createNodeEngine } from "./paddleNode";
 

@@ -1,12 +1,5 @@
-import { chainGlyphs, colorMask, components, isCyan, mergeFragments, splitWide, type Box } from "./segment";
-
-export interface LocatedChain {
-  /** 画像上の外接矩形 */
-  box: { x: number; y: number; width: number; height: number };
-  boxes: Box[];
-  /** 数字列らしさ（0〜1）。大きいほど数字列らしい */
-  score: number;
-}
+import { chainGlyphs, colorMask, components, isCyan, mergeFragments, splitWide } from "./segment";
+import type { Box, LocatedChain } from "@/types/recognition";
 
 /** 数字の高さが画像の高さに占める割合の許容範囲（飾り・大きな文字・ノイズを除く） */
 const MIN_REL_HEIGHT = 0.012;

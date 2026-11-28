@@ -1,4 +1,4 @@
-import type { CameraOption } from "@/lib/camera/stream";
+import type { CameraOption } from "@/types/camera";
 import type { CameraListStatus } from "./useCameraOptions";
 
 interface Props {

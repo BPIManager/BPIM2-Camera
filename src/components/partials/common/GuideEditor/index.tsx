@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { ImagePlus, RotateCcw } from "lucide-react";
 import GuideCanvas from "@/components/partials/common/GuideCanvas";
 import Button from "@/components/ui/button";
-import type { Size } from "@/lib/vision/framing";
-import { GUIDE_LAYOUTS, type GuideLayout } from "@/lib/vision/guides";
+import type { Size, GuideLayout } from "@/types/vision";
+import { GUIDE_LAYOUTS } from "@/lib/vision/guides";
 
 interface Props {
   initial: GuideLayout;

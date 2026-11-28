@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { AssetContext } from "@/lib/recognition/assets";
-import { deleteCachedAssets, listCachedAssets, type CachedAsset } from "@/lib/recognition/assetStore";
+import type { AssetContext, CachedAsset } from "@/types/recognition";
+import { deleteCachedAssets, listCachedAssets } from "@/lib/recognition/assetStore";
 import AssetsSectionUi from "./ui";
 import { toRows } from "./rows";
 

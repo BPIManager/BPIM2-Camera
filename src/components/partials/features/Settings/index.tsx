@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { ChevronLeft } from "lucide-react";
 import Button from "@/components/ui/button";
-import type { OcrBackend } from "@/lib/recognition/ocrSetup";
-import type { Size } from "@/lib/vision/framing";
+import type { OcrBackend } from "@/types/recognition";
+import type { Size } from "@/types/vision";
 import AccountPage, { BeatSeekerPage, Bpim2Page } from "./AccountPage";
 import AssetsSection from "./AssetsSection";
 import CameraPage from "./CameraPage";

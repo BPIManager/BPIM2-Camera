@@ -1,24 +1,9 @@
 import { EnginePool } from "./paddle/enginePool";
 import { PaddleRecognizer } from "./paddle/paddleRecognizer";
 import { createOcrWorker, WorkerOcrEngine } from "./paddle/workerEngine";
-import type { Recognizer } from "./recognizer";
-import type { OcrEngine } from "./paddle/engine";
-import type { SongMasterEntry } from "@/lib/songs/types";
+import type { OcrBackend, OcrSetup } from "@/types/recognition";
+import type { SongMasterEntry } from "@/types/songs";
 import { logEvent } from "@/lib/debug/ocrLog";
-
-/** 読み取りの処理。gpu は WebGPU、cpu は WASM（マルチスレッド） */
-export type OcrBackend = "gpu" | "cpu";
-
-export interface OcrSetup {
-  backend: OcrBackend;
-  recognizer: Recognizer;
-  /** 曲名を読む Worker（取り込んだ画像の全体を読んで、枠の位置を推定するのにも使う） */
-  engine: OcrEngine;
-  /** モデルの読み込みを済ませておく。実際に使っている処理を返す（GPU を頼んでも、使えなければ CPU になる） */
-  warmUp(): Promise<OcrBackend>;
-  /** Worker を止めて、メモリを返す */
-  dispose(): void;
-}
 
 /**
  * 処理の種類に合わせて、Worker と認識器を用意する。gpu: Worker 1 つ（GPU は 1 回ずつしか読めない）。

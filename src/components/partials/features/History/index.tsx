@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { ResultRecord } from "@/lib/domain/types";
+import type { ResultRecord } from "@/types/domain";
 import { deleteResult, listResults } from "@/lib/storage/history";
 import HistoryViewUi from "./ui";
 

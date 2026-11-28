@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { EnginePool } from "@/lib/recognition/paddle/enginePool";
-import type { OcrEngine, OcrLine } from "@/lib/recognition/paddle/engine";
+import type { OcrEngine, OcrLine } from "@/types/recognition";
 
 /** 呼ばれた順を記録し、手で終わらせられるエンジン */
 function manualEngine(name: string, log: string[]) {

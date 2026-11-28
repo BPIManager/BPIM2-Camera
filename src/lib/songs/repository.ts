@@ -1,5 +1,5 @@
 import { getDb } from "@/lib/storage/db";
-import type { SongMaster } from "./types";
+import type { SongMaster } from "@/types/songs";
 
 /** BPIM2 の全難易度（☆1〜12）楽曲マスタ API */
 export const MASTER_API_URL = "https://bpi2.poyashi.me/api/v2/songs/master";

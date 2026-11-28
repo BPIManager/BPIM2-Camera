@@ -3,7 +3,7 @@ import { Trash2 } from "lucide-react";
 import Badge from "@/components/ui/badge";
 import Button from "@/components/ui/button";
 import Input from "@/components/ui/input";
-import type { ResultRecord } from "@/lib/domain/types";
+import type { ResultRecord } from "@/types/domain";
 import { filterResults } from "@/lib/storage/history";
 
 interface Props {

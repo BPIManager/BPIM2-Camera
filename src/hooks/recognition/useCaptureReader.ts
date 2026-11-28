@@ -1,19 +1,17 @@
 import { useRef, useState } from "react";
-import type { Draft } from "@/lib/result/draft";
+import type { Draft, CaptureSource } from "@/types/result";
 import { isAbortError, raceAbort } from "@/lib/async/abort";
 import { logDebug, logEvent, saveCaptures } from "@/lib/debug/ocrLog";
-import type { OcrTrace, Recognizer, SongProgress } from "@/lib/recognition/recognizer";
+import type { OcrTrace, Recognizer, SongProgress, OcrEngine } from "@/types/recognition";
 import { resolveResult } from "@/lib/recognition/resolve";
-import type { SongMasterEntry } from "@/lib/songs/types";
-import type { Settings } from "@/lib/storage/settings";
+import type { SongMasterEntry } from "@/types/songs";
+import type { Settings } from "@/types/storage";
 import { collectReadSample } from "@/lib/training/collect";
 import { flushIfEnabled } from "@/lib/training/upload";
-import type { OcrEngine } from "@/lib/recognition/paddle/engine";
 import { cropPixels, readUseOption } from "@/lib/recognition/useOption";
 import { readClearType } from "@/lib/recognition/clearType";
-import type { Rect } from "@/lib/vision/framing";
-import type { GuideKey } from "@/lib/vision/guides";
-import { panelRegions, type PanelRegion } from "@/lib/vision/panelRegions";
+import type { Rect, PanelRegion, GuideKey } from "@/types/vision";
+import { panelRegions } from "@/lib/vision/panelRegions";
 
 /** パネルの中のほかの欄を、JPEG に切り出す（学習サンプル用） */
 async function cropBlob(image: ImageBitmap, r: Rect): Promise<Blob> {
@@ -21,8 +19,6 @@ async function cropBlob(image: ImageBitmap, r: Rect): Promise<Blob> {
   c.getContext("2d")!.drawImage(image, r.x, r.y, r.width, r.height, 0, 0, c.width, c.height);
   return c.convertToBlob({ type: "image/jpeg", quality: 0.92 });
 }
-
-export type CaptureSource = Draft["source"];
 
 /**
  * 撮影・取り込んだ画像を読み取り、結果（Draft）を作る。読み取り中の段階と曲の確定状況を画面に出せるよう持ち、中止もできる。

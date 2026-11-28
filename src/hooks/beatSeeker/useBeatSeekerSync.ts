@@ -1,15 +1,6 @@
 import { useCallback, useRef, useState } from "react";
-import { registerBeatSeekerScore, revertBeatSeekerSubmission, toJstIso, type BeatSeekerPlay, type RegisterResult, type RevertResult } from "@/lib/beatSeeker/client";
-
-/** beat-seeker への登録の状況 */
-export type BeatSeekerSyncStatus =
-  | { kind: "idle" }
-  | { kind: "syncing" }
-  /** 登録した。updated が false なら、どの記録も伸びず、何も書き換えていない。duplicate は、前回の登録の再送だった */
-  | { kind: "saved"; submissionId: number; updated: boolean; duplicate: boolean }
-  | { kind: "reverting"; submissionId: number }
-  | { kind: "reverted" }
-  | { kind: "error"; message: string };
+import { registerBeatSeekerScore, revertBeatSeekerSubmission, toJstIso } from "@/lib/beatSeeker/client";
+import type { BeatSeekerPlay, RegisterResult, RevertResult, BeatSeekerSyncStatus } from "@/types/beatSeeker";
 
 /** 登録の失敗を、画面に出す日本語にする */
 export function registerErrorMessage(r: Exclude<RegisterResult, { kind: "ok" }>): string {

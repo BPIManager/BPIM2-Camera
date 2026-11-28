@@ -1,6 +1,4 @@
-import type { NormRect } from "./guides";
-
-export type Corner = "nw" | "ne" | "sw" | "se";
+import type { NormRect, Corner } from "@/types/vision";
 
 /** 枠の最小サイズ（表示領域に対する割合）。小さすぎると読み取れず、つまみにくい */
 export const MIN_SIZE = 0.04;

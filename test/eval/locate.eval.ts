@@ -2,7 +2,8 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 import { describe, it } from "vitest";
-import { readNumber, type DigitModel } from "@/lib/recognition/glyphs/classifier";
+import { readNumber } from "@/lib/recognition/glyphs/classifier";
+import type { DigitModel } from "@/types/recognition";
 import { locateScoreChains } from "@/lib/recognition/glyphs/locate";
 import { colorMask, isCyan, segmentGlyphs } from "@/lib/recognition/glyphs/segment";
 

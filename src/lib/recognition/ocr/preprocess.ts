@@ -1,5 +1,4 @@
-/** RGBA 画素列に対する前処理。OCR の入力用に「文字だけを残した白地に黒字」の画像を作る */
-export type Variant = "contrast" | "white" | "cyan" | "bright" | "cyanFill" | "cyanFillLoose" | "gray";
+import type { Variant } from "@/types/recognition";
 
 /** 明るさの下位・上位 1% を端にして、グレースケールの濃淡を伸ばす（極端な画素に引きずられない） */
 function stretchGray(rgba: Uint8ClampedArray<ArrayBufferLike>): Uint8ClampedArray<ArrayBuffer> {

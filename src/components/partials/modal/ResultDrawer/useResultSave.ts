@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import type { ResultRecord } from "@/lib/domain/types";
+import type { ResultRecord } from "@/types/domain";
 import { saveImage } from "@/lib/share/save";
 import { saveResult } from "@/lib/storage/history";
 import { confirmSample } from "@/lib/storage/samples";
-import type { Settings } from "@/lib/storage/settings";
+import type { Settings } from "@/types/storage";
 import { flushIfEnabled } from "@/lib/training/upload";
-import type { Draft } from "@/lib/result/draft";
+import type { Draft } from "@/types/result";
 
 /** 結果の保存（履歴・学習サンプルの確定）と、画像の保存 */
 export function useResultSave(draft: Draft, record: ResultRecord | null, settings: Settings, onClose: () => void) {

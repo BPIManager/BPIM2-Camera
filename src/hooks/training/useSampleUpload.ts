@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import type { Settings } from "@/lib/storage/settings";
+import type { Settings } from "@/types/storage";
 import { flushIfEnabled } from "@/lib/training/upload";
 
 /** 起動時・設定の変更時・オンライン復帰時に、未送信の学習サンプルを送る（失敗しても撮影には影響しない） */

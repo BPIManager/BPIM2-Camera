@@ -1,23 +1,11 @@
-import type { RawResult } from "@/lib/domain/types";
-import type { SongMasterEntry } from "@/lib/songs/types";
+import type { RawResult } from "@/types/domain";
+import type { SongMasterEntry } from "@/types/songs";
 import { matchChart } from "@/lib/songs/matcher";
 import { rawFromRegions } from "../fromRegions";
-import { parseChartHints, type OcrToken } from "../tokens";
-import type { OcrLine } from "./engine";
-import type { Observations } from "../consensus/engine";
-import { isReliableGr, type JudgeRead } from "../judgeRead";
+import { parseChartHints } from "../tokens";
+import type { OcrToken, OcrLine, Observations, JudgeRead, PaddleReadings } from "@/types/recognition";
+import { isReliableGr } from "../judgeRead";
 import { digitRuns, parseJudgeReads, parseJudgeRows, scoreCandidateReads, scoreCandidates } from "./parse";
-
-export interface PaddleReadings {
-  /** 曲名・譜面の枠の行 */
-  title: readonly OcrLine[];
-  /** スコア欄の読み。前処理ごとに 1 件 */
-  score: readonly (readonly OcrLine[])[];
-  /** score の各読みの前処理の種類。色で抜き出した読み（color）と元の画像の読み（raw）は、別の読みとして数える */
-  scoreGroups?: readonly ("color" | "raw")[];
-  /** 判定表の読み。拡大率を変えた読みが複数あってよい */
-  judge?: readonly (readonly OcrLine[])[];
-}
 
 const META = /NOTES?|ANOTHER|HYPER|NORMAL|LEGGENDARIA|BEGINNER|^\s*(SP|DP)\b/i;
 

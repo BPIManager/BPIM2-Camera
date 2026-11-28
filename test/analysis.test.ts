@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { radarKey, summarizeByRadar, type RadarCategory } from "@/lib/analysis/summary";
+import { radarKey, summarizeByRadar } from "@/lib/analysis/summary";
+import type { RadarCategory } from "@/types/analysis";
 import { record } from "./fixtures";
 
 const chart = (songId: number, title: string, playStyle: "SP" | "DP" = "SP") => ({ songId, title, playStyle, difficulty: "ANOTHER" as const, level: 12, notes: 1000 });

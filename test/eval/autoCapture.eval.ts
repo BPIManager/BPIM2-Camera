@@ -3,7 +3,8 @@ import path from "node:path";
 import sharp from "sharp";
 import { describe, it } from "vitest";
 import { screenPlausible } from "@/lib/vision/autoCapture";
-import { GUIDE_KEYS, GUIDE_LAYOUTS, type GuideKey, type NormRect } from "@/lib/vision/guides";
+import { GUIDE_KEYS, GUIDE_LAYOUTS } from "@/lib/vision/guides";
+import type { GuideKey, NormRect } from "@/types/vision";
 import { createNodeEngine } from "./paddleNode";
 
 /**

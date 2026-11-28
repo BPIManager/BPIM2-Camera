@@ -1,7 +1,7 @@
-import type { Settings } from "@/lib/storage/settings";
-import type { TrainingSample } from "@/lib/storage/db";
+import type { Settings, TrainingSample } from "@/types/storage";
 import { listSamples, markUploaded, needsUpload } from "@/lib/storage/samples";
-import { EXTRA_IMAGES, sampleLabel, type LabelImages } from "./exportZip";
+import { EXTRA_IMAGES, sampleLabel } from "./exportZip";
+import type { LabelImages, UploadOptions, FlushResult } from "@/types/training";
 
 type PartName = "score" | "title" | "judge" | "labels" | "useOption" | "fastSlow" | "missCount" | "full";
 
@@ -9,21 +9,6 @@ interface PresignedUpload {
   name: PartName;
   url: string;
   contentType: string;
-}
-
-export interface UploadOptions {
-  /** 署名付き URL を発行する Worker のエンドポイント（`/v1/upload-urls` までを含む） */
-  endpoint: string;
-  deviceId: string;
-  /** 画像（スコア部・曲名帯・判定表）も送るか。false なら labels.json だけ送る */
-  includeImage?: boolean;
-  fetchImpl?: typeof fetch;
-}
-
-export interface FlushResult {
-  uploaded: number;
-  /** 送れず、次の機会に回したもの */
-  failed: number;
 }
 
 /** 送信先。ビルド時の環境変数。空なら送信しない */

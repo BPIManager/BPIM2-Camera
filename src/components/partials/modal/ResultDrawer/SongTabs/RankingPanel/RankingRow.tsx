@@ -1,6 +1,6 @@
 import type { RowComponentProps } from "react-window";
 import Avatar from "@/components/ui/avatar";
-import type { RankRow } from "@/lib/bpi/songData";
+import type { RankRow } from "@/types/bpi";
 import { cn } from "@/lib/utils";
 
 /** BPIM2 の曲詳細のランキングと同じ（行の高さ 48px、# / Player / EX・BPI / Diff の 4 列） */

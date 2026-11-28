@@ -1,20 +1,7 @@
-import type { PlaySide } from "@/lib/storage/settings";
-import type { Rect, Size } from "./framing";
-
-/** 0〜1 に正規化した矩形（カメラ表示領域に対する割合） */
-export interface NormRect {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-}
+import type { PlaySide } from "@/types/storage";
+import type { Rect, Size, NormRect, GuideLayout, CustomGuides, GuideRects, GuideKey } from "@/types/vision";
 
 export const GUIDE_KEYS = ["score", "title", "judge"] as const;
-export type GuideKey = (typeof GUIDE_KEYS)[number];
-
-/** 撮影枠。それぞれ、画面のこの部分を枠に重ねて撮ってもらう */
-export type GuideLayout = Record<GuideKey, NormRect>;
-
 export const GUIDE_LABELS: Record<GuideKey, string> = {
   score: "スコア",
   title: "曲名・譜面",
@@ -52,9 +39,6 @@ export const GUIDE_LAYOUTS: Record<PlaySide, GuideLayout> = {
   "2P": toOtherSide(LAYOUT_1P, "1P"),
 };
 
-/** 保存されたキャリブレーション結果（旧版の 1P/2P 別の保存値。移行にだけ使う） */
-export type CustomGuides = Partial<Record<PlaySide, Partial<GuideLayout>>>;
-
 /** 旧版の設定（プレーサイドと 1P/2P 別の調整）から、いまの 1 つの配置へ移す。調整がなければ null */
 export function migrateLegacyLayout(side: PlaySide, custom: CustomGuides | undefined): GuideLayout | null {
   const otherSide: PlaySide = side === "1P" ? "2P" : "1P";
@@ -73,8 +57,6 @@ export function resolveLayout(custom: GuideLayout | null | undefined, side: Play
 export function inferSide(layout: GuideLayout): PlaySide {
   return layout.score.x + layout.score.width / 2 < 0.5 ? "1P" : "2P";
 }
-
-export type GuideRects = Record<GuideKey, Rect>;
 
 /**
  * 枠の基準になる矩形。キャリブレーションに使った写真の縦横比で、表示領域に収まる最大の矩形を中央に置く（枠は写真に対する割合で保存しているので、縦横比が違っても同じ構図で撮れば合う）。

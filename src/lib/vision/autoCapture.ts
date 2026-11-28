@@ -1,5 +1,6 @@
-import type { OcrLine } from "@/lib/recognition/paddle/engine";
+import type { OcrLine } from "@/types/recognition";
 
+import type { RegionReads, Plausibility, GateResult } from "@/types/vision";
 /**
  * 自動撮影の判定。映像が静止していて、3 つの枠にそれぞれ「それらしい文字」が出ていれば、リザルト画面が枠に合っているとみなす。
  * 文字の中身は見ない（本読みの仕事）。tiny の OCR で、文字が出ているかだけを見る。
@@ -33,12 +34,6 @@ export function canSkipRead(last: { plausible: boolean; diff: number; at: number
 /** 文字として採る行の最低の確度（0〜100） */
 const MIN_CONFIDENCE = 40;
 
-export interface RegionReads {
-  score: readonly OcrLine[];
-  title: readonly OcrLine[];
-  judge: readonly OcrLine[];
-}
-
 const textOf = (lines: readonly OcrLine[]) => lines.filter((l) => l.confidence >= MIN_CONFIDENCE).map((l) => l.text);
 const digitsIn = (texts: readonly string[]) => texts.join("").replace(/\D/g, "");
 
@@ -47,14 +42,6 @@ const DIFFICULTY = /BEGIN|NORMAL|HYPER|ANOTH|LEGGEN|DARIA/i;
 
 /** 判定の表の項目名。O と 0 などの読み間違いを見込む */
 const JUDGE_LABELS = [/GRE|CRE|REAT/i, /G[O0C]{1,2}D|[O0]{2}D/i, /BAD/i, /P[O0]OR|ROOR/i];
-
-export interface Plausibility {
-  score: boolean;
-  title: boolean;
-  judge: boolean;
-  /** 3 つとも、それらしい */
-  all: boolean;
-}
 
 /**
  * 各枠に、それらしい文字があるか。スコア枠: 数字が 3 桁以上 / 曲名枠: 難易度の語がある、または 2 行以上である程度の文字数がある。
@@ -73,13 +60,6 @@ export function screenPlausible(reads: RegionReads): Plausibility {
   const judge = numberGroups >= 4 || digitsIn(judgeTexts).length >= 5 || labelKinds >= 2;
 
   return { score, title, judge, all: score && title && judge };
-}
-
-export interface GateResult {
-  /** いま、枠に画面が合っていて（静止して）、撮影を待っているところ */
-  detected: boolean;
-  /** 撮影してよい */
-  trigger: boolean;
 }
 
 /**

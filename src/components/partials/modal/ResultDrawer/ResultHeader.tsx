@@ -2,7 +2,7 @@ import { Pencil, Share2, X } from "lucide-react";
 import Button from "@/components/ui/button";
 import DifficultyBadge from "@/components/ui/difficulty-badge";
 import { DrawerDescription, DrawerTitle } from "@/components/ui/drawer";
-import type { SyncStatus } from "@/hooks/bpi/useBpimSync";
+import type { SyncStatus } from "@/types/bpi";
 import ResultChips from "./ResultChips";
 import SyncChip from "./SyncChip";
 import type { ResultEditor } from "./useResultEditor";

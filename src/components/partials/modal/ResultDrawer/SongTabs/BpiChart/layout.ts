@@ -1,5 +1,4 @@
-import type { CurvePoint } from "@/lib/bpi/client";
-import type { RefLine } from "@/lib/bpi/refLine";
+import type { CurvePoint, RefLine } from "@/types/bpi";
 import { chartRankBorders, djRankPair } from "@/lib/domain/djRank";
 
 export interface Bar {

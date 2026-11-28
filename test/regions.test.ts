@@ -3,7 +3,7 @@ import { chartResolvedByHints, rawFromRegions } from "@/lib/recognition/fromRegi
 import { resolveResult } from "@/lib/recognition/resolve";
 import { voteScore } from "@/lib/recognition/scoreVote";
 import { GUIDE_LAYOUTS, guideRects, referenceRect } from "@/lib/vision/guides";
-import type { OcrToken } from "@/lib/recognition/tokens";
+import type { OcrToken } from "@/types/recognition";
 import { master } from "./fixtures";
 
 const toks = (...t: string[]): OcrToken[] => t.map((text) => ({ text, confidence: 90 }));

@@ -1,11 +1,5 @@
-import { frameDiff, sharpness, type Gray } from "./frame";
-
-export interface StabilityOptions {
-  /** 連続何フレーム静止していたら撮影可とするか */
-  requiredFrames: number;
-  maxDiff: number;
-  minSharpness: number;
-}
+import { frameDiff, sharpness } from "./frame";
+import type { Gray, StabilityOptions } from "@/types/vision";
 
 export const DEFAULT_STABILITY: StabilityOptions = { requiredFrames: 3, maxDiff: 3, minSharpness: 40 };
 

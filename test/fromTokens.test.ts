@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { rawFromTokens } from "@/lib/recognition/fromTokens";
 import { resolveResult } from "@/lib/recognition/resolve";
 import { solveJudge } from "@/lib/recognition/solve";
-import { parseChartHints, type OcrToken } from "@/lib/recognition/tokens";
+import { parseChartHints } from "@/lib/recognition/tokens";
+import type { OcrToken } from "@/types/recognition";
 import { master } from "./fixtures";
 
 const toks = (...t: string[]): OcrToken[] => t.map((text) => ({ text, confidence: 90 }));

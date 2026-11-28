@@ -1,20 +1,11 @@
 import cpuRuntime from "virtual:ort-runtime-cpu";
 import gpuRuntime from "virtual:ort-runtime-gpu";
-import type { OcrBackend } from "./ocrSetup";
+import type { OcrBackend, ModelSet, ModelFiles, AssetGroup } from "@/types/recognition";
 
 /**
  * OCR に使う、取得してキャッシュするファイル（ランタイムの WASM とモデル）の一覧。
  * アプリが Cache Storage（ASSET_CACHE）で管理し、設定画面から、いまの設定で使わないものを削除できる。
  */
-
-/** モデルの組。small は本読み、tiny は自動撮影の下見 */
-export type ModelSet = "small" | "tiny";
-
-export interface ModelFiles {
-  detection: string;
-  recognition: string;
-  charactersDictionary: string;
-}
 
 /**
  * 自前で配信するモデル（pnpm models:fetch で public/models/paddle に置く）。
@@ -66,22 +57,6 @@ export const RUNTIME_URL: Record<OcrBackend, string> = { cpu: cpuRuntime, gpu: g
 export const ASSET_CACHE = "bpim2-ocr-assets-v1";
 /** 以前の版が使っていたキャッシュ（Service Worker の実行時キャッシュ）。中身はもう使わない */
 export const LEGACY_CACHES = ["ocr-assets"] as const;
-
-/** 削除の判断に使う、いまの設定 */
-export interface AssetContext {
-  /** 使っている読み取りの処理 */
-  backend: OcrBackend;
-  autoCapture: boolean;
-}
-
-export interface AssetGroup {
-  id: "runtime-gpu" | "runtime-cpu" | "model-small" | "model-tiny";
-  label: string;
-  description: string;
-  /** このグループのファイル名（URL の最後の部分。取得先が違っても同じファイルとみなす） */
-  files: readonly string[];
-  needed: (ctx: AssetContext) => boolean;
-}
 
 const fileName = (url: string) => url.split("?")[0]!.split("/").pop()!;
 const modelFiles = (set: ModelSet) => Object.values(MODEL_FILES[set]).map(fileName);

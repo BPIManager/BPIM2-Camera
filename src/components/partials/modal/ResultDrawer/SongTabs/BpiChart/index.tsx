@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { barIndexAt } from "@/lib/bpi/chartTip";
-import type { CurvePoint } from "@/lib/bpi/client";
-import type { RefLine } from "@/lib/bpi/refLine";
+import type { CurvePoint, RefLine } from "@/types/bpi";
 import { cn } from "@/lib/utils";
 import ChartTooltip from "./ChartTooltip";
 import { NOTE_H, NOTE_W, PAD_X, TOP, layoutChart } from "./layout";

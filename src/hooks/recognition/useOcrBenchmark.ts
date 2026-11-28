@@ -1,13 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useMaster } from "@/hooks/songs/useMaster";
-import { runOcrBenchmark, type BenchmarkProgress, type OcrBenchmarkResult } from "@/lib/recognition/benchmark";
+import { runOcrBenchmark } from "@/lib/recognition/benchmark";
+import type { BenchmarkProgress, OcrBenchmarkResult, BenchmarkState } from "@/types/recognition";
 import { isAbortError } from "@/lib/async/abort";
-
-export type BenchmarkState =
-  | { status: "idle" }
-  | { status: "running"; message: string }
-  | { status: "done"; result: OcrBenchmarkResult }
-  | { status: "error"; message: string };
 
 const NAME = { cpu: "CPU", gpu: "GPU" } as const;
 

@@ -1,5 +1,5 @@
-import type { BeatSeekerPreview } from "@/lib/beatSeeker/client";
-import type { ResultRecord } from "@/lib/domain/types";
+import type { BeatSeekerPreview } from "@/types/beatSeeker";
+import type { ResultRecord } from "@/types/domain";
 import { bestRankNotation } from "@/lib/domain/djRank";
 
 const DIFF_SHORT = { BEGINNER: "B", NORMAL: "N", HYPER: "H", ANOTHER: "A", LEGGENDARIA: "L" } as const;

@@ -1,4 +1,5 @@
-import { getDb, type TrainingSample } from "./db";
+import { getDb } from "./db";
+import type { TrainingSample } from "@/types/storage";
 
 export async function saveSample(sample: TrainingSample): Promise<void> {
   await (await getDb()).put("samples", sample);

@@ -1,23 +1,9 @@
-import type { ArenaAverage } from "./client";
-
-/** チャートに重ねる参照線の選択肢。"none" 以外は、A1〜A5（アリーナ平均）か、ライバルの平均・トップ。自己歴代は、線ではなく、棒（ゴースト）で常に出す */
-export type RefChoice = string;
+import type { ArenaAverage, RefChoice, RefLine, RefContext } from "@/types/bpi";
 
 export const ARENA_RANKS = ["A1", "A2", "A3", "A4", "A5"] as const;
 const FIXED = ["none", "rival-avg", "rival-top"] as const;
 
 export const REF_STORAGE_KEY = "bpim2-camera:chart-ref";
-
-export interface RefLine {
-  label: string;
-  score: number;
-}
-
-export interface RefContext {
-  arenaAverages?: Record<string, ArenaAverage>;
-  /** ライバル（自分を除く）のスコア。取得前・失敗は null */
-  rivalScores: readonly number[] | null;
-}
 
 export function isRefChoice(v: unknown): v is RefChoice {
   return typeof v === "string" && ((FIXED as readonly string[]).includes(v) || (ARENA_RANKS as readonly string[]).includes(v));

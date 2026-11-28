@@ -1,6 +1,6 @@
 import { ChevronLeft } from "lucide-react";
-import type { Size } from "@/lib/vision/framing";
-import type { Settings } from "@/lib/storage/settings";
+import type { Size } from "@/types/vision";
+import type { Settings } from "@/types/storage";
 import { cn } from "@/lib/utils";
 import BeatSeekerStep from "./steps/BeatSeekerStep";
 import CalibrateStep from "./steps/CalibrateStep";

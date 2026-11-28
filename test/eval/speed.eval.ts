@@ -3,9 +3,8 @@ import path from "node:path";
 import { it } from "vitest";
 import { PaddleOcrService, V6_SMALL_MODEL, V6_TINY_MODEL } from "ppu-paddle-ocr";
 import { PaddleRecognizer } from "@/lib/recognition/paddle/paddleRecognizer";
-import type { OcrEngine, OcrLine } from "@/lib/recognition/paddle/engine";
-import type { OcrTrace } from "@/lib/recognition/recognizer";
-import type { SongMasterEntry } from "@/lib/songs/types";
+import type { OcrEngine, OcrLine, OcrTrace } from "@/types/recognition";
+import type { SongMasterEntry } from "@/types/songs";
 import { installCanvasPolyfill, loadBitmap } from "./canvasPolyfill";
 import { toNodeInput } from "./paddleNode";
 

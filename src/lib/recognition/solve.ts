@@ -1,12 +1,5 @@
-import type { JudgeCounts } from "@/lib/domain/types";
 
-export interface JudgeSolution {
-  judge: Omit<JudgeCounts, "fast" | "slow">;
-  exScore: number;
-  /** EX が OCR のトークンにも現れた（独立した 2 つの根拠が一致した） */
-  crossChecked: boolean;
-}
-
+import type { JudgeSolution } from "@/types/recognition";
 /**
  * OCR で拾った数字の集合から、ノーツ数と整合する判定内訳を探す。制約は PG+GR+GD+BD+POOR = notes で、EX = PG×2+GR が集合にも現れれば確度が高い。
  * 読み落とされやすい 0 は集合になくても使える。

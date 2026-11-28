@@ -1,3 +1,5 @@
+import type { ModelSet, ModelFiles } from "./assets";
+
 /** OCR が返す 1 行（検出した文字の塊）。位置は入力画像の画素 */
 export interface OcrLine {
   text: string;
@@ -17,4 +19,23 @@ export type OcrImage = ArrayBuffer | ImageData;
  */
 export interface OcrEngine {
   readLines(image: OcrImage): Promise<OcrLine[]>;
+}
+
+/** 推論に使うもの。wasm は CPU、webgpu は GPU（WebGPU も使える版の Worker でだけ使える） */
+export type OcrExecutionProvider = "wasm" | "webgpu";
+
+/** Worker の設定。最初のメッセージで送る（モデルを読み込む前に決める） */
+export interface OcrWorkerConfig {
+  threads?: number;
+  ep?: OcrExecutionProvider;
+  /** 読むモデルの組。既定は small */
+  models?: ModelSet;
+  /** モデルの取得先の差し替え（ベンチマーク用） */
+  modelUrls?: Partial<ModelFiles>;
+}
+
+export interface OcrToken {
+  text: string;
+  /** 0〜100（Tesseract の confidence） */
+  confidence: number;
 }

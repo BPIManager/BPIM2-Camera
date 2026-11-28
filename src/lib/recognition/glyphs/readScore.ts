@@ -1,11 +1,6 @@
-import { readNumber, type DigitModel } from "./classifier";
+import { readNumber } from "./classifier";
+import type { DigitModel, GlyphScore } from "@/types/recognition";
 import { colorMask, isCyan, segmentGlyphs } from "./segment";
-
-export interface GlyphScore {
-  value: number;
-  /** 全桁の確信度の最小値 */
-  confidence: number;
-}
 
 /** モデルが見本を持つ数字の数。10 に満たないモデルは読めない桁がある */
 export function modelCoverage(model: DigitModel): number {

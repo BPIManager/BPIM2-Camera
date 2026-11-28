@@ -11,7 +11,7 @@ import { useMaster } from "@/hooks/songs/useMaster";
 import { useOcrEngine } from "@/hooks/recognition/useOcrEngine";
 import { useSampleUpload } from "@/hooks/training/useSampleUpload";
 import { useSettings } from "@/hooks/settings/useSettings";
-import type { Size } from "@/lib/vision/framing";
+import type { Size } from "@/types/vision";
 import { resolveLayout } from "@/lib/vision/guides";
 import { needsPlaySidePrompt, resolvePlaySide } from "@/lib/storage/settings";
 import PlaySideDialog from "@/components/partials/modal/PlaySideDialog";

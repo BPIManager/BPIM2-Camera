@@ -4,7 +4,7 @@ import ConfirmDialog from "@/components/partials/modal/ConfirmDialog";
 import Button from "@/components/ui/button";
 import Input from "@/components/ui/input";
 import { looksLikeToken, normalizeToken, TOKEN_PREFIX, WRITE_SCOPE } from "@/lib/beatSeeker/client";
-import type { BeatSeekerLink } from "@/lib/beatSeeker/token";
+import type { BeatSeekerLink } from "@/types/beatSeeker";
 import HowToIssue from "./HowToIssue";
 
 /** 連携中のアカウントを GET /me で確かめた結果。checking は確認中、stale は接続できず、前回確かめた内容を出している */

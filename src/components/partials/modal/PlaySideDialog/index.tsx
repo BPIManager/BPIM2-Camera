@@ -1,5 +1,5 @@
 import Button from "@/components/ui/button";
-import type { PlaySide } from "@/lib/storage/settings";
+import type { PlaySide } from "@/types/storage";
 
 /**
  * これまで使っていた人に、起動時に 1 回だけプレーサイド（1P・2P）を選んでもらう（#29）。

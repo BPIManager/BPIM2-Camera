@@ -1,12 +1,7 @@
+import type { Bpim2Profile } from "@/types/bpi";
+
 /** 同一オリジンの中継（vite.config.ts / README 参照）。BPIM2 API の /api/v2/me は CORS 非対応なので、直接は呼べない */
 export const BPIM2_API_PROXY = "/bpim2-api";
-
-export interface Bpim2Profile {
-  userName: string;
-  profileImage: string | null;
-  /** アリーナのランク（A1〜A5 など）。非公開・未設定は null */
-  arenaRank: string | null;
-}
 
 interface MeResponse {
   error: boolean;

@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import type { OcrBenchmarkResult } from "@/lib/recognition/benchmark";
-import type { OcrBackend } from "@/lib/recognition/ocrSetup";
+import type { OcrBenchmarkResult, OcrBackend } from "@/types/recognition";
 import { hasWebGpu } from "@/lib/recognition/paddle/webgpu";
 import OcrBackendPickerUi from "./ui";
 

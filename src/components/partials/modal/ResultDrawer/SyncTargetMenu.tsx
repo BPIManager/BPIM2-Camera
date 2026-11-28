@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Check, Undo2 } from "lucide-react";
-import { SYNC_TARGETS, type SyncTarget } from "@/lib/bpi/syncTarget";
+import { SYNC_TARGETS } from "@/lib/bpi/syncTarget";
+import type { SyncTarget } from "@/types/bpi";
 import { cn } from "@/lib/utils";
 import ServiceIcon from "./ServiceIcon";
 import type { ServiceId, SyncService } from "./syncServices";

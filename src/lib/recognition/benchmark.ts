@@ -1,20 +1,7 @@
-import type { SongMasterEntry } from "@/lib/songs/types";
-import { createOcrSetup, type OcrBackend } from "./ocrSetup";
+import type { SongMasterEntry } from "@/types/songs";
+import { createOcrSetup } from "./ocrSetup";
+import type { OcrBackend, OcrBenchmarkResult, BenchmarkProgress } from "@/types/recognition";
 import { hasWebGpu } from "./paddle/webgpu";
-
-/** ベンチマークの結果。読み取り 1 回の時間（ms・中央値）。GPU が使えない端末では gpuMs は null */
-export interface OcrBenchmarkResult {
-  cpuMs: number;
-  gpuMs: number | null;
-  /** 速かったほう */
-  best: OcrBackend;
-  at: number;
-}
-
-export type BenchmarkProgress =
-  | { phase: "prepare"; backend: OcrBackend }
-  | { phase: "read"; backend: OcrBackend; run: number; runs: number }
-  | { phase: "done"; result: OcrBenchmarkResult };
 
 /** 測る回数（この前に 1 回、慣らしで読む。GPU は初回にシェーダーを作るので、慣らしは測らない） */
 const RUNS = 2;

@@ -1,27 +1,9 @@
-import type { ChartRef, RawResult } from "@/lib/domain/types";
+import type { ChartRef, RawResult } from "@/types/domain";
 import { isExScoreInRange, verifyExScore, verifyJudgeTotal } from "@/lib/domain/score";
-import { matchChart, type MatchCandidate } from "@/lib/songs/matcher";
-import type { SongMasterEntry } from "@/lib/songs/types";
+import { matchChart } from "@/lib/songs/matcher";
+import type { SongMasterEntry } from "@/types/songs";
 
-export type ResolveIssue =
-  | "song-ambiguous"
-  | "song-not-found"
-  | "ex-missing"
-  | "ex-out-of-range"
-  | "ex-mismatch"
-  | "judge-total-mismatch";
-
-export interface Resolution {
-  chart: ChartRef | null;
-  candidates: MatchCandidate[];
-  exScore: number | null;
-  /** EX 未確定のときの候補（確度順）。1 タップ選択に使い、手入力はその後 */
-  exCandidates: number[];
-  issues: ResolveIssue[];
-  /** 確認操作なしで確定してよい（検算一致＋曲が一意） */
-  autoConfirm: boolean;
-}
-
+import type { ResolveIssue, Resolution } from "@/types/recognition";
 export function toChartRef(e: SongMasterEntry): ChartRef {
   return {
     songId: e.songId,

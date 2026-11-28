@@ -3,7 +3,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { it } from "vitest";
 import BeatSeekerTab from "@/components/partials/modal/ResultDrawer/SongTabs/BeatSeekerTab";
-import type { BeatSeekerPreview, PtChange } from "@/lib/beatSeeker/client";
+import type { BeatSeekerPreview, PtChange } from "@/types/beatSeeker";
 
 /** beat-seeker タブの見た目を、静的な HTML にする（ヘッドレスの Chrome でスクリーンショットを撮る用）。HEIGHTS=330,250 で、タブの高さ（px）を選ぶ: OUT=<path> pnpm eval renderTab */
 const pt = (before: number, after: number, tier: [string, string]): PtChange => ({ chart: { before: 139.5, after: 140.2 }, total: { before, after, delta: Math.round((after - before) * 100) / 100 }, tier: { before: tier[0], after: tier[1] } });

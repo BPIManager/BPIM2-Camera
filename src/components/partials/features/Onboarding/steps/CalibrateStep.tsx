@@ -5,7 +5,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import Button from "@/components/ui/button";
 import GuideEditor from "@/components/partials/common/GuideEditor";
 import { resolvePlaySide } from "@/lib/storage/settings";
-import type { Size } from "@/lib/vision/framing";
+import type { Size } from "@/types/vision";
 import { GUIDE_LAYOUTS, inferSide, resolveLayout } from "@/lib/vision/guides";
 import CalibrateAnimation from "../animations/CalibrateAnimation";
 import StepFrame, { type StepProps } from "./StepFrame";

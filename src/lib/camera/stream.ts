@@ -1,3 +1,5 @@
+import type { CameraOption } from "@/types/camera";
+
 /** 撮影に使うカメラの映像を開く。deviceId があればそのカメラ、使えなければ（外した・端末を替えたなど）背面カメラに戻す */
 export async function openCameraStream(deviceId?: string | null): Promise<MediaStream> {
   const size = { width: { ideal: 1920 }, height: { ideal: 1080 } };
@@ -10,11 +12,6 @@ export async function openCameraStream(deviceId?: string | null): Promise<MediaS
     }
   }
   return navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, ...size }, audio: false });
-}
-
-export interface CameraOption {
-  deviceId: string;
-  label: string;
 }
 
 /**

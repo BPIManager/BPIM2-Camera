@@ -1,6 +1,6 @@
 import { CircleAlert, CircleCheck } from "lucide-react";
-import type { SongProgress } from "@/lib/recognition/recognizer";
-import type { GuideRects } from "@/lib/vision/guides";
+import type { SongProgress } from "@/types/recognition";
+import type { GuideRects } from "@/types/vision";
 import { GUIDE_KEYS } from "@/lib/vision/guides";
 
 /** 枠ごとのキラキラの位置（枠に対する %）・大きさ（px）・周期（s）・開始の遅れ（s）。固定値で、再描画してもちらつかない */

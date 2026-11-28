@@ -17,4 +17,5 @@ bpim2 から継承（`coding-conventions.md`・`components.md`・`design-guideli
 
 - `src/components/ui/`: shadcn/ui。`src/components/partials/{features,common,modal,shell}/<名前>/`: 画面の部品（`index.tsx` にロジック、`ui.tsx` に副作用のない表示。詳細は `components.md`）
 - `src/hooks/<ドメイン>/`: ドメインごとのフック（横断的なものは `common/`）。ドメインは `src/lib/` と同じ分け方
-- `src/lib/<ドメイン>/`: ロジック・型。UI（React）に依存しない
+- `src/lib/<ドメイン>/`: ロジック。UI（React）に依存しない
+- `src/types/<ドメイン>.ts`: 型定義（`@/types/...` から import する）。ロジック側のファイルに、共有する型を置かない

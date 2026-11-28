@@ -2,8 +2,9 @@ import { readFileSync, writeFileSync } from "node:fs";
 import sharp from "sharp";
 import { it } from "vitest";
 import { matchChart } from "@/lib/songs/matcher";
-import { apply, findAnchors, fitFrames, fitSimilarity, type AnchorKind, type CanonicalLayout, type ScanLine } from "@/lib/vision/autoFrame";
-import { GUIDE_KEYS, type GuideKey, type NormRect } from "@/lib/vision/guides";
+import { apply, findAnchors, fitFrames, fitSimilarity } from "@/lib/vision/autoFrame";
+import type { AnchorKind, CanonicalLayout, ScanLine, NormRect, GuideKey } from "@/types/vision";
+import { GUIDE_KEYS } from "@/lib/vision/guides";
 
 /**
  * 取り込みの枠の自動推定の調整と評価: pnpm eval autoFrame

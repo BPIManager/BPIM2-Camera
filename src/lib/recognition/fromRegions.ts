@@ -1,12 +1,13 @@
-import type { RawResult } from "@/lib/domain/types";
+import type { RawResult } from "@/types/domain";
 import { matchChart } from "@/lib/songs/matcher";
-import type { SongMasterEntry } from "@/lib/songs/types";
-import { decideExScore, type Observations } from "./consensus/engine";
-import { isReliableGr, type JudgeRead } from "./judgeRead";
+import type { SongMasterEntry } from "@/types/songs";
+import { decideExScore } from "./consensus/engine";
+import type { Observations, JudgeRead, OcrToken } from "@/types/recognition";
+import { isReliableGr } from "./judgeRead";
 import { editDistance } from "@/lib/songs/normalize";
 import { guessTitle } from "./fromTokens";
 import { voteScore } from "./scoreVote";
-import { parseChartHints, type OcrToken } from "./tokens";
+import { parseChartHints } from "./tokens";
 
 /**
  * 曲名帯のトークンとスコア枠の読み取り結果から結果を組み立てる。

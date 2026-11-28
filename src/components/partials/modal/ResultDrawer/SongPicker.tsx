@@ -3,7 +3,7 @@ import Badge from "@/components/ui/badge";
 import Button from "@/components/ui/button";
 import Input from "@/components/ui/input";
 import { searchSongs } from "@/lib/songs/matcher";
-import type { SongMasterEntry } from "@/lib/songs/types";
+import type { SongMasterEntry } from "@/types/songs";
 
 interface Props {
   songs: readonly SongMasterEntry[];

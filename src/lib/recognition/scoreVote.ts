@@ -1,9 +1,4 @@
-export interface ScoreVote {
-  /** 2 回以上の読み取りで一致し、範囲内の値。なければ null */
-  value: number | null;
-  /** 確度順の候補（最大 3 件） */
-  candidates: number[];
-}
+import type { ScoreVote } from "@/types/recognition";
 
 /** 先頭が + のトークン（スコア差分の表示）は除く。1〜4 桁の数字だけを拾う */
 function numbersIn(tokens: readonly string[]): number[] {

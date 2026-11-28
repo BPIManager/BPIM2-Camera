@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { List, useListRef } from "react-window";
-import type { RankRow } from "@/lib/bpi/songData";
+import type { RankRow } from "@/types/bpi";
 import { cn } from "@/lib/utils";
 import SignInPrompt from "../SignInPrompt";
 import RankingRow, { COLUMNS, ROW_HEIGHT } from "./RankingRow";

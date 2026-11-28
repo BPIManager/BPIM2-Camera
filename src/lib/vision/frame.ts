@@ -1,8 +1,4 @@
-export interface Gray {
-  width: number;
-  height: number;
-  data: Uint8Array;
-}
+import type { Gray } from "@/types/vision";
 
 /** RGBA → 輝度（縮小画像での自動撮影判定に使う） */
 export function toGray(rgba: Uint8ClampedArray, width: number, height: number): Gray {

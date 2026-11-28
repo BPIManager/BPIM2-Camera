@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import type { OcrEngine } from "@/lib/recognition/paddle/engine";
-import type { SongMasterEntry } from "@/lib/songs/types";
-import type { Rect } from "@/lib/vision/framing";
-import type { GuideKey, GuideLayout } from "@/lib/vision/guides";
+import type { OcrEngine } from "@/types/recognition";
+import type { SongMasterEntry } from "@/types/songs";
+import type { Rect, GuideLayout, GuideKey } from "@/types/vision";
 import { cropRegions, detectFrames, layoutToPixels } from "@/lib/vision/importFrames";
 import ImportFrameEditorUi, { type DetectStatus } from "./ui";
 

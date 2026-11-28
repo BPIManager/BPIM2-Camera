@@ -1,6 +1,5 @@
 import { RadioGroup, RadioItem } from "@/components/ui/radio-group";
-import type { OcrBenchmarkResult } from "@/lib/recognition/benchmark";
-import type { OcrBackend } from "@/lib/recognition/ocrSetup";
+import type { OcrBenchmarkResult, OcrBackend } from "@/types/recognition";
 import { seconds } from "../BenchmarkStatus";
 
 interface Props {

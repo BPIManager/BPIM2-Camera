@@ -1,7 +1,7 @@
 import { useState } from "react";
-import type { CameraState, ZoomInfo } from "@/hooks/camera/useCamera";
-import type { SongProgress } from "@/lib/recognition/recognizer";
-import type { Rect } from "@/lib/vision/framing";
+import type { CameraState, ZoomInfo } from "@/types/camera";
+import type { SongProgress } from "@/types/recognition";
+import type { Rect } from "@/types/vision";
 import GuideFrames, { type GuideFramesProps } from "./GuideFrames";
 import ScanOverlay from "./ScanOverlay";
 import ShutterBar from "./ShutterBar";

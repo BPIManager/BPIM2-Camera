@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { Check } from "lucide-react";
-import { GUIDE_KEYS, GUIDE_LABELS, type GuideLayout } from "@/lib/vision/guides";
+import { GUIDE_KEYS, GUIDE_LABELS } from "@/lib/vision/guides";
+import type { GuideLayout } from "@/types/vision";
 import FauxResult from "./FauxResult";
 import { rectStyle } from "./rectStyle";
 

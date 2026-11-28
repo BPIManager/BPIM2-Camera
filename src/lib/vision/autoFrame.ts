@@ -1,44 +1,10 @@
 import { editDistance } from "@/lib/songs/normalize";
-import type { GuideKey, GuideLayout, NormRect } from "./guides";
+import type { GuideKey, NormRect, Point, ScanLine, AnchorKind, Anchor, Similarity, CanonicalLayout, FrameFit } from "@/types/vision";
 
 /**
  * 取り込んだ画像に、撮影枠（スコア・曲名・判定）を自動で置く。画像全体を 1 回 OCR して、位置の決まった文字（判定の見出し・「SCORE」・難易度・「NOTES」など）を探し、
  * 基準の写真での位置と重なるよう拡大・回転・移動（相似変換）を当てはめて、基準の写真での枠を同じ変換で移す。
  */
-
-/** OCR の 1 行（位置は画素） */
-export interface ScanLine {
-  text: string;
-  confidence: number;
-  box: { x: number; y: number; width: number; height: number };
-}
-
-export type AnchorKind =
-  | "best"
-  | "current"
-  | "clearType"
-  | "djLevel"
-  | "scoreLabel"
-  | "missCount"
-  | "great1"
-  | "great2"
-  | "good"
-  | "bad"
-  | "poor"
-  | "difficulty"
-  | "notes"
-  | "songTitle";
-
-export interface Anchor {
-  kind: AnchorKind;
-  x: number;
-  y: number;
-}
-
-interface Point {
-  x: number;
-  y: number;
-}
 
 /**
  * 見出しの文字の決まりと、どの端を位置に使うか。左の欄の項目名は、写真の端で左が切れやすいので右端（末尾だけ読めていればよい）、判定の見出しは右の数字とつながるので左端、
@@ -116,15 +82,6 @@ export function findAnchors(lines: readonly ScanLine[], size: { width: number; h
   return out;
 }
 
-/** 相似変換（拡大 s・回転 θ・移動 t）。q = s R(θ) p + t */
-export interface Similarity {
-  s: number;
-  cos: number;
-  sin: number;
-  tx: number;
-  ty: number;
-}
-
 export const apply = (m: Similarity, p: Point): Point => ({ x: m.s * (m.cos * p.x - m.sin * p.y) + m.tx, y: m.s * (m.sin * p.x + m.cos * p.y) + m.ty });
 
 /** 対応する点の組から、最小二乗で相似変換を求める */
@@ -150,20 +107,6 @@ export function fitSimilarity(from: readonly Point[], to: readonly Point[]): Sim
   const cos = a / norm;
   const sin = b / norm;
   return { s, cos, sin, tx: qm.x - s * (cos * pm.x - sin * pm.y), ty: qm.y - s * (sin * pm.x + cos * pm.y) };
-}
-
-export interface CanonicalLayout {
-  /** 基準の写真での、手がかりの文字の位置（画素） */
-  anchors: Partial<Record<AnchorKind, Point>>;
-  /** 基準の写真での、枠（画素） */
-  frames: Record<GuideKey, { x: number; y: number; width: number; height: number }>;
-}
-
-export interface FrameFit {
-  layout: GuideLayout;
-  /** 当てはめに使った手がかりの数 */
-  used: number;
-  transform: Similarity;
 }
 
 /**

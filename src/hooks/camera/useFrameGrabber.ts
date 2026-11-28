@@ -1,23 +1,12 @@
 import { useCallback, useRef } from "react";
 import { STILL_FRAME_WIDTH } from "@/lib/vision/autoCapture";
-import { toGray, type Gray } from "@/lib/vision/frame";
-import { guideToVideoRect, type Rect, type Size } from "@/lib/vision/framing";
-import { GUIDE_KEYS, type GuideKey, type GuideRects } from "@/lib/vision/guides";
+import { toGray } from "@/lib/vision/frame";
+import type { Gray, Rect, Size, GuideRects, GuideKey } from "@/types/vision";
+import { guideToVideoRect } from "@/lib/vision/framing";
+import { GUIDE_KEYS } from "@/lib/vision/guides";
 import { judgeSearchArea } from "@/lib/vision/judgeSnap";
 
-export interface Snapshot {
-  image: Blob;
-  regions?: Record<GuideKey, Blob>;
-  /** 枠の位置（image の画素）。パネルの中のほかの欄（使用オプションなど）の位置を求めるのに使う */
-  frames?: Record<GuideKey, Rect>;
-}
-
-/** 下見用の切り出し。判定表は広めの範囲（表示の座標）と、切り出した画像の大きさ */
-export interface PreviewRegions {
-  crops: Record<GuideKey, ImageData>;
-  judge: { area: Rect; size: Size };
-}
-
+import type { Snapshot, PreviewRegions } from "@/types/camera";
 const toBlob = (c: HTMLCanvasElement) => new Promise<Blob | null>((resolve) => c.toBlob(resolve, "image/jpeg", 0.92));
 
 /** 映像から、撮影（全体画像と枠ごとの切り出し）・自動撮影の静止の判定用の縮小画像・下見用の切り出しを取る。デジタルズームも反映する */

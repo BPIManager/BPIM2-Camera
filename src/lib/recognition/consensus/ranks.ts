@@ -1,7 +1,7 @@
+import type { Rank } from "@/types/recognition";
+
 /** DJ LEVEL の段階。EX スコアが理論値（ノーツ数×2）に占める割合で決まる */
 export const RANKS = ["F", "E", "D", "C", "B", "A", "AA", "AAA", "MAX"] as const;
-export type Rank = (typeof RANKS)[number];
-
 /** 各ランクの下限（理論値に対する 9 分率）。F は下限なし */
 const NINTHS: Record<Rank, number> = { F: 0, E: 2, D: 3, C: 4, B: 5, A: 6, AA: 7, AAA: 8, MAX: 9 };
 

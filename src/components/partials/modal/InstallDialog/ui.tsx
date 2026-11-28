@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import Button from "@/components/ui/button";
-import type { InstallMode } from "@/lib/pwa/install";
+import type { InstallMode } from "@/types/pwa";
 import HomeScreenAnimation from "./HomeScreenAnimation";
 import IosSteps from "./IosSteps";
 
