@@ -5,6 +5,7 @@ import { createOcrWorker, WorkerOcrEngine } from "@/lib/recognition/paddle/worke
 import {
   AutoCaptureGate,
   POLL_INTERVAL_MS,
+  canSkipRead,
   STILL_MAX_DIFF,
   screenPlausible,
 } from "@/lib/vision/autoCapture";
@@ -61,6 +62,8 @@ export function useAutoCapture({
     let stopped = false;
     let lastSnap: Rect | null = null;
     let misses = 0;
+    // 前回 OCR で読んだときの映像と結果。画面が変わらないまま「合っていない」が続くとき、OCR を省くため
+    let lastRead: { gray: Gray; plausible: boolean; at: number } | null = null;
     let timer: ReturnType<typeof setTimeout> | undefined;
     void engine.warmUp().catch(() => undefined);
 
@@ -81,7 +84,10 @@ export function useAutoCapture({
             prev = gray;
 
             let plausible: boolean | null = null;
-            if (still) {
+            const unchanged = still && gray && lastRead ? frameDiff(lastRead.gray, gray) : 255;
+            if (still && canSkipRead(lastRead && { plausible: lastRead.plausible, diff: unchanged, at: lastRead.at }, Date.now())) {
+              plausible = false;
+            } else if (still) {
               const crops = await latest.current.grabRegions(
                 latest.current.guides,
               );
@@ -93,6 +99,7 @@ export function useAutoCapture({
                 ]);
                 const p = screenPlausible({ score, title, judge });
                 plausible = p.all;
+                if (gray) lastRead = { gray, plausible: p.all, at: Date.now() };
                 // 判定表の枠の合わせ直し。2 回続けて近い位置なら採る。2 回続けて見出しが見つからなければ外す
                 const snap = snapJudgeFrame(judge, crops.judge.area, crops.judge.size);
                 if (snap) {

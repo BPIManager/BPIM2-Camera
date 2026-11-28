@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { OcrLine } from "@/lib/recognition/paddle/engine";
-import { AutoCaptureGate, REQUIRED_STREAK, screenPlausible } from "@/lib/vision/autoCapture";
+import { AutoCaptureGate, REQUIRED_STREAK, canSkipRead, screenPlausible, RECHECK_INTERVAL_MS, UNCHANGED_MAX_DIFF } from "@/lib/vision/autoCapture";
 
 const line = (text: string, confidence = 90): OcrLine => ({ text, confidence, box: { x: 0, y: 0, width: 10, height: 10 } });
 
@@ -93,5 +93,24 @@ describe("AutoCaptureGate（いつ撮影するか）", () => {
     g.update(true, false);
     g.update(true, true);
     expect(g.update(true, true).trigger).toBe(true);
+  });
+});
+
+describe("canSkipRead", () => {
+  const miss = { plausible: false, diff: 0, at: 1000 };
+  it("前回が「合っていない」で、画面が変わらず、間もないなら省く", () => {
+    expect(canSkipRead(miss, 1000 + RECHECK_INTERVAL_MS - 1)).toBe(true);
+  });
+  it("読んだことがなければ省かない", () => {
+    expect(canSkipRead(null, 0)).toBe(false);
+  });
+  it("前回が「合っている」なら省かない（毎回確かめる）", () => {
+    expect(canSkipRead({ ...miss, plausible: true }, 1100)).toBe(false);
+  });
+  it("画面が変わったら省かない", () => {
+    expect(canSkipRead({ ...miss, diff: UNCHANGED_MAX_DIFF + 1 }, 1100)).toBe(false);
+  });
+  it("時間が経ったら、やり直す", () => {
+    expect(canSkipRead(miss, 1000 + RECHECK_INTERVAL_MS)).toBe(false);
   });
 });

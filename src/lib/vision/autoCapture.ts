@@ -18,6 +18,20 @@ export const REQUIRED_STREAK = 2;
 /** 下見の間隔（ms）。前の下見が終わってから、この間をあけて次へ */
 export const POLL_INTERVAL_MS = 350;
 
+/** 前回の下見のあと、画面がほとんど変わっていないとみなす、平均絶対差の上限。センサーのノイズ（1〜2 ほど）より少し上 */
+export const UNCHANGED_MAX_DIFF = 3;
+/** 画面が変わっていなくても、これだけ経ったら下見をやり直す（照明の変化などを拾うため）。ms */
+export const RECHECK_INTERVAL_MS = 3000;
+
+/**
+ * 下見の OCR を省いてよいか。前回の下見で「枠に画面が合っていない」と出て、そのあと画面がほとんど変わらず、
+ * まだ間もないとき（リザルト以外の景色を静止して映している間、OCR を回し続けないため）。
+ * 前回が「合っている」のときは省かない（連続して合っていることを、毎回確かめて撮影するため）。
+ */
+export function canSkipRead(last: { plausible: boolean; diff: number; at: number } | null, now: number): boolean {
+  return last !== null && !last.plausible && last.diff <= UNCHANGED_MAX_DIFF && now - last.at < RECHECK_INTERVAL_MS;
+}
+
 /** 文字として採る行の最低の確度（0〜100） */
 const MIN_CONFIDENCE = 40;
 
