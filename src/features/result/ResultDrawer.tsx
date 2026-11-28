@@ -263,17 +263,29 @@ export default function ResultDrawer({
           >
             <header className="flex flex-col gap-1">
               <div className="flex items-start gap-1">
-                <DrawerTitle className="min-w-0 flex-1 text-lg font-semibold">
-                  {ed.chart?.title ?? "曲を選んでください"}
-                </DrawerTitle>
+                {/* 曲名と、曲を直す鉛筆は並べる（曲名の長さに関わらず、すぐ隣に置く） */}
+                <div className="flex min-w-0 flex-1 items-start gap-1">
+                  <DrawerTitle className="min-w-0 text-lg font-semibold">
+                    {ed.chart?.title ?? "曲を選んでください"}
+                  </DrawerTitle>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className={iconButton}
+                    aria-label="曲を変更"
+                    aria-pressed={editing}
+                    onClick={() => setEditing((v) => !v)}
+                  >
+                    <Pencil />
+                  </Button>
+                </div>
                 <SyncChip
                   status={sync.status}
                   onRetry={() => void sync.sync()}
                 />
                 <Button
-                  variant="ghost"
                   size="icon"
-                  className={iconButton}
+                  className="size-9 shrink-0"
                   aria-label="シェア"
                   disabled={!ed.record}
                   onClick={async () => {
@@ -286,16 +298,6 @@ export default function ResultDrawer({
                   }}
                 >
                   <Share2 />
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className={iconButton}
-                  aria-label="曲を変更"
-                  aria-pressed={editing}
-                  onClick={() => setEditing((v) => !v)}
-                >
-                  <Pencil />
                 </Button>
                 <Button
                   variant="ghost"
