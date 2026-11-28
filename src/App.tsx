@@ -1,12 +1,6 @@
-import { useCallback, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { Toaster } from "sonner";
 import CameraView from "@/features/camera/CameraView";
-import ImportFrameEditor from "@/features/camera/ImportFrameEditor";
-import HistoryView from "@/features/history/HistoryView";
-import InstallDialog from "@/features/install/InstallDialog";
-import Onboarding from "@/features/onboarding/Onboarding";
-import ResultDrawer from "@/features/result/ResultDrawer";
-import SettingsView from "@/features/settings/SettingsView";
 import DownloadProgress from "@/features/ocr/DownloadProgress";
 import TabBar, { TABS, type Tab } from "@/features/shell/TabBar";
 import UnsavedImageDialog from "@/features/shell/UnsavedImageDialog";
@@ -22,6 +16,18 @@ import { resolveLayout } from "@/lib/vision/guides";
 import { needsPlaySidePrompt, resolvePlaySide } from "@/lib/storage/settings";
 import PlaySideDialog from "@/features/shell/PlaySideDialog";
 
+// 撮影の画面（起動してすぐ使う）以外は、必要になってから読み込む。初回の読み込みと解析を軽くするため
+const loadResultDrawer = () => import("@/features/result/ResultDrawer");
+const loadImportFrameEditor = () => import("@/features/camera/ImportFrameEditor");
+const loadHistoryView = () => import("@/features/history/HistoryView");
+const loadSettingsView = () => import("@/features/settings/SettingsView");
+const Onboarding = lazy(() => import("@/features/onboarding/Onboarding"));
+const InstallDialog = lazy(() => import("@/features/install/InstallDialog"));
+const ResultDrawer = lazy(loadResultDrawer);
+const ImportFrameEditor = lazy(loadImportFrameEditor);
+const HistoryView = lazy(loadHistoryView);
+const SettingsView = lazy(loadSettingsView);
+
 /** 撮影以外のタブは、タブ名のヘッダーを付ける（撮影はカメラ映像を全面に使う） */
 const HEADED_TABS: readonly Tab[] = ["history", "settings"];
 
@@ -36,6 +42,17 @@ export default function App() {
   const reader = useCaptureReader({ getRecognizer, getEngine, songs, settings });
   const install = useInstallPrompt(settings.onboarded);
   const [tab, setTab] = useState<Tab>("camera");
+  // 起動が落ち着いたら、よく使う画面を先に読み込んでおく（撮った直後や、タブを開いたときに待たせないため）
+  useEffect(() => {
+    if (!settings.onboarded) return;
+    const preload = () => void Promise.all([loadResultDrawer(), loadImportFrameEditor(), loadHistoryView(), loadSettingsView()]).catch(() => undefined);
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(preload, { timeout: 5000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = window.setTimeout(preload, 3000);
+    return () => window.clearTimeout(id);
+  }, [settings.onboarded]);
   // 取り込んだ画像。枠を合わせている間だけ入っている（合わせたら、撮影と同じく枠の中を読む）
   const [importing, setImporting] = useState<Blob | null>(null);
   // カメラ表示領域の大きさ。設定の枠調整が同じ縦横比で表示するために保持する
@@ -46,7 +63,9 @@ export default function App() {
   if (!settings.onboarded)
     return (
       <>
-        <Onboarding settings={settings} update={update} viewSize={viewSize} />
+        <Suspense fallback={null}>
+          <Onboarding settings={settings} update={update} viewSize={viewSize} />
+        </Suspense>
         <DownloadProgress />
       </>
     );
@@ -77,13 +96,16 @@ export default function App() {
             ocrBackend={backend}
           />
         )}
-        {tab === "history" && <HistoryView active />}
-        {tab === "settings" && <SettingsView settings={settings} update={update} viewSize={viewSize} installable={install.installable} onOpenInstall={install.show} ocrBackend={backend} />}
+        <Suspense fallback={null}>
+          {tab === "history" && <HistoryView active />}
+          {tab === "settings" && <SettingsView settings={settings} update={update} viewSize={viewSize} installable={install.installable} onOpenInstall={install.show} ocrBackend={backend} />}
+        </Suspense>
       </main>
       <TabBar tab={tab} onChange={setTab} />
       <UnsavedImageDialog image={reader.unsaved} onClose={reader.clearUnsaved} />
       <Toaster position="top-center" theme="dark" offset="calc(env(safe-area-inset-top) + 0.75rem)" toastOptions={{ classNames: { toast: "!border-border !bg-card !text-foreground", description: "!text-muted-foreground" } }} />
       <DownloadProgress />
+      <Suspense fallback={null}>
       {importing && (
         <ImportFrameEditor
           image={importing}
@@ -102,6 +124,7 @@ export default function App() {
       {needsPlaySidePrompt(settings) && <PlaySideDialog onChoose={(playSide) => update({ playSide, playSideChosen: true })} />}
       {install.open && !needsPlaySidePrompt(settings) && <InstallDialog mode={install.mode} onClose={install.close} />}
       {reader.draft && <ResultDrawer key={reader.draft.id} draft={reader.draft} songs={songs} settings={settings} onClose={reader.closeDraft} />}
+      </Suspense>
     </div>
   );
 }
