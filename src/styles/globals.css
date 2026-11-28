@@ -1,29 +1,29 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* 撮影アプリなので暗色一択。色・フォントはすべてここのトークン経由で参照する */
+/* 撮影アプリなので暗色一択。色・フォントはすべてここのトークン経由で参照する。配色は本体アプリの既定テーマ（ダークブルー）に揃える */
 :root {
   --font-sans: "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
 
-  --background: oklch(0.17 0.008 255);
-  --foreground: oklch(0.96 0.004 255);
-  --card: oklch(0.21 0.009 255);
-  --card-foreground: oklch(0.96 0.004 255);
-  --primary: oklch(0.86 0.15 195);
-  --primary-foreground: oklch(0.2 0.02 220);
-  --secondary: oklch(0.26 0.01 255);
-  --secondary-foreground: oklch(0.96 0.004 255);
-  --muted: oklch(0.26 0.01 255);
-  --muted-foreground: oklch(0.7 0.01 255);
-  --accent: oklch(0.3 0.012 255);
-  --accent-foreground: oklch(0.96 0.004 255);
-  --destructive: oklch(0.68 0.2 25);
-  --warning: oklch(0.82 0.15 85);
-  --success: oklch(0.8 0.17 150);
-  --border: oklch(0.32 0.01 255);
-  --input: oklch(0.32 0.01 255);
-  --ring: oklch(0.86 0.15 195);
+  --background: hsl(222 47% 4%);
+  --foreground: hsl(220 20% 95%);
+  --card: hsl(222 40% 7%);
+  --card-foreground: hsl(220 20% 95%);
+  --primary: hsl(217 91% 60%);
+  --primary-foreground: hsl(222 47% 4%);
+  --secondary: hsl(222 35% 10%);
+  --secondary-foreground: hsl(220 20% 95%);
+  --muted: hsl(222 35% 10%);
+  --muted-foreground: hsl(220 10% 55%);
+  --accent: hsl(222 30% 14%);
+  --accent-foreground: hsl(220 20% 95%);
+  --destructive: hsl(0 72% 55%);
+  --warning: hsl(38 92% 55%);
+  --success: hsl(142 70% 45%);
+  --border: hsl(217 20% 15%);
+  --input: hsl(217 20% 15%);
+  --ring: hsl(217 91% 60%);
   --guide: oklch(0.98 0.01 255);
   --brand-google: oklch(0.98 0 0);
   --brand-google-foreground: oklch(0.25 0 0);
@@ -32,7 +32,7 @@
   --brand-line: oklch(0.72 0.19 150);
   --brand-line-foreground: oklch(0.99 0 0);
   /* BPIM2 のロゴの青（hsl 217 91% 60%） */
-  --brand-bpim: oklch(0.65 0.19 255);
+  --brand-bpim: hsl(217 91% 60%);
   --diff-beginner: oklch(0.8 0.17 150);
   --diff-normal: oklch(0.74 0.13 250);
   --diff-hyper: oklch(0.85 0.16 90);

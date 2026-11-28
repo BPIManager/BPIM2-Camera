@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * BPIM2 Camera のロゴ。ファインダーの四隅（Camera）の中に、BPIM2 のロゴと同じ
- * 「段々と低くなる 4 本の棒」を置く。2 本目だけ濃く、水色にして、狙う 1 点を表す。
+ * 「段々と低くなる 4 本の棒」を置く。2 本目だけ濃くして、狙う 1 点を表す。
  */
 export default function BrandMark({ className }: { className?: string }) {
   return (

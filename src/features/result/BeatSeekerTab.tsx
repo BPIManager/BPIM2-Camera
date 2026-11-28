@@ -74,7 +74,7 @@ function Hint({ text, children }: { text: string; children: React.ReactNode }) {
 
 /** ゲージの説明。いまのティアの範囲・色・線の意味 */
 const gaugeHint = (pos: ReturnType<typeof locate>, before: number | null) =>
-  `${pos.tier.name} の範囲（${thresholdText(pos.bandFloor)}〜${pos.bandCeil === null ? "上限なし" : thresholdText(pos.bandCeil)}）の中での位置です。${before === null ? "" : "水色は登録前、"}緑は今回で伸びる分、太い線は登録後、細い線は登録前の位置です。I〜V は段の下限です。`;
+  `${pos.tier.name} の範囲（${thresholdText(pos.bandFloor)}〜${pos.bandCeil === null ? "上限なし" : thresholdText(pos.bandCeil)}）の中での位置です。${before === null ? "" : "青は登録前、"}緑は今回で伸びる分、太い線は登録後、細い線は登録前の位置です。I〜V は段の下限です。`;
 
 /** 帯（いまのティアの範囲）のゲージ。段の目盛り（I〜V）・前のスコア・登録後のスコアを出す */
 function Gauge({
@@ -285,7 +285,7 @@ function TierCard({
         </Hint>
       )}
       {pt !== null && pos && (
-        <Hint text={`全 ${table.tiers.length} ティアの位置です。緑が現在のティア（${pos.tier.name}）、濃い水色が越えたティア、灰色がこれからのティアです。`}>
+        <Hint text={`全 ${table.tiers.length} ティアの位置です。緑が現在のティア（${pos.tier.name}）、濃い青が越えたティア、灰色がこれからのティアです。`}>
           <TierStrip table={table} pt={pt} />
         </Hint>
       )}

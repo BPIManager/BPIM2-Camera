@@ -54,11 +54,11 @@ function askEmail(): Promise<string> {
     input.type = "email";
     input.required = true;
     input.autocomplete = "email";
-    input.style.cssText = "padding:.6rem;border-radius:.5rem;border:1px solid #444;background:#1b1f27;color:inherit;font-size:1rem";
+    input.style.cssText = "padding:.6rem;border-radius:.5rem;border:1px solid #1f2733;background:#0b0f19;color:inherit;font-size:1rem";
     const button = document.createElement("button");
     button.type = "submit";
     button.textContent = "サインイン";
-    button.style.cssText = "padding:.7rem;border-radius:.5rem;border:0;background:#4fd8e6;color:#0f1115;font-size:1rem;font-weight:600";
+    button.style.cssText = "padding:.7rem;border-radius:.5rem;border:0;background:#3c83f6;color:#05080f;font-size:1rem;font-weight:600";
     form.append(input, button);
     form.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -107,7 +107,7 @@ function renderEmailForm() {
   input.required = true;
   input.autocomplete = "email";
   input.placeholder = "example@mail.com";
-  input.style.cssText = "padding:.6rem;border-radius:.5rem;border:1px solid #444;background:#1b1f27;color:inherit;font-size:1rem";
+  input.style.cssText = "padding:.6rem;border-radius:.5rem;border:1px solid #1f2733;background:#0b0f19;color:inherit;font-size:1rem";
   const captcha = document.createElement("div");
   const note = document.createElement("p");
   note.setAttribute("role", "alert");
@@ -115,7 +115,7 @@ function renderEmailForm() {
   const button = document.createElement("button");
   button.type = "submit";
   button.textContent = "リンクを送る";
-  button.style.cssText = "padding:.7rem;border-radius:.5rem;border:0;background:#4fd8e6;color:#0f1115;font-size:1rem;font-weight:600";
+  button.style.cssText = "padding:.7rem;border-radius:.5rem;border:0;background:#3c83f6;color:#05080f;font-size:1rem;font-weight:600";
   form.append(input, captcha, note, button);
   msg.append(form);
 

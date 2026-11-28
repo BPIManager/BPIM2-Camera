@@ -2,17 +2,17 @@ import sharp from "sharp";
 
 /**
  * PWA のアイコン。オンボーディングのロゴ（src/components/brand-mark.tsx）と同じ絵:
- * ファインダーの四隅（Camera）の中に、BPIM2 のロゴと同じ段々低くなる 4 本の棒。2 本目だけ濃く、水色。
+ * ファインダーの四隅（Camera）の中に、BPIM2 のロゴと同じ段々低くなる 4 本の棒。2 本目だけ濃く。
  * 絵を変えたら、brand-mark.tsx と、ここを揃える。
  *
  * 角丸にはしない。背景は四隅まで塗った正方形にする（OS が自分の形に切り抜くので、
  * こちらで角丸にすると二重に丸まり、四隅に余白が出る）。
  * 絵の拡大率 scale: 安全領域（直径の 80% の円）に収めるマスカブルは 1。ふつうの（any）アイコンと iOS は、見やすいよう大きめ。
  */
-const BG = "#14171c";
-const FG = "#f4f5f7";
+const BG = "#05080f";
+const FG = "#f0f1f5";
 const BPIM = "#3b82f6"; // BPIM2 のロゴの青（hsl 217 91% 60%）
-const PRIMARY = "#4fd8e6";
+const PRIMARY = "#3c83f6";
 
 const svg = (scale) => `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 96 96">
 <rect width="96" height="96" fill="${BG}"/>
