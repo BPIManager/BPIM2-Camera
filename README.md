@@ -54,9 +54,9 @@ Set in `.env.local` (see `.env.example`). They are read at build time, so the pr
 
 The camera path crops three regions with the guide frames and reads them with PaddleOCR (PP-OCRv6 via `ppu-paddle-ocr` / onnxruntime-web). It runs on the GPU (WebGPU) when the device has it, otherwise on the CPU (multi-threaded WASM), where the title and the score/judge regions are read in two workers at the same time. Importing an image goes through the same path: the app first reads the whole image once, finds fixed labels (judge labels, "SCORE", difficulty, "NOTES", the song title, …), fits them to a reference photo with a similarity transform, and places the three frames; the user corrects them and confirms, and the crops are read like a camera capture.
 
-1. **Score**: the cyan digits are extracted by color, then read by several preprocessing passes; the EX score is decided when independent readings agree (consensus engine). The judge table (PGREAT / GREAT / ...) is used as a cross-check, which also catches one-digit errors.
-2. **Song-title band**: reads difficulty, level, and note count to narrow the song master, then matches the title, artist, and genre by edit distance. Reading passes: grayscale 1200 px, then the raw image at 900 px.
-3. **Tilt correction (fallback)**: if the song is still unresolved, the tilt of the title lines is estimated (projection profile, ±15°), the crop is rotated, and it is read again. It is used only as a fallback.
+1. **Song-title band**: reads difficulty, level, and note count to narrow the song master, then matches the title and artist by edit distance. If that does not settle the chart, every chart is scored without narrowing (title × 3, artist, difficulty, level, notes × 1.5; misread digits such as "12" read as "2" get partial credit) and the top chart is taken when it leads the next one by 0.6 or more (`src/lib/songs/resolver.ts`). Reading passes: grayscale 1200 px, then the raw image at 900 px.
+2. **Score**: the score and judge regions are read by a fixed plan of passes (`DEFAULT_PLAN` in `paddleRecognizer.ts`), stopping at the first pass after which the EX score is decided. The first two passes are cheap and use different preprocessing, so their agreement is real evidence: the cyan digits extracted with a per-image threshold (the brightest 35% of cyan-hued pixels, 300 px) and the raw image at 300 px. The judge table (PGREAT / GREAT / ...) gives PGREAT × 2 + GREAT as an independent cross-check, which also catches one-digit errors.
+3. **Tilt correction (fallback)**: if the song is still unresolved, the tilt of the title lines is estimated (projection profile, ±15°), the crop is rotated, and it is read again. The last score and judge passes do the same when the EX is still undecided (skipped when the photo is not tilted). It is used only as a fallback.
 4. If everything is certain, the result is shown without confirmation. Otherwise candidates are shown, then EX score chips, and manual input only as a last resort.
 
 The OCR trace (which pass produced what) is kept with each training sample and shown in debug mode.
@@ -80,31 +80,26 @@ flowchart TD
         Q3 -- "No" --> T4["deskewed: raw 900 px"]
     end
 
-    Q1 -- "Yes" --> J1
-    Q2 -- "Yes" --> J1
-    Q3 -- "Yes" --> J1
-    T4 --> J1
+    Q1 -- "Yes" --> P1
+    Q2 -- "Yes" --> P1
+    Q3 -- "Yes" --> P1
+    T4 --> P1
 
-    J1["2. Judge table, 700 px"] --> S1
-
-    subgraph SCORE ["3. EX score (stops at the first pass that decides it)"]
-        S1["cyan digits, 700 px"] --> E1{"EX decided?"}
-        E1 -- "No" --> S2["cyan digits only the digit row, 700 px"]
-        S2 --> E2{"EX decided?"}
-        E2 -- "No" --> S3["loose cyan, 700 px"]
-        S3 --> E3{"EX decided?"}
-        E3 -- "No" --> S4["raw, 400 px"]
+    subgraph SCORE ["2. Score and judge table (the EX is checked after every pass; the rest is skipped once it is decided)"]
+        P1["score: cyan digits, per-image threshold, 300 px"] --> P2["score: raw, 300 px"]
+        P2 --> P3["judge table, 700 px"]
+        P3 --> P4["score: cyan digits, fixed threshold, 700 px"]
+        P4 --> P5["score: same, only the digit row, 700 px"]
+        P5 --> P6["score: raw, 400 px"]
+        P6 --> P7["judge table, 1200 px"]
+        P7 --> P8["deskewed score: cyan digits, 700 px<br/>(skipped if the photo is not tilted)"]
+        P8 --> P9["deskewed judge table, 1200 px<br/>(skipped if not tilted)"]
     end
 
-    E1 -- "Yes" --> R
-    E2 -- "Yes" --> R
-    E3 -- "Yes" --> R
-    S4 --> E4{"EX decided?"}
-    E4 -- "No" --> J2["Re-read judge table<br/>at 1200 px, then 1600 px<br/>(cross-check the score)"]
-    E4 -- "Yes" --> R
-    J2 --> R
+    P1 & P2 & P3 & P4 & P5 & P6 & P7 & P8 -. "EX decided" .-> R
+    P9 --> R
 
-    R["Resolve the chart from the song master<br/>(difficulty, level, notes, title, artist)"] --> C{"Certain?"}
+    R["Resolve the chart from the song master<br/>(narrowed match, then the overall score<br/>if the chart is still unsettled)"] --> C{"Certain?"}
     C -- "Yes" --> OK["Show the result<br/>without confirmation"]
     C -- "Song unclear" --> CAND["Show candidates"]
     C -- "EX unclear" --> CHIP["Show EX candidate chips"]
@@ -113,7 +108,16 @@ flowchart TD
     R -. "OCR trace (lines, boxes, steps, resolvedAt)" .-> TR[("Training sample")]
 ```
 
-How EX is decided: the score and the judge table are read independently and a consensus engine accepts a value only when the readings agree and do not contradict the judge counts (PGREAT × 2 + GREAT). After every pass the app records whether the song and EX are already known (`steps` / `resolvedAt` in the OCR trace), so the stage that decided each result can be inspected afterwards.
+On the CPU, the title band and the score/judge passes run in two workers, and the score/judge passes are requested ahead while the title is being read; passes that turn out to be unnecessary are cancelled. The result is the same as reading them in order. On the GPU there is one worker and the passes run in the order above.
+
+How EX is decided (`src/lib/recognition/fromRegions.ts`, `paddle/fromPaddle.ts`, `consensus/engine.ts`):
+
+- A value is accepted when independent readings agree: the score field and the judge table (consensus engine), a cyan-digit reading and a raw reading that agree, or a value read confidently several times. Two passes with the same preprocessing tend to repeat the same mistake, so the plan has only one per-image-threshold pass, and it is paired with a raw pass first.
+- A value read confidently several times is blocked by another value only if that value was read at least half as often.
+- A judge table whose PGREAT + GREAT + GOOD + BAD exceeds the note count is a misread and is not used (POOR is left out, since it includes empty POORs). An EX built from a PGREAT/GREAT pair is used only if the PGREAT was read with confidence 70 or more.
+- Final guards: an EX below 100 (a dropped leading digit) is not accepted unless the chart has fewer than 50 notes. Nor is a value when a one-character-different value was read in the score field at least as often (and at least twice), unless two non-score sources such as the judge table back it. The held values are offered as EX candidates instead.
+
+After every pass the app records whether the song and EX are already known (`steps` / `resolvedAt` in the OCR trace), so the stage that decided each result can be inspected afterwards. Accuracy and speed are measured on labeled samples with `pnpm eval ocrLab` (Node) and on a phone with the device test suite below.
 
 ## Song master
 
