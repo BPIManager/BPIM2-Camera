@@ -80,8 +80,13 @@ export function rawFromRegions(
   const decided = consensus?.status === "confirmed" ? consensus.value : requireConsensus ? (fallback.length === 1 ? fallback[0] : null) : vote.value;
   // 歯止め: スコア欄が、ある値を何度も確かに読んでいる（strongValues）のに、別の値に決まりそうなら決めない。
   // 判定表の誤読から作った値が、確かなスコア欄の読みに競り勝つのを防ぐ（#3）
-  const exValue = decided !== null && strongValues.length === 1 && strongValues[0] !== decided ? null : decided;
-  const exCandidates = exValue !== null ? [] : [...new Set([...(consensus?.ranked.map((c) => c.value) ?? []), ...vote.candidates])].slice(0, 3);
+  const guarded = decided !== null && strongValues.length === 1 && strongValues[0] !== decided ? null : decided;
+  // 最後の歯止め（#57）: 疑わしい値では確定せず、候補として出してユーザーに選んでもらう
+  // スコア欄以外の独立した読みが 2 つ以上そろって指す値は、スコア欄の読みの競り合いでは疑わない
+  const independent = consensus?.status === "confirmed" && (consensus.ranked.find((c) => c.value === guarded)?.sources.filter((s) => s !== "score").length ?? 0) >= 2;
+  const doubt = guarded === null ? null : doubtfulEx(guarded, notes, independent ? [] : scoreReadings);
+  const exValue = doubt ? null : guarded;
+  const exCandidates = exValue !== null ? [] : [...new Set([...(doubt ?? []), ...(consensus?.ranked.map((c) => c.value) ?? []), ...vote.candidates])].slice(0, 3);
   if (hints.difficulty === null && hints.notes === null && titleText === null && vote.candidates.length === 0) return null;
 
   // 譜面が確定していれば、読み取った生の値（レベルの読み違いなど）ではなく、特定した譜面の値を返す
@@ -111,6 +116,24 @@ export function chartResolvedByHints(titleTokens: readonly OcrToken[], master: r
   const hints = parseChartHints(titleTokens);
   if (hints.notes === null || hints.difficulty === null || hints.level === null) return false;
   return matchChart(master, { ...hints, titleText: null }).confident;
+}
+
+/** これ未満のノーツ数の譜面でだけ、2 桁の EX を確定してよい */
+const TWO_DIGIT_EX_MAX_NOTES = 50;
+
+/**
+ * 確定しようとする EX が疑わしければ、候補（確定値と、競り合う値）を返す。疑わしくなければ null。
+ * - 100 未満（先頭の桁落ちの読み。cap/20261126113732 は 3365 を 21 と確定した）。ノーツ数が 50 未満の譜面は除く
+ * - 1 文字違いの別の値が、スコア欄の読みで 2 回以上、かつ確定値以上の回数読まれている（r2/a1184e0c は 2909 と 2989 が競り合っていた）
+ */
+export function doubtfulEx(ex: number, notes: number | null, readings: readonly (readonly string[])[]): number[] | null {
+  if (ex < 100 && !(notes !== null && notes < TWO_DIGIT_EX_MAX_NOTES)) return [ex];
+  const counts = new Map<string, number>();
+  for (const rd of readings) for (const v of new Set(rd)) counts.set(v, (counts.get(v) ?? 0) + 1);
+  const ev = String(ex);
+  const own = counts.get(ev) ?? 0;
+  const rivals = [...counts].filter(([v, n]) => v !== ev && n >= 2 && n >= own && v.length === ev.length && editDistance(v, ev) === 1).map(([v]) => Number(v));
+  return rivals.length > 0 ? [ex, ...rivals] : null;
 }
 
 /** スコア欄の読みがこの確度以上なら、判定表から作った 1 桁違いの値で上書きしない（判定表の誤読のほうを疑う） */
