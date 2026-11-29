@@ -43,7 +43,7 @@ export interface Box {
 }
 
 /** RGBA 画素列に対する前処理。OCR の入力用に「文字だけを残した白地に黒字」の画像を作る */
-export type Variant = "contrast" | "white" | "cyan" | "bright" | "cyanFill" | "cyanFillLoose" | "gray";
+export type Variant = "contrast" | "white" | "cyan" | "bright" | "cyanFill" | "cyanFillLoose" | "cyanAdaptive" | "gray";
 
 export interface LocatedChain {
   /** 画像上の外接矩形 */

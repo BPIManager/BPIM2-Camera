@@ -9,20 +9,24 @@ import { rawFromPaddle } from "./fromPaddle";
 import { deskewBitmap, estimateBitmapTilt, MIN_TILT, rotateBitmap } from "./deskewBitmap";
 
 /** スコア欄・判定表を読む 1 段階 */
-type Pass = { kind: "score"; width: number; mask: Variant | null; isolate?: boolean; deskew?: boolean } | { kind: "judge"; width: number; deskew?: boolean };
+type Pass = { kind: "score"; width: number; mask: Variant | null; isolate?: boolean; deskew?: boolean; /** cyanAdaptive で残す明るさの上位の割合 */ top?: number } | { kind: "judge"; width: number; deskew?: boolean };
 
 /**
  * スコア欄・判定表を読む段階。EX が確定した時点で残りを省く。スコア欄は水色の数字だけを色で抜き出して読み（左隣の前回スコアや背景を除く）、決まらなければ緩い条件・元の画像で読み直す。
  * 判定表は小さい数字なので、決まらなければ拡大率を上げて読み直す。
  */
 export const PASSES: Record<string, Pass> = {
-  // 軽くて正しく読める 2 段階を先に読む。色の抜き出しと元の画像は前処理が違うので、読みが一致すれば裏付けになる（#59）
+  // 軽くて正しく読める 2 段階を先に読む。色の抜き出しと元の画像は前処理が違うので、読みが一致すれば裏付けになる（#59）。
+  // 色の抜き出しは、画像ごとにしきい値を決める（固定のしきい値の cyan400 より、最上位の値が正しい件数が 86 → 143。#60）。
+  // 同じ前処理の読みどうしの一致は誤りやすいので、この前処理の段階は 1 つだけにする
+  adaptive300: { kind: "score", width: 300, mask: "cyanAdaptive" },
   cyan400: { kind: "score", width: 400, mask: "cyanFill" },
   raw300: { kind: "score", width: 300, mask: null },
   judge700: { kind: "judge", width: 700 },
   cyan: { kind: "score", width: 700, mask: "cyanFill" },
   // 数字の列だけを残す（NEW RECORD のバッジなど、数字に接した水色の塊を除く）
   isolate: { kind: "score", width: 700, mask: "cyanFill", isolate: true },
+  // 既定の段階からは外した（画像ごとのしきい値を入れたあとは、外しても確定の件数が変わらない。#60）
   loose: { kind: "score", width: 700, mask: "cyanFillLoose" },
   raw400: { kind: "score", width: 400, mask: null },
   judge1200: { kind: "judge", width: 1200 },
@@ -32,7 +36,7 @@ export const PASSES: Record<string, Pass> = {
   scoreDeskew: { kind: "score", width: 700, mask: "cyanFill", deskew: true },
   judgeDeskew: { kind: "judge", width: 1200, deskew: true },
 };
-export const DEFAULT_PLAN = ["cyan400", "raw300", "judge700", "cyan", "isolate", "loose", "raw400", "judge1200", "scoreDeskew", "judgeDeskew"] as const;
+export const DEFAULT_PLAN = ["adaptive300", "raw300", "judge700", "cyan", "isolate", "raw400", "judge1200", "scoreDeskew", "judgeDeskew"] as const;
 /** plan のうち、スコア欄を読む段階（傾き補正を除く）の数。「EXスコアを読み直しています（n/m）」の m */
 export const scorePassCount = (plan: readonly string[]) => plan.filter((n) => PASSES[n]?.kind === "score" && !PASSES[n]!.deskew).length;
 /**
@@ -48,14 +52,14 @@ const TITLE_PASSES: readonly { width: number; mask: Variant | null }[] = [
 const canCancel = (e: OcrEngine): e is OcrEngine & { cancelPending(): void } => typeof (e as { cancelPending?: unknown }).cancelPending === "function";
 
 /** 画像を縮小・前処理する */
-function prepare(bitmap: ImageBitmap, width: number, mask: Variant | null = null, isolate = false): OffscreenCanvas {
+function prepare(bitmap: ImageBitmap, width: number, mask: Variant | null = null, isolate = false, top?: number): OffscreenCanvas {
   const h = Math.max(1, Math.round((bitmap.height * width) / bitmap.width));
   const c = new OffscreenCanvas(width, h);
   const ctx = c.getContext("2d", { willReadFrequently: true })!;
   ctx.drawImage(bitmap, 0, 0, width, h);
   if (mask) {
     const src = ctx.getImageData(0, 0, width, h);
-    const masked = maskVariant(src.data, mask);
+    const masked = maskVariant(src.data, mask, top);
     ctx.putImageData(new ImageData(isolate ? isolateDigitRow(masked, width, h) : masked, width, h), 0, 0);
   }
   return c;
@@ -75,8 +79,8 @@ export class PaddleRecognizer implements Recognizer {
   ) {}
 
   /** 画像を符号化して読む。読んだ画像の大きさを行に付ける（記録で位置を割合にするため） */
-  private async read(bitmap: ImageBitmap, width: number, mask: Variant | null = null, isolate = false, engine: OcrEngine = this.engine): Promise<OcrLine[]> {
-    const c = prepare(bitmap, width, mask, isolate);
+  private async read(bitmap: ImageBitmap, width: number, mask: Variant | null = null, isolate = false, engine: OcrEngine = this.engine, top?: number): Promise<OcrLine[]> {
+    const c = prepare(bitmap, width, mask, isolate, top);
     const size = { width: c.width, height: c.height };
     const lines = await engine.readLines(await encode(c, this.options.pixels ?? true));
     return lines.map((l) => ({ ...l, size }));
@@ -144,7 +148,7 @@ export class PaddleRecognizer implements Recognizer {
       const source = pass.kind === "judge" ? r.judge : r.score;
       const bitmap = pass.deskew ? await leveled(source) : source;
       if (!bitmap) return null;
-      return pass.kind === "judge" ? this.read(bitmap, pass.width, null, false, passEngine) : this.read(bitmap, pass.width, pass.mask, pass.isolate, passEngine);
+      return pass.kind === "judge" ? this.read(bitmap, pass.width, null, false, passEngine) : this.read(bitmap, pass.width, pass.mask, pass.isolate, passEngine, pass.top);
     };
     const reads: Promise<OcrLine[] | null>[] = [];
     const readPass = (i: number): Promise<OcrLine[] | null> => {

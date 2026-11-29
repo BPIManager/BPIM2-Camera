@@ -26,7 +26,37 @@ export const VARIANTS: readonly Variant[] = ["white", "cyan", "contrast", "brigh
 
 type Pred = (r: number, g: number, b: number) => boolean;
 
-const PREDICATES: Record<Exclude<Variant, "contrast" | "gray">, Pred> = {
+/** cyanAdaptive の既定: 水色の色味の画素のうち、明るさの上位この割合を残す */
+export const ADAPTIVE_CYAN_TOP = 0.35;
+/** 水色の色味（B・G が R より十分大きく、B が G よりあまり小さくない）。明るさは問わない */
+const CYAN_HUE: Pred = (r, g, b) => b - r >= 25 && g - r >= 15 && b >= g - 30;
+
+/**
+ * 今回スコアの水色の数字を、画像ごとに決めたしきい値で抜き出す（#60）。水色の色味の画素の明るさ（min(G, B)）を並べ、上位 top の割合を残す。
+ * 固定のしきい値（cyanFill）は、暗く写った写真・色かぶり・数字の中身が白く飛んだ写真で外れる
+ */
+function adaptiveCyan(rgba: Uint8ClampedArray, top: number): Uint8ClampedArray<ArrayBuffer> {
+  const hist = new Uint32Array(256);
+  let count = 0;
+  for (let i = 0; i < rgba.length; i += 4)
+    if (CYAN_HUE(rgba[i], rgba[i + 1], rgba[i + 2])) {
+      hist[Math.min(rgba[i + 1], rgba[i + 2])]++;
+      count++;
+    }
+  // 明るいほうから数えて、上位 top の割合に入る明るさの下限
+  let th = 256;
+  for (let acc = 0; th > 0 && acc < count * top; ) acc += hist[--th];
+  const out = new Uint8ClampedArray(rgba.length);
+  for (let i = 0; i < rgba.length; i += 4) {
+    const r = rgba[i], g = rgba[i + 1], b = rgba[i + 2];
+    const v = count > 0 && CYAN_HUE(r, g, b) && Math.min(g, b) >= th ? 0 : 255;
+    out[i] = out[i + 1] = out[i + 2] = v;
+    out[i + 3] = 255;
+  }
+  return out;
+}
+
+const PREDICATES: Record<Exclude<Variant, "contrast" | "gray" | "cyanAdaptive">, Pred> = {
   /** 白い文字（判定数・曲名・ノーツ数・難易度表示） */
   white: (r, g, b) => Math.min(r, g, b) > 185,
   /** 今回スコアの水色の数字 */
@@ -43,8 +73,9 @@ const PREDICATES: Record<Exclude<Variant, "contrast" | "gray">, Pred> = {
 };
 
 /** 条件を満たす画素を黒、それ以外を白にする。文字が黒、背景が白で OCR に渡しやすい */
-export function maskVariant(rgba: Uint8ClampedArray, variant: Variant): Uint8ClampedArray<ArrayBuffer> {
+export function maskVariant(rgba: Uint8ClampedArray, variant: Variant, top = ADAPTIVE_CYAN_TOP): Uint8ClampedArray<ArrayBuffer> {
   if (variant === "gray") return stretchGray(rgba);
+  if (variant === "cyanAdaptive") return adaptiveCyan(rgba, top);
   const out = new Uint8ClampedArray(rgba.length);
   if (variant === "contrast") {
     let lo = 255;
