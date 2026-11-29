@@ -11,15 +11,19 @@ interface Raw {
   weight: number;
 }
 
-/** 観測値から、情報源ごとに EX の候補を作る */
-function generate(o: Observations): Raw[] {
+/** 観測値から、情報源ごとに EX の候補を作る。ありえない観測から作った候補は、reject に理由を渡して作らない */
+function generate(o: Observations, reject: (value: number, source: SourceId, reason: string) => void): Raw[] {
   const out: Raw[] = [];
   const add = (value: number, source: SourceId, weight = WEIGHT[source]) => out.push({ value, source, weight });
 
   for (const v of o.score ?? []) add(v, "score");
 
   const j = o.judge;
-  if (j?.pg !== undefined && j.gr !== undefined) {
+  // 読めた判定の数（PG〜BAD）の合計がノーツ数を超えるなら、どれかを読み誤っている（1660 を 1669 と読み、スコア欄の誤読 3496 と一致した #60）。
+  // POOR は空 POOR を含み、ノーツ数を超えうるので数えない
+  const judgeTotal = j ? [j.pg, j.gr, j.gd, j.bd].reduce<number>((a, n) => a + (n ?? 0), 0) : 0;
+  if (j?.pg !== undefined && j.gr !== undefined && judgeTotal > o.notes) reject(j.pg * 2 + j.gr, "judge", "判定の数の合計がノーツ数を超える");
+  else if (j?.pg !== undefined && j.gr !== undefined) {
     const ex = j.pg * 2 + j.gr;
     const all = [j.pg, j.gr, j.gd, j.bd, j.poor];
     if (all.every((n) => n !== undefined)) {
@@ -58,7 +62,7 @@ export function decideExScore(o: Observations): ConsensusResult {
   const range = o.currentRank ? rankRange(o.currentRank, o.notes) : null;
 
   const valid: Raw[] = [];
-  for (const r of generate(o)) {
+  for (const r of generate(o, (value, source, reason) => rejected.push({ value, source, reason }))) {
     const reject = (reason: string) => rejected.push({ value: r.value, source: r.source, reason });
     if (!Number.isInteger(r.value) || r.value < 0 || r.value > max) reject("範囲外（0〜ノーツ数×2）");
     else if (range && (r.value < range.min || r.value > range.max)) reject(`今回のランク ${o.currentRank} の範囲外`);

@@ -118,6 +118,9 @@ export function chartResolvedByHints(titleTokens: readonly OcrToken[], master: r
   return matchChart(master, { ...hints, titleText: null }).confident;
 }
 
+/** 判定表の PG・GR の組から EX を作るとき、PG の読みに求める確度（0〜100） */
+export const MIN_PAIR_PG_CONFIDENCE = 70;
+
 /** これ未満のノーツ数の譜面でだけ、2 桁の EX を確定してよい */
 const TWO_DIGIT_EX_MAX_NOTES = 50;
 
@@ -161,6 +164,8 @@ export function approximatePairs(
       const gr = grRead.n;
       const sum = pg + gr;
       if (pg < 100 || pg <= gr || !isReliableGr(grRead) || sum > notes || sum < notes * 0.9) continue;
+      // PG の読みが不確かなら組み合わせない（1660 を 1668・156 を 158 と読み、合計がたまたまノーツ数に合った #60）
+      if (pgRead.conf < MIN_PAIR_PG_CONFIDENCE) continue;
       const ex = pg * 2 + gr;
       const near = scores.filter((s) => editDistance(String(s), String(ex)) <= 1);
       if (near.length === 0) continue;
