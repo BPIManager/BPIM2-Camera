@@ -16,6 +16,9 @@ type Pass = { kind: "score"; width: number; mask: Variant | null; isolate?: bool
  * 判定表は小さい数字なので、決まらなければ拡大率を上げて読み直す。
  */
 export const PASSES: Record<string, Pass> = {
+  // 軽くて正しく読める 2 段階を先に読む。色の抜き出しと元の画像は前処理が違うので、読みが一致すれば裏付けになる（#59）
+  cyan400: { kind: "score", width: 400, mask: "cyanFill" },
+  raw300: { kind: "score", width: 300, mask: null },
   judge700: { kind: "judge", width: 700 },
   cyan: { kind: "score", width: 700, mask: "cyanFill" },
   // 数字の列だけを残す（NEW RECORD のバッジなど、数字に接した水色の塊を除く）
@@ -23,13 +26,15 @@ export const PASSES: Record<string, Pass> = {
   loose: { kind: "score", width: 700, mask: "cyanFillLoose" },
   raw400: { kind: "score", width: 400, mask: null },
   judge1200: { kind: "judge", width: 1200 },
+  // 既定の段階からは外した（1 回 267 ms と最も重く、外しても確定の件数は減らない。#59）
   judge1600: { kind: "judge", width: 1600 },
   // 傾きを直して読み直す（斜めに撮った写真）。傾きが小さければ省く
   scoreDeskew: { kind: "score", width: 700, mask: "cyanFill", deskew: true },
   judgeDeskew: { kind: "judge", width: 1200, deskew: true },
 };
-export const DEFAULT_PLAN = ["judge700", "cyan", "isolate", "loose", "raw400", "judge1200", "judge1600", "scoreDeskew", "judgeDeskew"] as const;
-const SCORE_PASS_COUNT = Object.values(PASSES).filter((p) => p.kind === "score" && !p.deskew).length;
+export const DEFAULT_PLAN = ["cyan400", "raw300", "judge700", "cyan", "isolate", "loose", "raw400", "judge1200", "scoreDeskew", "judgeDeskew"] as const;
+/** plan のうち、スコア欄を読む段階（傾き補正を除く）の数。「EXスコアを読み直しています（n/m）」の m */
+export const scorePassCount = (plan: readonly string[]) => plan.filter((n) => PASSES[n]?.kind === "score" && !PASSES[n]!.deskew).length;
 /**
  * 曲名の枠は、まずグレースケールで濃淡を伸ばして読む（色つきの文字や背景に強い）。
  * 難易度や曲名が取れなければ、元の画像でも読み直す
@@ -118,6 +123,7 @@ export class PaddleRecognizer implements Recognizer {
     };
     // スコア欄・判定表の読み（plan の順）。頼んだ読みは覚えておき、先読みした分はそれを使う
     const plan = (this.options.plan ?? DEFAULT_PLAN).filter((n) => PASSES[n]);
+    const scoreCount = scorePassCount(plan);
     const ahead = this.options.ahead ?? 0;
     const passEngine = this.options.passEngine ?? this.engine;
     // 傾きを直したスコア欄・判定表（要るときに 1 回だけ作る）。傾きが小さければ null
@@ -202,7 +208,7 @@ export class PaddleRecognizer implements Recognizer {
       const pass = PASSES[name]!;
       prefetch(i + 1 + ahead);
       if (pass.kind === "judge") stage(pass.deskew ? "傾きを直して判定を読んでいます" : judge.length === 0 ? "判定の内訳を読んでいます" : "判定の数字からスコアを確かめています");
-      else stage(pass.deskew ? "傾きを直してEXスコアを読んでいます" : score.length === 0 ? "EXスコアを読んでいます" : `EXスコアを読み直しています（${score.length + 1}/${SCORE_PASS_COUNT}）`);
+      else stage(pass.deskew ? "傾きを直してEXスコアを読んでいます" : score.length === 0 ? "EXスコアを読んでいます" : `EXスコアを読み直しています（${score.length + 1}/${scoreCount}）`);
       const lines = await readPass(i);
       // 傾きが小さく、読み直さなかった
       if (!lines) continue;
