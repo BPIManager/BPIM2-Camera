@@ -89,9 +89,13 @@ function isFragment(a: string, b: string): boolean {
   return a.length < b.length;
 }
 
+/** 競り合う値の読みの回数をこの倍にしても、根拠の値の回数に届かなければ、競り合いとみなさない */
+const RIVAL_OUTNUMBER = 2;
+
 /**
  * 複数の読みが指している値。同じ値が 2 回以上の読みに現れ、確度の合算（1 − Π(1 − 確度)）が 0.97 以上のものを返す。
- * 確度が低い読みでも、独立に何度も同じ値を指していれば根拠になる。他に合算 0.8 以上の別の値があれば、決められないので空にする。
+ * 確度が低い読みでも、独立に何度も同じ値を指していれば根拠になる。他に合算 0.8 以上の別の値があれば、決められないので空にする
+ * （ただし、その値の読みの回数が、根拠の値の半分に満たなければ除く）。
  */
 export function evidenceScoreValues(score: readonly (readonly OcrLine[])[]): number[] {
   const miss = new Map<number, number>(); // 値 → Π(1 − 確度)。根拠の合算に使う
@@ -122,7 +126,9 @@ export function evidenceScoreValues(score: readonly (readonly OcrLine[])[]): num
   const pRival = (v: number) => 1 - (rivalMiss.get(v) ?? 1);
   const strong = [...passes].filter(([v, n]) => n >= 2 && p(v) >= 0.97).map(([v]) => v);
   if (strong.length !== 1) return [];
-  const rival = [...passes.keys()].some((v) => v !== strong[0] && pRival(v) >= 0.8 && !isFragment(String(v), String(strong[0])));
+  // 読まれた回数が、根拠の値の半分に満たない値は、競り合いとみなさない（r2/4e60242d: 色の抜き出しが 1928 を 5 回、元の画像が 1920 を 2 回）
+  const outnumbered = (v: number) => (passes.get(v) ?? 0) * RIVAL_OUTNUMBER < (passes.get(strong[0]!) ?? 0);
+  const rival = [...passes.keys()].some((v) => v !== strong[0] && pRival(v) >= 0.8 && !isFragment(String(v), String(strong[0])) && !outnumbered(v));
   return rival ? [] : strong;
 }
 
