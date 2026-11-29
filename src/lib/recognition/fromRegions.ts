@@ -1,5 +1,6 @@
 import type { RawResult } from "@/types/domain";
 import { matchChart } from "@/lib/songs/matcher";
+import { resolveChart } from "@/lib/songs/resolver";
 import type { SongMasterEntry } from "@/types/songs";
 import { decideExScore } from "./consensus/engine";
 import type { Observations, JudgeRead, OcrToken } from "@/types/recognition";
@@ -29,7 +30,7 @@ export function rawFromRegions(
   judgePool: readonly JudgeRead[] = [],
   /** 複数の読みが指している値（確度の合算が高いもの。前処理の種類は問わない）。PG と矛盾しないときだけ採る */
   strongValues: readonly number[] = [],
-  /** 曲名の枠に写っていた文字の行（アーティスト名の候補）。曲データのアーティスト名との照合に使う */
+  /** 曲名の枠に写っていた文字の行（アーティスト名の候補）。曲データのアーティスト名との照合と、総合点の照合に使う */
   artistTexts: readonly string[] = [],
   /** スコア欄の読みの値 → 最も高い確度（0〜100）。判定表から作った値で上書きしてよいかの判断に使う */
   scoreConfidence: ReadonlyMap<number, number> = new Map(),
@@ -51,6 +52,11 @@ export function rawFromRegions(
         break;
       }
     }
+  }
+  // 3) それでも決まらなければ、絞り込まずに総合点で選ぶ（レベル・ノーツ数の 1 文字の読み違いで正解が消えないように。#58）
+  if (!match.confident && artistTexts.length > 0) {
+    const loose = resolveChart(artistTexts, master);
+    if (loose.confident && loose.entry) match = { candidates: [{ entry: loose.entry, score: 1 }], confident: true };
   }
   // 曲名の弱い一致で範囲を狭めると正しい EX まで除外するので、確定した譜面のノーツ数だけを使う
   const notes = hints.notes ?? (match.confident ? match.candidates[0].entry.notes : null);

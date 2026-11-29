@@ -10,22 +10,33 @@ export function editDistance(a: string, b: string): number {
   if (a === b) return 0;
   if (a.length === 0) return b.length;
   if (b.length === 0) return a.length;
-  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  // 曲の照合で何万回も呼ぶので、行の配列を使い回す
+  if (row.length <= b.length) row = new Uint16Array(b.length * 2 + 1);
+  for (let j = 0; j <= b.length; j++) row[j] = j;
   for (let i = 1; i <= a.length; i++) {
-    const cur = [i];
+    let diag = row[0]!;
+    row[0] = i;
+    const ca = a.charCodeAt(i - 1);
     for (let j = 1; j <= b.length; j++) {
-      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+      const up = row[j]!;
+      const sub = diag + (ca === b.charCodeAt(j - 1) ? 0 : 1);
+      const ins = row[j - 1]! + 1;
+      const del = up + 1;
+      row[j] = sub < ins ? (sub < del ? sub : del) : ins < del ? ins : del;
+      diag = up;
     }
-    prev = cur;
   }
-  return prev[b.length];
+  return row[b.length]!;
 }
+let row = new Uint16Array(64);
 
 /** 0〜1。1 が完全一致 */
 export function titleSimilarity(a: string, b: string): number {
-  const na = normalizeTitle(a);
-  const nb = normalizeTitle(b);
+  return normalizedSimilarity(normalizeTitle(a), normalizeTitle(b));
+}
+
+/** titleSimilarity の、正規化済みの文字列どうし版（同じ文字列を何度も比べるときに、正規化をやり直さない） */
+export function normalizedSimilarity(na: string, nb: string): number {
   const max = Math.max(na.length, nb.length);
   if (max === 0) return 0;
   return 1 - editDistance(na, nb) / max;

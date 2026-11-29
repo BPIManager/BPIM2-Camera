@@ -2,20 +2,22 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { it } from "vitest";
 import { rawFromPaddle } from "@/lib/recognition/paddle/fromPaddle";
 import { resolveResult } from "@/lib/recognition/resolve";
+import { DEFAULT_RESOLVER_WEIGHTS, resolveChart } from "@/lib/songs/resolver";
 import type { OcrLine } from "@/types/recognition";
+import type { ResolverWeights } from "@/types/songs";
 import { loadLabMaster, loadTruth } from "./labCommon";
-import { DEFAULT_WEIGHTS, resolveChart, type ResolverWeights } from "./labResolver";
 
 /**
  * 曲の照合を、OCR をやり直さずに比べる（internal/lab/titles-<MODEL>.json の読みを使う）: pnpm eval labResolver
- * 現状（難易度・レベル・ノーツ数で絞り込んでから曲名）と、実験（総合点）を、同じ読みで比べる。結果は internal/lab/resolver.txt
+ * 総合点の照合だけ（soft）と、認識器と同じ組み立て（pipeline: 今の照合で決まらなければ総合点）を、同じ読みで比べる。
+ * WEIGHTS='{"margin":0.9}' で総合点の重み・条件を変えられる（soft だけに効く）。結果は internal/lab/resolver.txt
  */
 it("labResolver", () => {
   const model = process.env.MODEL ?? "small";
   const titles = JSON.parse(readFileSync(`internal/lab/titles-${model}.json`, "utf8")) as Record<string, Record<string, OcrLine[]>>;
   const master = loadLabMaster();
   const truth = loadTruth();
-  const weights: ResolverWeights = { ...DEFAULT_WEIGHTS, ...(process.env.WEIGHTS ? JSON.parse(process.env.WEIGHTS) : {}) };
+  const weights: ResolverWeights = { ...DEFAULT_RESOLVER_WEIGHTS, ...(process.env.WEIGHTS ? JSON.parse(process.env.WEIGHTS) : {}) };
   const out: string[] = [];
   const tally: Record<string, { ok: number; bad: number; none: number }> = {};
   const add = (k: string, ok: boolean | null) => {
@@ -33,22 +35,18 @@ it("labResolver", () => {
       ["gray", gray],
       ["both", both],
     ] as const) {
-      // 現状: 認識器と同じ組み立て（曲名だけ）
       const raw = rawFromPaddle({ title: lines, score: [], judge: [] }, master);
       const cur = raw ? resolveResult(raw, master).chart : null;
-      add(`current-${k}`, cur ? cur.songId === want : null);
-      const exp = resolveChart(lines, master, weights);
+      add(`pipeline-${k}`, cur ? cur.songId === want : null);
+      const exp = resolveChart(lines.map((l) => l.text), master, weights);
       const expId = exp.confident ? exp.entry!.songId : null;
       add(`soft-${k}`, expId === null ? null : expId === want);
-      // 現状で決まらなければ、総合点で決める
-      const combo = cur?.songId ?? expId;
-      add(`combo-${k}`, combo == null ? null : combo === want);
-      if (k === "both" && expId !== want)
-        out.push(`${id} want=${master.find((m) => m.songId === want)?.title} cur=${cur?.title ?? "-"} soft=${exp.confident ? exp.entry!.title : "-"} top=${exp.top.map((t) => `${t.entry.title}/${t.entry.difficulty}${t.entry.level}/${t.entry.notes}:${t.total.toFixed(2)}`).join(" ; ")} | ${lines.map((l) => l.text).join(" / ")}`);
+      if (k === "both" && cur?.songId !== want)
+        out.push(`${id} want=${master.find((m) => m.songId === want)?.title} pipeline=${cur?.title ?? "-"} soft=${exp.confident ? exp.entry!.title : "-"} top=${exp.top.map((t) => `${t.entry.title}/${t.entry.difficulty}${t.entry.level}/${t.entry.notes}:${t.total.toFixed(2)}`).join(" ; ")} | ${lines.map((l) => l.text).join(" / ")}`);
     }
   }
   writeFileSync(
     "internal/lab/resolver.txt",
     [`weights ${JSON.stringify(weights)}`, ...Object.entries(tally).map(([k, v]) => `${k.padEnd(14)} ok ${v.ok}  bad ${v.bad}  none ${v.none}`), "", ...out].join("\n"),
   );
-});
+}, 600_000);

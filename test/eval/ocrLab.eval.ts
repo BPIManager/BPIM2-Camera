@@ -5,7 +5,6 @@ import { resolveResult } from "@/lib/recognition/resolve";
 import type { OcrTrace } from "@/types/recognition";
 import type { SongMasterEntry } from "@/types/songs";
 import { installCanvasPolyfill, loadBitmap } from "./canvasPolyfill";
-import { DEFAULT_WEIGHTS, resolveChart } from "./labResolver";
 import { createLabEngine, labSamples, loadCache, loadLabMaster, loadTruth, saveCache, writeLab, type LabRow, type ModelName, type Timing } from "./labCommon";
 
 /**
@@ -22,11 +21,6 @@ it("ocrLab", async () => {
   // 実験用のフラグ（本体のコードに一時的に入れたもの）
   (globalThis as { __LAB?: unknown }).__LAB = process.env.LAB_FLAGS ? JSON.parse(process.env.LAB_FLAGS) : {};
   const master: SongMasterEntry[] = loadLabMaster();
-  const lab = (globalThis as { __LAB?: Record<string, unknown> }).__LAB!;
-  if (lab.soft) lab.softResolve = (texts: readonly string[]) => {
-    const r = resolveChart(texts.map((text) => ({ text, confidence: 100, box: { x: 0, y: 0, width: 0, height: 0 } })), master, { ...DEFAULT_WEIGHTS, margin: 0.6, ...(lab.softWeights as object) });
-    return r.confident ? r.entry : null;
-  };
   const truth = loadTruth();
   const model = (process.env.MODEL ?? "small") as ModelName;
   // 段階の設定を書き換える（例: {"cyan":{"width":500}}）
