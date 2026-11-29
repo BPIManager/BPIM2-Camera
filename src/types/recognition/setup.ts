@@ -21,6 +21,8 @@ export type OcrBackend = "gpu" | "cpu";
 export interface OcrSetup {
   backend: OcrBackend;
   recognizer: Recognizer;
+  /** 実機試験用: 同じ Worker・同じ設定のまま、スコア欄・判定表の段階の構成（PASSES の名前の並び）だけを変えた認識器 */
+  withPlan(plan: readonly string[]): Recognizer;
   /** 曲名を読む Worker（取り込んだ画像の全体を読んで、枠の位置を推定するのにも使う） */
   engine: OcrEngine;
   /** モデルの読み込みを済ませておく。実際に使っている処理を返す（GPU を頼んでも、使えなければ CPU になる） */

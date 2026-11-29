@@ -17,13 +17,13 @@ export function createOcrSetup(backend: OcrBackend, getMaster: () => readonly So
   const passWorker = backend === "cpu" ? new WorkerOcrEngine(createOcrWorker(backend), { ep }, undefined, log("pass")) : undefined;
   const workers = passWorker ? [titleWorker, passWorker] : [titleWorker];
   // 撮影も取り込みも、枠で切り出した 3 か所を PaddleOCR で読む
-  const recognizer = new PaddleRecognizer(titleWorker, getMaster, {
-    passEngine: passWorker && new EnginePool([passWorker]),
-    ahead: passWorker ? Number.POSITIVE_INFINITY : 0,
-  });
+  const passEngine = passWorker && new EnginePool([passWorker]);
+  const options = { passEngine, ahead: passWorker ? Number.POSITIVE_INFINITY : 0 };
+  const recognizer = new PaddleRecognizer(titleWorker, getMaster, options);
   return {
     backend,
     recognizer,
+    withPlan: (plan) => new PaddleRecognizer(titleWorker, getMaster, { ...options, plan }),
     engine: titleWorker,
     warmUp: async () => {
       await Promise.all(workers.map((w) => w.warmUp()));
