@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>OCR 実機試験</title>
+    <style>
+      :root { color-scheme: dark; }
+      body { margin: 0; padding: 16px; background: #05080f; color: #dde3ee; font: 13px/1.5 system-ui, sans-serif; }
+      h1 { font-size: 16px; margin: 0 0 12px; }
+      form { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; max-width: 480px; }
+      select, input, button { font: inherit; padding: 6px 8px; border-radius: 6px; border: 1px solid #334; background: #0c1220; color: inherit; }
+      button { grid-column: 1 / -1; background: #1f6feb; border-color: #1f6feb; font-weight: 600; }
+      button:disabled { opacity: 0.5; }
+      #status { margin: 12px 0 4px; font-weight: 600; }
+      table { border-collapse: collapse; margin: 8px 0; font-variant-numeric: tabular-nums; }
+      th, td { border: 1px solid #334; padding: 4px 8px; text-align: right; }
+      th:first-child, td:first-child { text-align: left; }
+      .wrap { overflow-x: auto; }
+      pre { white-space: pre-wrap; font: 11px/1.4 ui-monospace, monospace; color: #9aa6bb; max-height: 50vh; overflow: auto; }
+    </style>
+  </head>
+  <body>
+    <h1>OCR 実機試験</h1>
+    <form id="form">
+      <label for="suite">比べるもの</label>
+      <select id="suite" name="suite">
+        <option value="plan">段階の構成（今 ↔ 以前）</option>
+        <option value="current">今の構成だけ</option>
+      </select>
+      <label for="backend">読み取りの処理</label>
+      <select id="backend" name="backend">
+        <option value="cpu">CPU</option>
+        <option value="gpu">GPU（WebGPU）</option>
+      </select>
+      <label for="set">データ</label>
+      <select id="set" name="set">
+        <option value="all">すべて</option>
+        <option value="r2">R2（本番の端末）</option>
+        <option value="cap">撮影時の切り出し</option>
+      </select>
+      <label for="limit">件数（0 はすべて）</label>
+      <input id="limit" name="limit" type="number" min="0" value="0" />
+      <label for="device">端末の名前</label>
+      <input id="device" name="device" placeholder="例: pixel7" />
+      <button id="start" type="submit">始める</button>
+    </form>
+    <div id="status"></div>
+    <div class="wrap" id="table"></div>
+    <pre id="log"></pre>
+    <script type="module" src="./bench.ts"></script>
+  </body>
+</html>

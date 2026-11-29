@@ -217,6 +217,22 @@ While the dev server is running, the phone sends debug logs to the PC. They are 
 
 Captured images go to `internal/captures`. Production builds send nothing.
 
+### Device test suite (`test/device`)
+
+Measures read time and accuracy on the phone itself, using the labeled samples (`internal/captures`, `internal/r2samples`, `internal/lab/truth.json`, `internal/master.local.json`; all gitignored). It reads them with the same workers and settings as the app (`createOcrSetup`), so the numbers include the real WASM/WebGPU runtime and the worker round trips.
+
+```
+pnpm bench:device                   # production build (+ the suite page), served on 5183
+tailscale serve --bg --https=8443 5183
+# open https://<device>.<tailnet>.ts.net:8443/test/device/ on the phone and press 始める
+```
+
+- `比べるもの`: `段階の構成` reads every sample with the current pass plan and the plan before #59, alternating A B B A so heat and background load affect both equally. `今の構成だけ` reads with the current plan only.
+- Query parameters prefill the form: `?suite=plan&backend=cpu&set=r2&limit=20&device=pixel7&autostart=1`.
+- The page shows the mean, median, top-10% time, OCR calls, and EX/song right/wrong/undecided against the truth. Each run is saved on the PC as `internal/device-bench/<time>-<device>-<backend>-<set>-<plan>.json`, and a summary row is added to `internal/device-bench/summary.tsv`.
+- `pnpm dev` serves the page too (`/test/device/`), but the dev build is not optimized and uses the WebGPU runtime for the CPU path. Use `pnpm bench:device` for numbers you report.
+- Keep the screen on and the browser in front while it runs (the page asks for a wake lock).
+
 ## Stack
 
 Vite, React 19, TypeScript, Tailwind CSS v4, shadcn-style UI (Radix, vaul, sonner), idb (IndexedDB), PaddleOCR on onnxruntime-web, Firebase Auth, Google Tag Manager. Path alias: `@/` → `src/`.

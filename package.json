@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
+    "bench:device": "vite build --mode bench && vite preview --mode bench --port 5183 --strictPort",
     "typecheck": "tsc -b --noEmit",
     "test": "vitest run",
     "eval": "vitest run --config vitest.eval.config.ts",

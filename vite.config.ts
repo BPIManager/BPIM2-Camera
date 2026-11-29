@@ -6,6 +6,7 @@ import type { Plugin, ProxyOptions } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
+import { deviceBench } from "./test/device/benchServer.ts";
 
 /**
  * ビルドした版の情報（設定画面の一番下に出す）。最後のコミットのハッシュと日時、コミットしていない変更があるか。
@@ -193,12 +194,14 @@ function ortFlavor(mode: "serve" | "build", worker = false): Plugin {
   };
 }
 
-export default defineConfig(({ command }) => ({
+export default defineConfig(({ command, mode }) => ({
   define: { __APP_VERSION__: JSON.stringify(appVersion()) },
   plugins: [
     ortFlavor(command),
     isolation(),
     ocrDebugLog(),
+    // 実機試験（test/device）のデータの配信と結果の受け取り。開発サーバーと、pnpm bench:device のプレビューだけ
+    ...(command === "serve" && (mode === "development" || mode === "bench") ? [deviceBench()] : []),
     react(),
     tailwindcss(),
     VitePWA({
@@ -242,12 +245,14 @@ export default defineConfig(({ command }) => ({
     allowedHosts: [".ts.net"],
     proxy: { ...PROXY, ...DEV_PROXY },
   },
-  preview: { proxy: PROXY },
+  preview: { proxy: PROXY, ...(mode === "bench" ? { host: true, allowedHosts: [".ts.net"] } : {}) },
   build: {
     rollupOptions: {
       input: {
         main: path.resolve(import.meta.dirname, "index.html"),
         signin: path.resolve(import.meta.dirname, "signin.html"),
+        // 実機試験のページは、pnpm bench:device のビルドにだけ入れる（本番のビルドには入れない）
+        ...(mode === "bench" ? { bench: path.resolve(import.meta.dirname, "test/device/index.html") } : {}),
       },
     },
   },
