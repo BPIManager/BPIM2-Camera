@@ -79,11 +79,12 @@ PG 867 / GR 62 / GD 1 / BD 0 / PR 0
 
 ## 認識方式
 
-数字は Tesseract を使わず、色で文字を抽出して小さな分類器で読む。曲は譜面の条件で特定し、曲名 OCR は補助。「EX＝PGREAT×2＋GREAT」の検算が合うまで確定せず次フレームで読み直す。
+文字（数字・曲名）は PaddleOCR（PP-OCRv6 small、onnxruntime-web）で読む。曲は譜面の条件（難易度・レベル・ノーツ数）と曲名・アーティスト名で特定する。EX は、スコア欄と判定表など独立した読みが合うときだけ確定し、合わなければ同じ写真を前処理を変えて読み直す。それでも決まらなければ、候補を出してユーザーに選んでもらう。詳しい流れと EX の決め方は README の「How a result is read」。
 
-- 画面検出: 暗い筐体に対し画面が明るい→四隅検出→台形補正→固定位置を切り出し
-- 数字分類器: 見本との形比較、または数十 KB の小さな CNN
-- 曲名 OCR: 白文字のみ二値化→曲マスタと編集距離で照合、アーティスト名も使用
+- 画面検出: 枠の位置を決めて切り出す（取り込みは画像全体を一度読んで枠を自動で置き、ユーザーが直す）
+- 数字: スコア欄は水色の数字を色で抜き出す前処理（写真ごとのしきい値）と、元の画像の両方で読む。判定表の PGREAT・GREAT から作った EX（PGREAT×2＋GREAT）で裏付ける
+- 曲名: 曲マスタと編集距離で照合し、アーティスト名も使う。絞り込みで決まらなければ総合点で選ぶ
+- 当初の案（Tesseract を使わず、色で抜き出した数字を小さな分類器で読む）は、精度が足りず PaddleOCR に置き換えた。数字の分類器（`public/models/digits.json`）は評価用にだけ残している。FAST/SLOW は専用の分類器で読む方針（#20）
 
 ## データ・API
 
@@ -104,7 +105,7 @@ PG 867 / GR 62 / GD 1 / BD 0 / PR 0
 | オフライン | 読み取り・履歴は通信なし。BPI は復帰後 |
 | 対応端末 | iOS Safari 17+、Android Chrome 最新、PWA |
 
-実装方針: `requestVideoFrameCallback` + `createImageBitmap` → Worker の OffscreenCanvas。OCR Worker は起動直後に立ち上げ、データは Service Worker でキャッシュ。日本語学習データは必要時のみ読み込み。
+実装方針: `requestVideoFrameCallback` + `createImageBitmap` → Worker の OffscreenCanvas。OCR Worker は起動直後に立ち上げる。OCR のモデルと実行環境（onnxruntime-web）はアプリが取得して Cache Storage に置き、使う方（CPU か GPU）だけを取得する。
 
 ## リスク
 
@@ -114,7 +115,7 @@ iOS PWA のカメラ許可再確認 / 新バージョンでレイアウト変更
 
 ## 開発フェーズ
 
-1. 検証 2. 画像取り込み版（画面検出・数字読み取り・譜面特定・BPI・曲データ更新・初回起動）3. カメラ版（白枠・自動撮影・連続撮影・履歴・Vaul・保存・X シェア・設定・統計）4. 曲名 OCR（Tesseract vs PaddleOCR）5. 拡張（BPIM2 登録・2P）
+1. 検証 2. 画像取り込み版（画面検出・数字読み取り・譜面特定・BPI・曲データ更新・初回起動）3. カメラ版（白枠・自動撮影・連続撮影・履歴・Vaul・保存・X シェア・設定・統計）4. 曲名 OCR（Tesseract vs PaddleOCR → PaddleOCR に決定し、数字も PaddleOCR で読むことにした）5. 拡張（BPIM2 登録・2P）
 
 ## 実装時の追加決定
 

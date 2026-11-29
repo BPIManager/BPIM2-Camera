@@ -112,10 +112,20 @@ On the CPU, the title band and the score/judge passes run in two workers, and th
 
 How EX is decided (`src/lib/recognition/fromRegions.ts`, `paddle/fromPaddle.ts`, `consensus/engine.ts`):
 
-- A value is accepted when independent readings agree: the score field and the judge table (consensus engine), a cyan-digit reading and a raw reading that agree, or a value read confidently several times. Two passes with the same preprocessing tend to repeat the same mistake, so the plan has only one per-image-threshold pass, and it is paired with a raw pass first.
-- A value read confidently several times is blocked by another value only if that value was read at least half as often.
-- A judge table whose PGREAT + GREAT + GOOD + BAD exceeds the note count is a misread and is not used (POOR is left out, since it includes empty POORs). An EX built from a PGREAT/GREAT pair is used only if the PGREAT was read with confidence 70 or more.
+- The EX is decided only by agreement between independent readings; the score field alone is never enough. First the consensus engine is asked (score field, judge table and the other sources). If it does not confirm a value, the EX is taken only when exactly one value comes out of the three fallbacks below:
+  - a value that a cyan-digit reading and a raw reading both read confidently. Two passes with the same preprocessing tend to repeat the same mistake, so the plan has only one per-image-threshold pass, and it is paired with a raw pass first.
+  - a value read confidently several times in the score field, if it does not contradict the PGREAT (see below). It is blocked by another value only if that value was read at least half as often.
+  - an EX built from a PGREAT/GREAT pair in the judge table (see below), if it is within one digit of a score-field reading.
+- A judge table whose PGREAT + GREAT + GOOD + BAD exceeds the note count is a misread and is not used (POOR is left out, since it includes empty POORs).
+- An EX built from a PGREAT/GREAT pair (`approximatePairs`, EX = PGREAT × 2 + GREAT) is used only when:
+  - PGREAT + GREAT is 90–100% of the note count, PGREAT is larger than GREAT, and the PGREAT was read with confidence 70 or more;
+  - it is within one digit of a score-field reading, and no different score-field value within one digit was read with confidence 95 or more (then the judge table is the likely misread);
+  - when the score field was read 3 times or more, at least 2 of those readings are within one digit of it.
+  If a one-digit-different score-field value was read the same way twice or more, that value is taken instead of the pair's.
+- Contradiction with the PGREAT (`consistentWithPg`): the largest judge-table number read with confidence 80 or more is taken as the PGREAT, the GREAT is worked back from the EX, and PGREAT + GREAT must be 90–100% of the note count. If no PGREAT was read, there is nothing to check against.
+- If the score field confidently points to exactly one value and the decision is a different value, nothing is decided (a misread judge table must not beat a solid score-field reading).
 - Final guards: an EX below 100 (a dropped leading digit) is not accepted unless the chart has fewer than 50 notes. Nor is a value when a one-character-different value was read in the score field at least as often (and at least twice), unless two non-score sources such as the judge table back it. The held values are offered as EX candidates instead.
+- `rawFromRegions` still has a path that decides by a majority of score-field readings alone (`requireConsensus = false`, its default). The app always calls it with `requireConsensus = true` (`paddle/fromPaddle.ts`), so that path is only reached by older tests.
 
 After every pass the app records whether the song and EX are already known (`steps` / `resolvedAt` in the OCR trace), so the stage that decided each result can be inspected afterwards. Accuracy and speed are measured on labeled samples with `pnpm eval ocrLab` (Node) and on a phone with the device test suite below.
 
