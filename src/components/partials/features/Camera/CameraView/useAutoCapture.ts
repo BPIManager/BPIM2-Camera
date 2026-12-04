@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { logDebug } from "@/lib/debug/ocrLog";
 import type { OcrBackend } from "@/types/recognition";
-import { createOcrWorker, WorkerOcrEngine } from "@/lib/recognition/paddle/workerEngine";
+import { createOcrEngine } from "@/lib/recognition/paddle/workerEngine";
 import {
   AutoCaptureGate,
   POLL_INTERVAL_MS,
@@ -52,7 +52,7 @@ export function useAutoCapture({
     if (!enabled) return;
     // 下見は軽い tiny を CPU で読む（.ort 形式。GPU は本読みに空けておく）。
     // Worker は本読みと同じ版にする（使わないほうのランタイムを取得しないため。GPU 用の版でも CPU で読める）
-    const engine = new WorkerOcrEngine(createOcrWorker(backend), { ep: "wasm", models: "tiny" });
+    const engine = createOcrEngine(backend, { ep: "wasm", models: "tiny" });
     const gate = new AutoCaptureGate();
     let prev: Gray | null = null;
     let wasPaused = false;

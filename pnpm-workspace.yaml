@@ -3,3 +3,5 @@ allowBuilds:
   onnxruntime-node: false
   protobufjs: false
   tesseract.js: false
+minimumReleaseAgeExclude:
+  - "@bpim/ocr"

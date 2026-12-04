@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { hasWebGpu } from "@/lib/recognition/paddle/webgpu";
+import { hasWebGpu } from "@bpim/ocr";
 import { planBenchmarkDownloads, prefetch } from "@/lib/recognition/prefetch";
 import type { PrefetchItem } from "@/types/recognition";
 

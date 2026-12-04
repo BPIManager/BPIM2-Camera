@@ -1,6 +1,6 @@
 import { EnginePool } from "./paddle/enginePool";
 import { PaddleRecognizer } from "./paddle/paddleRecognizer";
-import { createOcrWorker, WorkerOcrEngine } from "./paddle/workerEngine";
+import { createOcrEngine } from "./paddle/workerEngine";
 import type { OcrBackend, OcrSetup } from "@/types/recognition";
 import type { SongMasterEntry } from "@/types/songs";
 import { logEvent } from "@/lib/debug/ocrLog";
@@ -13,8 +13,8 @@ export function createOcrSetup(backend: OcrBackend, getMaster: () => readonly So
   const ep = backend === "gpu" ? "webgpu" : "wasm";
   // 開発中は、Worker とのやりとりを記録する（読み取りが止まったときに、どこで止まったかを見るため）
   const log = (name: string) => (import.meta.env.DEV ? (m: string) => logEvent(`ocr:${name}`, m) : undefined);
-  const titleWorker = new WorkerOcrEngine(createOcrWorker(backend), { ep }, undefined, log("title"));
-  const passWorker = backend === "cpu" ? new WorkerOcrEngine(createOcrWorker(backend), { ep }, undefined, log("pass")) : undefined;
+  const titleWorker = createOcrEngine(backend, { ep }, log("title"));
+  const passWorker = backend === "cpu" ? createOcrEngine(backend, { ep }, log("pass")) : undefined;
   const workers = passWorker ? [titleWorker, passWorker] : [titleWorker];
   // 撮影も取り込みも、枠で切り出した 3 か所を PaddleOCR で読む
   const passEngine = passWorker && new EnginePool([passWorker]);

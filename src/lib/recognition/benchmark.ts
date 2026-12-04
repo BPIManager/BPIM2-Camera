@@ -1,7 +1,7 @@
 import type { SongMasterEntry } from "@/types/songs";
 import { createOcrSetup } from "./ocrSetup";
 import type { OcrBackend, OcrBenchmarkResult, BenchmarkProgress } from "@/types/recognition";
-import { hasWebGpu } from "./paddle/webgpu";
+import { hasWebGpu } from "@bpim/ocr";
 
 /** 測る回数（この前に 1 回、慣らしで読む。GPU は初回にシェーダーを作るので、慣らしは測らない） */
 const RUNS = 2;

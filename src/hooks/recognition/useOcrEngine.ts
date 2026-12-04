@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { isBenchmarkRunning, subscribeBenchmark } from "@/lib/recognition/benchmark";
 import { createOcrSetup } from "@/lib/recognition/ocrSetup";
 import type { OcrBackend, OcrSetup, OcrEngine, Recognizer } from "@/types/recognition";
-import { hasWebGpu } from "@/lib/recognition/paddle/webgpu";
+import { hasWebGpu } from "@bpim/ocr";
 import type { SongMasterEntry } from "@/types/songs";
 
 /**
