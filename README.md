@@ -147,7 +147,9 @@ samples/<deviceId>/<sampleId>/{score.jpg, title.jpg, judge.jpg, useOption.jpg, m
 
 ### Upload Worker (`worker/`)
 
-A Cloudflare Worker that issues presigned R2 PUT URLs (hand-written SigV4 query signing with WebCrypto, `UNSIGNED-PAYLOAD`). The client sends `deviceId`, `id`, and the file names/sizes, then PUTs each file straight to R2. It validates IDs (`^[A-Za-z0-9_-]{8,64}$`), file names, and sizes (images ≤ 512 KB, labels ≤ 16 KB), and answers CORS only for allowed origins. There is no rate limit or authentication on URL issuance.
+A Cloudflare Worker that issues presigned R2 PUT URLs (hand-written SigV4 query signing with WebCrypto, `UNSIGNED-PAYLOAD`). The client sends `deviceId`, `id`, and the file names/sizes, then PUTs each file straight to R2. It validates IDs (`^[A-Za-z0-9_-]{8,64}$`), file names, and sizes (crops ≤ 512 KB, the full photo ≤ 2 MB, labels ≤ 16 KB). The declared size is signed as `Content-Length`, so R2 rejects a PUT whose body is a different size. It answers CORS only for allowed origins. There is no rate limit or authentication on URL issuance.
+
+`POST /v1/video-upload-urls` is used by BPIM2's video analysis (when the user agrees to share for statistics). The body is `{ deviceId, id, video: { size, type }, result: { size } }`; it returns PUT URLs for the original video (mp4 / webm / mov / mkv, ≤ 1 GiB) and the analysis result (JSON, ≤ 4 MB), written to `videos/<deviceId>/<id>/{video.<ext>, result.json}`. Size and type are signed the same way.
 
 Deploy:
 
@@ -166,7 +168,7 @@ The R2 bucket also needs a CORS rule that allows `PUT` with the `content-type` h
 npx wrangler r2 bucket cors set <bucket> --file cors.json
 ```
 
-Current deployment: Worker `bpim2-camera-upload`, bucket `bpim2cam`, allowed origins `https://bpi-cam.poyashi.me` and `http://localhost:5173`.
+Current deployment: Worker `bpim2-camera-upload`, bucket `bpim2cam`. Allowed origins in `wrangler.jsonc`: `https://bpi-cam.poyashi.me`, `http://localhost:5173`, and for BPIM2 `https://bpi2.poyashi.me`, `https://localhost:3001`, `http://localhost:3000` (the bucket CORS rule needs the same origins).
 
 ## Sign-in (Firebase)
 

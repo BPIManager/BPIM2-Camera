@@ -1,6 +1,6 @@
 /**
  * S3 互換（R2）向けの SigV4 クエリ署名。依存を増やさないよう WebCrypto だけで書く。
- * 本文は署名しない（UNSIGNED-PAYLOAD）。署名するヘッダーは host と、渡されたもの（content-type など）
+ * 本文は署名しない（UNSIGNED-PAYLOAD）。署名するヘッダーは host と、渡されたもの（content-type・content-length など）
  */
 
 export interface PresignInput {

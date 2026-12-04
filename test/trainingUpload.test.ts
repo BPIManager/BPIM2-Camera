@@ -55,7 +55,17 @@ describe("署名付き URL を発行する Worker", () => {
     const { uploads } = (await res.json()) as { uploads: { name: string; url: string }[] };
     expect(uploads.map((u) => u.name)).toEqual(["score", "title", "labels"]);
     expect(uploads[0].url).toContain(`https://acct.r2.cloudflarestorage.com/bkt/samples/${good.deviceId}/sample-0001/score.jpg?`);
-    expect(uploads[0].url).toContain("X-Amz-SignedHeaders=content-type%3Bhost");
+    expect(uploads[0].url).toContain("X-Amz-SignedHeaders=content-length%3Bcontent-type%3Bhost");
+  });
+
+  it("申告したサイズを署名に入れる（違うサイズの本文では署名が合わない）", async () => {
+    const sign = async (size: number) => {
+      const res = await handle(req({ ...good, files: [{ name: "score", size }, good.files[1], good.files[2]] }), env, new Date("2026-01-01T00:00:00Z"));
+      const { uploads } = (await res.json()) as { uploads: { url: string }[] };
+      return new URL(uploads[0].url).searchParams.get("X-Amz-Signature");
+    };
+    expect(await sign(3)).toBe(await sign(3));
+    expect(await sign(3)).not.toBe(await sign(4));
   });
 
   it("パネルの中のほかの欄（使用オプション・FAST/SLOW・ミスカウント）の画像も受け付ける", async () => {
@@ -88,6 +98,34 @@ describe("署名付き URL を発行する Worker", () => {
     expect(res.headers.get("Access-Control-Allow-Origin")).toBeNull();
     expect((await handle(new Request("https://w.example/v1/upload-urls"), env)).status).toBe(405);
     expect((await handle(new Request("https://w.example/x", { method: "POST" }), env)).status).toBe(404);
+  });
+});
+
+describe("動画分析の送信（元の動画と解析結果）", () => {
+  const vreq = (body: unknown) =>
+    new Request("https://w.example/v1/video-upload-urls", { method: "POST", body: JSON.stringify(body), headers: { Origin: "https://app.example" } });
+  const video = { deviceId: good.deviceId, id: "video-0001", video: { size: 80_000_000, type: "video/mp4" }, result: { size: 50_000 } };
+
+  it("動画と解析結果の PUT URL を、videos/ の下に返す（サイズと種類を署名に入れる）", async () => {
+    const res = await handle(vreq(video), env);
+    expect(res.status).toBe(200);
+    const { uploads } = (await res.json()) as { uploads: { name: string; url: string; contentType: string }[] };
+    expect(uploads.map((u) => [u.name, u.contentType])).toEqual([
+      ["video", "video/mp4"],
+      ["result", "application/json"],
+    ]);
+    expect(uploads[0]!.url).toContain(`/bkt/videos/${good.deviceId}/video-0001/video.mp4?`);
+    expect(uploads[1]!.url).toContain(`/bkt/videos/${good.deviceId}/video-0001/result.json?`);
+    expect(uploads[0]!.url).toContain("X-Amz-SignedHeaders=content-length%3Bcontent-type%3Bhost");
+  });
+
+  it.each([
+    ["動画でない種類", { ...video, video: { size: 10, type: "text/html" } }],
+    ["大きすぎる動画（1GiB 超）", { ...video, video: { size: 2 * 1024 ** 3, type: "video/mp4" } }],
+    ["大きすぎる解析結果", { ...video, result: { size: 10_000_000 } }],
+    ["パスを抜ける id", { ...video, id: "../../x" }],
+  ])("%s は 400 で断る", async (_n, body) => {
+    expect((await handle(vreq(body), env)).status).toBe(400);
   });
 });
 
